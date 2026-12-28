@@ -2,6 +2,7 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QFontDatabase>
 #include <QHash>
 #include <QJSEngine>
 #include <QQmlEngine>
@@ -13,6 +14,16 @@ using namespace Qt::Literals::StringLiterals;
 namespace
 {
     const QString KEY = u"Appearance/Language"_s;
+
+    // Chinese text in the simplified glyphs: Qt's fallback for the Han script otherwise follows the system
+    // (a Japanese face on many of them), and the simplified forms come out mixed with others
+    void applyScriptFonts(const QString &language)
+    {
+        const QString chinese = u"Microsoft YaHei UI"_s;
+        QFontDatabase::removeApplicationFallbackFontFamily(QChar::Script_Han, chinese);
+        if (language == u"zh_CN")
+            QFontDatabase::addApplicationFallbackFontFamily(QChar::Script_Han, chinese);
+    }
 }
 
 Languages::Languages(QObject *parent)
@@ -94,6 +105,7 @@ void Languages::install(QQmlEngine *engine)
     if (code == m_current && !m_translator.isEmpty())
         return;
     m_current = code;
+    applyScriptFonts(code);
     QCoreApplication::removeTranslator(&m_translator);
     // English has a file too: it holds the plural forms
     if (m_translator.load(u":/i18n/flux_"_s + code + u".qm"_s))

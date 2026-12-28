@@ -5,434 +5,434 @@
     <name>AfterDialog</name>
     <message>
         <source>Flux FTP will quit</source>
-        <translation type="unfinished"></translation>
+        <translation>Flux FTP zostanie zamknięty</translation>
     </message>
     <message>
         <source>The computer will go to sleep</source>
-        <translation type="unfinished"></translation>
+        <translation>Komputer przejdzie w stan uśpienia</translation>
     </message>
     <message>
         <source>The computer will hibernate</source>
-        <translation type="unfinished"></translation>
+        <translation>Komputer przejdzie w stan hibernacji</translation>
     </message>
     <message>
         <source>The computer will shut down</source>
-        <translation type="unfinished"></translation>
+        <translation>Komputer zostanie wyłączony</translation>
     </message>
     <message>
         <source>All transfers are done. Time left: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wszystkie transfery są zakończone. Pozostało: %1</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Anuluj</translation>
     </message>
     <message>
         <source>Now</source>
-        <translation type="unfinished"></translation>
+        <translation>Teraz</translation>
     </message>
 </context>
 <context>
     <name>AskDialog</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Anuluj</translation>
     </message>
 </context>
 <context>
     <name>Channel</name>
     <message>
         <source>The connection is encrypted</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenie jest szyfrowane</translation>
     </message>
     <message>
         <source>Not encrypted: others on the network can read the password and the files</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez szyfrowania: inni w sieci mogą odczytać hasło i pliki</translation>
     </message>
     <message>
         <source>counting files</source>
-        <translation type="unfinished"></translation>
+        <translation>liczenie plików</translation>
     </message>
 </context>
 <context>
     <name>ConnectView</name>
     <message>
         <source>Password for “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło do „%1”</translation>
     </message>
     <message>
         <source>Connect to a server</source>
-        <translation type="unfinished"></translation>
+        <translation>Połącz z serwerem</translation>
     </message>
     <message>
         <source>Try “%1” again</source>
-        <translation type="unfinished"></translation>
+        <translation>Spróbuj „%1” jeszcze raz</translation>
     </message>
     <message>
         <source>Address, or a link such as sftp://…</source>
-        <translation type="unfinished"></translation>
+        <translation>Adres albo link taki jak sftp://…</translation>
     </message>
     <message>
         <source>User name (empty: anonymous)</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa użytkownika (puste: anonimowo)</translation>
     </message>
     <message>
         <source>Passphrase of the key</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło klucza</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło</translation>
     </message>
     <message>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protokół</translation>
     </message>
     <message>
         <source>FTP, encrypted if the server can</source>
-        <translation type="unfinished"></translation>
+        <translation>FTP, szyfrowany, jeśli serwer potrafi</translation>
     </message>
     <message>
         <source>SFTP (over SSH)</source>
-        <translation type="unfinished"></translation>
+        <translation>SFTP (przez SSH)</translation>
     </message>
     <message>
         <source>Remember the password in Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapamiętaj hasło w Windows</translation>
     </message>
     <message>
         <source>Another server</source>
-        <translation type="unfinished"></translation>
+        <translation>Inny serwer</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Połącz</translation>
     </message>
     <message>
         <source>Bring my servers over from FileZilla</source>
-        <translation type="unfinished"></translation>
+        <translation>Przenieś moje serwery z FileZilli</translation>
     </message>
     <message>
         <source>Looking for the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Szukanie serwera</translation>
     </message>
     <message>
         <source>Turning on encryption</source>
-        <translation type="unfinished"></translation>
+        <translation>Włączanie szyfrowania</translation>
     </message>
     <message>
         <source>Signing in</source>
-        <translation type="unfinished"></translation>
+        <translation>Logowanie</translation>
     </message>
     <message>
         <source>Connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączono</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Anuluj</translation>
     </message>
 </context>
 <context>
     <name>Core</name>
     <message>
         <source>Another program is using the file</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik jest używany przez inny program</translation>
     </message>
     <message>
         <source>Cancelled</source>
-        <translation type="unfinished"></translation>
+        <translation>Anulowano</translation>
     </message>
     <message>
         <source>Commands of your own work only with FTP servers</source>
-        <translation type="unfinished"></translation>
+        <translation>Własne polecenia działają tylko z serwerami FTP</translation>
     </message>
     <message>
         <source>Connecting to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Łączenie z %1</translation>
     </message>
     <message>
         <source>Could not create the folder. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się utworzyć folderu. %1</translation>
     </message>
     <message>
         <source>Could not move to the Recycle Bin: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się przenieść do Kosza: %1</translation>
     </message>
     <message>
         <source>Could not open the folder. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się otworzyć folderu. %1</translation>
     </message>
     <message>
         <source>Could not reach the Windows credential store: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak dostępu do magazynu poświadczeń Windows: %1</translation>
     </message>
     <message>
         <source>Could not read the file. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się odczytać pliku. %1</translation>
     </message>
     <message>
         <source>Could not read the key file. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się odczytać pliku klucza. %1</translation>
     </message>
     <message>
         <source>Could not save the password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się zapisać hasła: %1</translation>
     </message>
     <message>
         <source>Could not save the server list. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się zapisać listy serwerów. %1</translation>
     </message>
     <message>
         <source>Could not write the file. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się zapisać pliku. %1</translation>
     </message>
     <message>
         <source>Disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozłączono</translation>
     </message>
     <message>
         <source>Enter a name</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz nazwę</translation>
     </message>
     <message>
         <source>Enter the passphrase of the key</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz hasło klucza</translation>
     </message>
     <message>
         <source>Enter the password</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz hasło</translation>
     </message>
     <message>
         <source>Flux FTP sends this command itself</source>
-        <translation type="unfinished"></translation>
+        <translation>To polecenie Flux FTP wysyła sam</translation>
     </message>
     <message>
         <source>Flux FTP was closed while folders were being read, so some files may be missing here</source>
-        <translation type="unfinished"></translation>
+        <translation>Flux FTP zamknięto podczas odczytu folderów, więc może tu brakować plików</translation>
     </message>
     <message>
         <source>Internal error</source>
-        <translation type="unfinished"></translation>
+        <translation>Błąd wewnętrzny</translation>
     </message>
     <message>
         <source>No SSH agent is running. Start Pageant or the OpenSSH agent and add your key to it</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie działa żaden agent SSH. Uruchom Pageant lub agenta OpenSSH i dodaj do niego klucz</translation>
     </message>
     <message>
         <source>No free port for active mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak wolnego portu dla trybu aktywnego</translation>
     </message>
     <message>
         <source>Not connected to a server</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak połączenia z serwerem</translation>
     </message>
     <message>
         <source>Nothing to transfer</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie ma czego przesyłać</translation>
     </message>
     <message>
         <source>SSH error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Błąd SSH: %1</translation>
     </message>
     <message>
         <source>TLS error: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Błąd TLS: %1</translation>
     </message>
     <message>
         <source>The address “%1” was not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie znaleziono adresu „%1”</translation>
     </message>
     <message>
         <source>The connection was lost</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenie zostało przerwane</translation>
     </message>
     <message>
         <source>The disk is full</source>
-        <translation type="unfinished"></translation>
+        <translation>Dysk jest pełny</translation>
     </message>
     <message>
         <source>The file did not arrive whole</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik nie dotarł w całości</translation>
     </message>
     <message>
         <source>The file on the server has changed since you opened it</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik na serwerze zmienił się, odkąd został otwarty</translation>
     </message>
     <message>
         <source>The name contains characters that cannot be sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa zawiera znaki, których nie można wysłać</translation>
     </message>
     <message>
         <source>The passphrase does not fit the key</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło nie pasuje do klucza</translation>
     </message>
     <message>
         <source>The proxy server cannot be reached. %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer proxy jest nieosiągalny. %1</translation>
     </message>
     <message>
         <source>The proxy server refused: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer proxy odmówił: %1</translation>
     </message>
     <message>
         <source>The server address is not valid</source>
-        <translation type="unfinished"></translation>
+        <translation>Adres serwera jest nieprawidłowy</translation>
     </message>
     <message>
         <source>The server already has a file with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>Na serwerze jest już plik o tej nazwie</translation>
     </message>
     <message>
         <source>The server already has a folder with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>Na serwerze jest już folder o tej nazwie</translation>
     </message>
     <message>
         <source>The server answered %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer odpowiedział %1: %2</translation>
     </message>
     <message>
         <source>The server cannot be reached: no network</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer jest nieosiągalny: brak sieci</translation>
     </message>
     <message>
         <source>The server could not reach this computer. Active mode often does not work behind a router: try passive mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie mógł połączyć się z tym komputerem. Tryb aktywny często nie działa za routerem: spróbuj trybu pasywnego</translation>
     </message>
     <message>
         <source>The server denies access</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer odmawia dostępu</translation>
     </message>
     <message>
         <source>The server did not accept the user name or password. Its answer: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie przyjął nazwy użytkownika lub hasła. Jego odpowiedź: %1</translation>
     </message>
     <message>
         <source>The server did not answer in time</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie odpowiedział na czas</translation>
     </message>
     <message>
         <source>The server does not accept connections on this port</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie przyjmuje połączeń na tym porcie</translation>
     </message>
     <message>
         <source>The server does not offer SFTP</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie oferuje SFTP</translation>
     </message>
     <message>
         <source>The server does not support encryption</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie obsługuje szyfrowania</translation>
     </message>
     <message>
         <source>The server does not support encryption. Its answer: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie obsługuje szyfrowania. Jego odpowiedź: %1</translation>
     </message>
     <message>
         <source>The server does not support passive mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer nie obsługuje trybu pasywnego</translation>
     </message>
     <message>
         <source>The server does not support this</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer tego nie obsługuje</translation>
     </message>
     <message>
         <source>The server is out of space: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Na serwerze brakuje miejsca: %1</translation>
     </message>
     <message>
         <source>The server refused: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer odmówił: %1</translation>
     </message>
     <message>
         <source>The server sent unexpected data before TLS</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer wysłał nieoczekiwane dane przed TLS</translation>
     </message>
     <message>
         <source>The server used to encrypt the connection and now refuses to</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer szyfrował połączenie, a teraz odmawia</translation>
     </message>
     <message>
         <source>The server&apos;s answer is too long</source>
-        <translation type="unfinished"></translation>
+        <translation>Odpowiedź serwera jest za długa</translation>
     </message>
     <message>
         <source>The server&apos;s certificate could not be verified</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie udało się sprawdzić certyfikatu serwera</translation>
     </message>
     <message>
         <source>There is no such file or folder on the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Na serwerze nie ma takiego pliku ani folderu</translation>
     </message>
     <message>
         <source>This computer already has a folder with this name</source>
-        <translation type="unfinished"></translation>
+        <translation>Na tym komputerze jest już folder o tej nazwie</translation>
     </message>
     <message>
         <source>This does not look like an FTP server</source>
-        <translation type="unfinished"></translation>
+        <translation>To nie wygląda na serwer FTP</translation>
     </message>
     <message>
         <source>This file is no longer open</source>
-        <translation type="unfinished"></translation>
+        <translation>Ten plik nie jest już otwarty</translation>
     </message>
     <message>
         <source>This file or folder no longer exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Ten plik lub folder już nie istnieje</translation>
     </message>
     <message>
         <source>This is not a FileZilla server list</source>
-        <translation type="unfinished"></translation>
+        <translation>To nie jest lista serwerów FileZilli</translation>
     </message>
     <message>
         <source>This key file cannot be used: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tego pliku klucza nie można użyć: %1</translation>
     </message>
     <message>
         <source>This name is already taken</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta nazwa jest już zajęta</translation>
     </message>
     <message>
         <source>This server is no longer in the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Tego serwera nie ma już na liście</translation>
     </message>
     <message>
         <source>This server&apos;s key is not known yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Klucz tego serwera nie jest jeszcze znany</translation>
     </message>
     <message>
         <source>Unknown text encoding: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nieznane kodowanie tekstu: %1</translation>
     </message>
     <message>
         <source>Windows denies access</source>
-        <translation type="unfinished"></translation>
+        <translation>Windows odmawia dostępu</translation>
     </message>
     <message>
         <source>Windows does not allow some characters in this name</source>
-        <translation type="unfinished"></translation>
+        <translation>Windows nie zezwala na niektóre znaki w tej nazwie</translation>
     </message>
     <message>
         <source>access denied (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>odmowa dostępu (%1)</translation>
     </message>
     <message>
         <source>the key was not accepted</source>
-        <translation type="unfinished"></translation>
+        <translation>klucz nie został przyjęty</translation>
     </message>
     <message>
         <source>the server accepted none of the agent&apos;s keys</source>
-        <translation type="unfinished"></translation>
+        <translation>serwer nie przyjął żadnego z kluczy agenta</translation>
     </message>
     <message>
         <source>“%1” is already there</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” już istnieje</translation>
     </message>
 </context>
 <context>
     <name>Crumbs</name>
     <message>
         <source>Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Ścieżka</translation>
     </message>
 </context>
 <context>
@@ -440,1768 +440,1768 @@
     <message>
         <source>Desktop</source>
         <comment>the folder</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pulpit</translation>
     </message>
     <message>
         <source>Downloads</source>
         <comment>the folder</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pobrane</translation>
     </message>
     <message>
         <source>Documents</source>
         <comment>the folder</comment>
-        <translation type="unfinished"></translation>
+        <translation>Dokumenty</translation>
     </message>
     <message>
         <source>Pictures</source>
         <comment>the folder</comment>
-        <translation type="unfinished"></translation>
+        <translation>Obrazy</translation>
     </message>
 </context>
 <context>
     <name>FilePane</name>
     <message>
         <source>New folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy folder</translation>
     </message>
     <message>
         <source>New file.txt</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy plik.txt</translation>
     </message>
     <message>
         <source>A name cannot contain “/”</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa nie może zawierać „/”</translation>
     </message>
 </context>
 <context>
     <name>FileTable</name>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozmiar</translation>
     </message>
     <message>
         <source>Modified</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmieniono</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Typ</translation>
     </message>
     <message>
         <source>Permissions</source>
-        <translation type="unfinished"></translation>
+        <translation>Uprawnienia</translation>
     </message>
     <message>
         <source>Owner</source>
-        <translation type="unfinished"></translation>
+        <translation>Właściciel</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa</translation>
     </message>
     <message>
         <source>only here</source>
-        <translation type="unfinished"></translation>
+        <translation>tylko tutaj</translation>
     </message>
     <message>
         <source>newer</source>
-        <translation type="unfinished"></translation>
+        <translation>nowszy</translation>
     </message>
     <message>
         <source>older</source>
-        <translation type="unfinished"></translation>
+        <translation>starszy</translation>
     </message>
     <message>
         <source>differs</source>
-        <translation type="unfinished"></translation>
+        <translation>inny</translation>
     </message>
     <message>
         <source>New name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowa nazwa</translation>
     </message>
     <message>
         <source>No names match “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>Żadna nazwa nie pasuje do „%1”</translation>
     </message>
     <message>
         <source>Nothing differs</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak różnic</translation>
     </message>
     <message>
         <source>Everything here is hidden by the filters</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtry ukrywają wszystko, co tu jest</translation>
     </message>
     <message>
         <source>This folder is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>Ten folder jest pusty</translation>
     </message>
 </context>
 <context>
     <name>Format</name>
     <message>
         <source>%1 B</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 B</translation>
     </message>
     <message>
         <source>%1 KB</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 KB</translation>
     </message>
     <message>
         <source>%1 MB</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 MB</translation>
     </message>
     <message>
         <source>%1 GB</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 GB</translation>
     </message>
     <message>
         <source>%1 TB</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 TB</translation>
     </message>
     <message>
         <source>%1/s</source>
         <comment>speed: 3 MB/s</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1/s</translation>
     </message>
     <message>
         <source>%1 s</source>
         <comment>seconds</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1 s</translation>
     </message>
     <message>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 min</translation>
     </message>
     <message>
         <source>%1 h %2 min</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 godz. %2 min</translation>
     </message>
     <message numerus="yes">
         <source>%n file(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n plik</numerusform>
+            <numerusform>%n pliki</numerusform>
+            <numerusform>%n plików</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n item(s)</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n element</numerusform>
+            <numerusform>%n elementy</numerusform>
+            <numerusform>%n elementów</numerusform>
         </translation>
     </message>
     <message>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Folder</translation>
     </message>
     <message>
         <source>Link</source>
-        <translation type="unfinished"></translation>
+        <translation>Link</translation>
     </message>
     <message>
         <source>Drive</source>
-        <translation type="unfinished"></translation>
+        <translation>Dysk</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik</translation>
     </message>
     <message>
         <source>Encrypt if the server can</source>
-        <translation type="unfinished"></translation>
+        <translation>Szyfruj, jeśli serwer potrafi</translation>
     </message>
     <message>
         <source>Only encrypted (FTPS)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tylko szyfrowane (FTPS)</translation>
     </message>
     <message>
         <source>Implicit FTPS (port 990)</source>
-        <translation type="unfinished"></translation>
+        <translation>Niejawny FTPS (port 990)</translation>
     </message>
     <message>
         <source>No encryption</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez szyfrowania</translation>
     </message>
     <message>
         <source>Ask</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapytaj</translation>
     </message>
     <message>
         <source>Replace what has changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp zmienione</translation>
     </message>
     <message>
         <source>Replace older files</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp starsze</translation>
     </message>
     <message>
         <source>Replace if the size differs</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp, jeśli rozmiar jest inny</translation>
     </message>
     <message>
         <source>Replace everything</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp wszystko</translation>
     </message>
     <message>
         <source>Continue cut files</source>
-        <translation type="unfinished"></translation>
+        <translation>Wznów niepełne</translation>
     </message>
     <message>
         <source>Keep both</source>
-        <translation type="unfinished"></translation>
+        <translation>Zachowaj oba</translation>
     </message>
     <message>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomiń</translation>
     </message>
 </context>
 <context>
     <name>Languages</name>
     <message>
         <source>System (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Jak w systemie (%1)</translation>
     </message>
 </context>
 <context>
     <name>LogView</name>
     <message>
         <source>What the servers say will appear here</source>
-        <translation type="unfinished"></translation>
+        <translation>Tu pojawią się odpowiedzi serwerów</translation>
     </message>
 </context>
 <context>
     <name>Main</name>
     <message>
         <source>Quit while files are being transferred?</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakończyć podczas przesyłania plików?</translation>
     </message>
     <message>
         <source>The queue is kept. Next time you can go on from the same place.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolejka zostanie zachowana. Następnym razem można kontynuować od tego samego miejsca.</translation>
     </message>
     <message>
         <source>Stay</source>
-        <translation type="unfinished"></translation>
+        <translation>Zostań</translation>
     </message>
     <message>
         <source>Quit</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakończ</translation>
     </message>
     <message>
         <source>Delete “%1” from the server?</source>
-        <translation type="unfinished"></translation>
+        <translation>Usunąć „%1” z serwera?</translation>
     </message>
     <message>
         <source>Delete %1 from the server?</source>
-        <translation type="unfinished"></translation>
+        <translation>Usunąć %1 z serwera?</translation>
     </message>
     <message>
         <source>Folders are deleted with everything in them.</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery są usuwane z całą zawartością.</translation>
     </message>
     <message>
         <source>This cannot be undone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tego nie można cofnąć.</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń</translation>
     </message>
     <message>
         <source>Remove “%1” from the list?</source>
-        <translation type="unfinished"></translation>
+        <translation>Usunąć „%1” z listy?</translation>
     </message>
     <message>
         <source>The saved password is removed too. The files on the server stay.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisane hasło też zostanie usunięte. Pliki na serwerze zostaną.</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń z listy</translation>
     </message>
     <message>
         <source>Bookmark these folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj te foldery do zakładek</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisz</translation>
     </message>
     <message>
         <source>FileZilla server list</source>
-        <translation type="unfinished"></translation>
+        <translation>Lista serwerów FileZilli</translation>
     </message>
     <message>
         <source>All these servers are already in the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Wszystkie te serwery są już na liście</translation>
     </message>
     <message>
         <source>Servers added: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodane serwery: %1</translation>
     </message>
     <message numerus="yes">
         <source>%n password(s) are locked with a master password and have to be typed in</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%n hasło jest chronione hasłem głównym i trzeba je wpisać</numerusform>
+            <numerusform>%n hasła są chronione hasłem głównym i trzeba je wpisać</numerusform>
+            <numerusform>%n haseł jest chronionych hasłem głównym i trzeba je wpisać</numerusform>
         </translation>
     </message>
     <message>
         <source>Import servers from FileZilla?</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaimportować serwery z FileZilli?</translation>
     </message>
     <message>
         <source>FileZilla is set up on this computer. Its servers will be added to the list, those already there are left alone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Na tym komputerze skonfigurowano FileZillę. Jej serwery zostaną dodane do listy, a te, które już na niej są, się nie zmienią.</translation>
     </message>
     <message>
         <source>Another file…</source>
-        <translation type="unfinished"></translation>
+        <translation>Inny plik…</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importuj</translation>
     </message>
     <message>
         <source>Choose the server list</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybierz listę serwerów</translation>
     </message>
     <message>
         <source>Export the servers for FileZilla</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksportuj serwery dla FileZilli</translation>
     </message>
     <message>
         <source>Passwords in the file can be read by anyone who gets it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasła z tego pliku odczyta każdy, kto go zdobędzie.</translation>
     </message>
     <message>
         <source>With passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>Z hasłami</translation>
     </message>
     <message>
         <source>Without passwords</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez haseł</translation>
     </message>
     <message>
         <source>Servers exported</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyeksportowano serwery</translation>
     </message>
     <message>
         <source>“%1” has changed on the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik „%1” na serwerze się zmienił</translation>
     </message>
     <message>
         <source>Someone has changed the file since you opened it. Uploading replaces their version with yours.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ktoś zmienił ten plik, odkąd został otwarty. Wysłanie zastąpi tamtą wersję Twoją.</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp</translation>
     </message>
     <message>
         <source>Upload “%1”?</source>
-        <translation type="unfinished"></translation>
+        <translation>Wysłać „%1”?</translation>
     </message>
     <message>
         <source>You have saved the file. The new version goes back to the server, to %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik został zapisany. Nowa wersja wróci na serwer, do %1</translation>
     </message>
     <message>
         <source>Not now</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie teraz</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyślij</translation>
     </message>
     <message>
         <source>The server asks</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer pyta</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dalej</translation>
     </message>
     <message>
         <source>Trust this server?</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaufać temu serwerowi?</translation>
     </message>
     <message>
         <source>“%1” encrypts the connection with a certificate that no authority has signed. That is common for FTP. If you can, compare the fingerprint with the owner of the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” szyfruje połączenie certyfikatem, którego nie podpisał żaden urząd. W FTP to częste. Jeśli możesz, porównaj odcisk z właścicielem serwera.</translation>
     </message>
     <message>
         <source>The certificate of the server has changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Certyfikat serwera się zmienił</translation>
     </message>
     <message>
         <source>“%1” used to show another certificate. It may have been renewed, but an intercepted connection looks the same. Compare the fingerprint with the owner of the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” miał wcześniej inny certyfikat. Być może go odnowiono, ale przechwycone połączenie wygląda tak samo. Porównaj odcisk z właścicielem serwera.</translation>
     </message>
     <message>
         <source>This is the first connection to “%1”. If you can, compare the fingerprint of its key with the owner of the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>To pierwsze połączenie z „%1”. Jeśli możesz, porównaj odcisk klucza z właścicielem serwera.</translation>
     </message>
     <message>
         <source>The key of the server has changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Klucz serwera się zmienił</translation>
     </message>
     <message>
         <source>“%1” used to have another key. The server may have been set up anew, but an intercepted connection looks the same. Compare the fingerprint with the owner of the server.</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” miał wcześniej inny klucz. Być może serwer skonfigurowano od nowa, ale przechwycone połączenie wygląda tak samo. Porównaj odcisk z właścicielem serwera.</translation>
     </message>
     <message>
         <source>Send the password without encryption?</source>
-        <translation type="unfinished"></translation>
+        <translation>Wysłać hasło bez szyfrowania?</translation>
     </message>
     <message>
         <source>“%1” does not encrypt the connection. Anyone on the way can read the password and the files. In your own network that may be fine.</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” nie szyfruje połączenia. Hasło i pliki może po drodze odczytać każdy. We własnej sieci może to być dopuszczalne.</translation>
     </message>
     <message>
         <source>The connection is no longer encrypted</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenie nie jest już szyfrowane</translation>
     </message>
     <message>
         <source>“%1” used to encrypt the connection and now does not. Its settings may have changed, but an attack looks the same. Sending the password would let others read it.</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” szyfrował połączenie, a teraz tego nie robi. Być może zmieniono ustawienia, ale atak wygląda tak samo. Jeśli wyślesz hasło, inni będą mogli je odczytać.</translation>
     </message>
     <message>
         <source>Fingerprint SHA-256:</source>
-        <translation type="unfinished"></translation>
+        <translation>Odcisk SHA-256:</translation>
     </message>
     <message>
         <source>Connect anyway</source>
-        <translation type="unfinished"></translation>
+        <translation>Połącz mimo to</translation>
     </message>
     <message>
         <source>Trust the new one</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaufaj nowemu</translation>
     </message>
     <message>
         <source>Trust</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaufaj</translation>
     </message>
     <message>
         <source>Not transferred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie przesłano: %1</translation>
     </message>
 </context>
 <context>
     <name>MergeDialog</name>
     <message>
         <source>“%1” is already there</source>
-        <translation type="unfinished"></translation>
+        <translation>„%1” już istnieje</translation>
     </message>
     <message>
         <source>“%1” already has files with these names: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Na „%1” są już pliki o tych nazwach: %2</translation>
     </message>
     <message>
         <source>This computer already has files with these names: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Na tym komputerze są już pliki o tych nazwach: %1</translation>
     </message>
     <message>
         <source>Folders are merged: everything else on the server stays where it is.</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery są scalane: wszystko inne na serwerze zostaje bez zmian.</translation>
     </message>
     <message>
         <source>Folders are merged: everything else on this computer stays where it is.</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery są scalane: wszystko inne na tym komputerze zostaje bez zmian.</translation>
     </message>
     <message>
         <source>New, will be added</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowe, zostaną dodane</translation>
     </message>
     <message>
         <source>Changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmienione</translation>
     </message>
     <message>
         <source>Identical</source>
-        <translation type="unfinished"></translation>
+        <translation>Identyczne</translation>
     </message>
     <message>
         <source>Folders are still being read, the numbers will grow</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery są jeszcze odczytywane, liczby wzrosną</translation>
     </message>
     <message>
         <source>Replace what has changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp zmienione</translation>
     </message>
     <message>
         <source>Files whose size differs or that are newer here</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki o innym rozmiarze lub nowsze tutaj</translation>
     </message>
     <message>
         <source>Files whose size differs or that are newer on the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki o innym rozmiarze lub nowsze na serwerze</translation>
     </message>
     <message>
         <source>Replace only older files</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp tylko starsze</translation>
     </message>
     <message>
         <source>Newer files at the destination stay</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowsze pliki w miejscu docelowym zostają</translation>
     </message>
     <message>
         <source>Replace all of them</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp wszystkie</translation>
     </message>
     <message>
         <source>Even those that look the same</source>
-        <translation type="unfinished"></translation>
+        <translation>Nawet te, które wyglądają tak samo</translation>
     </message>
     <message>
         <source>Keep both</source>
-        <translation type="unfinished"></translation>
+        <translation>Zachowaj oba</translation>
     </message>
     <message>
         <source>The new ones get a number in the name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowe dostaną numer w nazwie</translation>
     </message>
     <message>
         <source>Do not replace anything</source>
-        <translation type="unfinished"></translation>
+        <translation>Niczego nie zastępuj</translation>
     </message>
     <message>
         <source>Only new files are added</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodawane są tylko nowe pliki</translation>
     </message>
     <message>
         <source>newer</source>
-        <translation type="unfinished"></translation>
+        <translation>nowszy</translation>
     </message>
     <message>
         <source>Being transferred</source>
         <comment>the file on its way, as opposed to the one already there</comment>
-        <translation type="unfinished"></translation>
+        <translation>Przesyłany</translation>
     </message>
     <message>
         <source>Already there</source>
         <comment>the file at the destination</comment>
-        <translation type="unfinished"></translation>
+        <translation>Już na miejscu</translation>
     </message>
     <message>
         <source>Do this with every upload without asking</source>
-        <translation type="unfinished"></translation>
+        <translation>Rób tak przy każdym wysyłaniu bez pytania</translation>
     </message>
     <message>
         <source>Do this with every download without asking</source>
-        <translation type="unfinished"></translation>
+        <translation>Rób tak przy każdym pobieraniu bez pytania</translation>
     </message>
     <message>
         <source>One answer for all</source>
-        <translation type="unfinished"></translation>
+        <translation>Jedna odpowiedź dla wszystkich</translation>
     </message>
     <message>
         <source>File by file</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik po pliku</translation>
     </message>
     <message>
         <source>Later</source>
-        <translation type="unfinished"></translation>
+        <translation>Później</translation>
     </message>
     <message>
         <source>Cancel the transfer</source>
-        <translation type="unfinished"></translation>
+        <translation>Anuluj transfer</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dalej</translation>
     </message>
     <message>
         <source>Skip</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomiń</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation type="unfinished"></translation>
+        <translation>Zastąp</translation>
     </message>
 </context>
 <context>
     <name>PaneView</name>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstecz</translation>
     </message>
     <message>
         <source>Up one level</source>
-        <translation type="unfinished"></translation>
+        <translation>Poziom wyżej</translation>
     </message>
     <message>
         <source>This computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Ten komputer</translation>
     </message>
     <message>
         <source>Quick filter</source>
-        <translation type="unfinished"></translation>
+        <translation>Szybki filtr</translation>
     </message>
     <message>
         <source>New folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy folder</translation>
     </message>
     <message>
         <source>Bookmarks</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakładki</translation>
     </message>
     <message>
         <source>Bookmark these folders…</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj te foldery do zakładek…</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń z listy</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Odśwież</translation>
     </message>
     <message>
         <source>Part of a name, or a mask such as *.jpg</source>
-        <translation type="unfinished"></translation>
+        <translation>Część nazwy albo maska, np. *.jpg</translation>
     </message>
     <message>
         <source>Changing permissions: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmiana uprawnień: %1</translation>
     </message>
     <message>
         <source>Deleting: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuwanie: %1</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Zatrzymaj</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmień nazwę</translation>
     </message>
     <message>
         <source>Move to the recycle bin</source>
-        <translation type="unfinished"></translation>
+        <translation>Przenieś do kosza</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyślij</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobierz</translation>
     </message>
     <message>
         <source>Add to the queue without starting</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaj do kolejki bez uruchamiania</translation>
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwórz</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytuj</translation>
     </message>
     <message>
         <source>View or edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl lub edytuj</translation>
     </message>
     <message>
         <source>Show in Explorer</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokaż w Eksploratorze</translation>
     </message>
     <message>
         <source>New file</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy plik</translation>
     </message>
     <message>
         <source>Permissions…</source>
-        <translation type="unfinished"></translation>
+        <translation>Uprawnienia…</translation>
     </message>
     <message>
         <source>Copy path</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiuj ścieżkę</translation>
     </message>
     <message>
         <source>Copy link</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiuj link</translation>
     </message>
     <message>
         <source>Select new and changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaznacz nowe i zmienione</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation type="unfinished"></translation>
+        <translation>Zaznacz wszystko</translation>
     </message>
     <message>
         <source>Invert selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Odwróć zaznaczenie</translation>
     </message>
 </context>
 <context>
     <name>RightsDialog</name>
     <message>
         <source>Permissions of “%1”</source>
-        <translation type="unfinished"></translation>
+        <translation>Uprawnienia „%1”</translation>
     </message>
     <message>
         <source>Permissions: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Uprawnienia: %1</translation>
     </message>
     <message>
         <source>Read</source>
-        <translation type="unfinished"></translation>
+        <translation>Odczyt</translation>
     </message>
     <message>
         <source>Write</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapis</translation>
     </message>
     <message>
         <source>Run</source>
-        <translation type="unfinished"></translation>
+        <translation>Wykonanie</translation>
     </message>
     <message>
         <source>Owner</source>
-        <translation type="unfinished"></translation>
+        <translation>Właściciel</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Grupa</translation>
     </message>
     <message>
         <source>Everyone</source>
-        <translation type="unfinished"></translation>
+        <translation>Wszyscy</translation>
     </message>
     <message>
         <source>As a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Jako liczba</translation>
     </message>
     <message>
         <source>Also change everything inside the folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmień też wszystko wewnątrz folderów</translation>
     </message>
     <message>
         <source>Files and folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki i foldery</translation>
     </message>
     <message>
         <source>Only files</source>
-        <translation type="unfinished"></translation>
+        <translation>Tylko pliki</translation>
     </message>
     <message>
         <source>Only folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Tylko foldery</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Anuluj</translation>
     </message>
     <message>
         <source>Change</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmień</translation>
     </message>
 </context>
 <context>
     <name>SearchDialog</name>
     <message>
         <source>Find files</source>
-        <translation type="unfinished"></translation>
+        <translation>Znajdź pliki</translation>
     </message>
     <message>
         <source>On the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Na serwerze</translation>
     </message>
     <message>
         <source>On this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Na tym komputerze</translation>
     </message>
     <message>
         <source>Name or mask</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa lub maska</translation>
     </message>
     <message>
         <source>In this folder and below</source>
-        <translation type="unfinished"></translation>
+        <translation>W tym folderze i głębiej</translation>
     </message>
     <message>
         <source>What to look for</source>
-        <translation type="unfinished"></translation>
+        <translation>Czego szukać</translation>
     </message>
     <message>
         <source>Files and folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki i foldery</translation>
     </message>
     <message>
         <source>Only files</source>
-        <translation type="unfinished"></translation>
+        <translation>Tylko pliki</translation>
     </message>
     <message>
         <source>Only folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Tylko foldery</translation>
     </message>
     <message>
         <source>Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozmiar</translation>
     </message>
     <message>
         <source>Larger than</source>
-        <translation type="unfinished"></translation>
+        <translation>Większe niż</translation>
     </message>
     <message>
         <source>Smaller than</source>
-        <translation type="unfinished"></translation>
+        <translation>Mniejsze niż</translation>
     </message>
     <message>
         <source>MB</source>
-        <translation type="unfinished"></translation>
+        <translation>MB</translation>
     </message>
     <message>
         <source>Changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmienione</translation>
     </message>
     <message>
         <source>Changed after</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmienione po</translation>
     </message>
     <message>
         <source>Changed before</source>
-        <translation type="unfinished"></translation>
+        <translation>Zmienione przed</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>Zatrzymaj</translation>
     </message>
     <message>
         <source>Find</source>
-        <translation type="unfinished"></translation>
+        <translation>Znajdź</translation>
     </message>
     <message>
         <source>Searching…</source>
-        <translation type="unfinished"></translation>
+        <translation>Szukanie…</translation>
     </message>
     <message>
         <source>Nothing found</source>
-        <translation type="unfinished"></translation>
+        <translation>Nic nie znaleziono</translation>
     </message>
     <message>
         <source>An empty name finds everything that fits the other conditions</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez nazwy znajdzie się wszystko, co spełnia pozostałe warunki</translation>
     </message>
     <message>
         <source>Found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Znaleziono: %1</translation>
     </message>
     <message>
         <source>Show in its folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokaż w folderze</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobierz</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyślij</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij</translation>
     </message>
 </context>
 <context>
     <name>ServerDialog</name>
     <message>
         <source>New server</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy serwer</translation>
     </message>
     <message>
         <source>Enter the address of the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz adres serwera</translation>
     </message>
     <message>
         <source>The port is a number from 1 to 65535</source>
-        <translation type="unfinished"></translation>
+        <translation>Port to liczba od 1 do 65535</translation>
     </message>
     <message>
         <source>Enter the user name</source>
-        <translation type="unfinished"></translation>
+        <translation>Wpisz nazwę użytkownika</translation>
     </message>
     <message>
         <source>Choose the key file</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybierz plik klucza</translation>
     </message>
     <message>
         <source>Main</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogólne</translation>
     </message>
     <message>
         <source>Folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery</translation>
     </message>
     <message>
         <source>Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenie</translation>
     </message>
     <message>
         <source>In the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Na liście</translation>
     </message>
     <message>
         <source>Protocol</source>
-        <translation type="unfinished"></translation>
+        <translation>Protokół</translation>
     </message>
     <message>
         <source>Encryption</source>
-        <translation type="unfinished"></translation>
+        <translation>Szyfrowanie</translation>
     </message>
     <message>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>Adres</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port</translation>
     </message>
     <message>
         <source>Sign in with</source>
-        <translation type="unfinished"></translation>
+        <translation>Sposób logowania</translation>
     </message>
     <message>
         <source>Name and password</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa i hasło</translation>
     </message>
     <message>
         <source>Ask for the password every time</source>
-        <translation type="unfinished"></translation>
+        <translation>Pytaj o hasło za każdym razem</translation>
     </message>
     <message>
         <source>Key file</source>
-        <translation type="unfinished"></translation>
+        <translation>Plik klucza</translation>
     </message>
     <message>
         <source>SSH agent or Pageant</source>
-        <translation type="unfinished"></translation>
+        <translation>Agent SSH lub Pageant</translation>
     </message>
     <message>
         <source>Anonymous</source>
-        <translation type="unfinished"></translation>
+        <translation>Anonimowo</translation>
     </message>
     <message>
         <source>User name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa użytkownika</translation>
     </message>
     <message>
         <source>Passphrase of the key</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło klucza</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło</translation>
     </message>
     <message>
         <source>saved</source>
-        <translation type="unfinished"></translation>
+        <translation>zapisane</translation>
     </message>
     <message>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>Przeglądaj…</translation>
     </message>
     <message>
         <source>Private keys</source>
-        <translation type="unfinished"></translation>
+        <translation>Klucze prywatne</translation>
     </message>
     <message>
         <source>Remember the password in Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapamiętaj hasło w Windows</translation>
     </message>
     <message>
         <source>Open this folder on the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwieraj ten folder na serwerze</translation>
     </message>
     <message>
         <source>Open this folder on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwieraj ten folder na tym komputerze</translation>
     </message>
     <message>
         <source>stay in the current one</source>
-        <translation type="unfinished"></translation>
+        <translation>zostań w bieżącym</translation>
     </message>
     <message>
         <source>Choose a folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybierz folder</translation>
     </message>
     <message>
         <source>Open folders on both sides together, starting from these two</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwieraj foldery po obu stronach razem, zaczynając od tych dwóch</translation>
     </message>
     <message>
         <source>Data connections</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenia danych</translation>
     </message>
     <message>
         <source>As in the settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Jak w ustawieniach</translation>
     </message>
     <message>
         <source>Passive</source>
-        <translation type="unfinished"></translation>
+        <translation>Pasywne</translation>
     </message>
     <message>
         <source>Active</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktywne</translation>
     </message>
     <message>
         <source>Encoding of file names</source>
-        <translation type="unfinished"></translation>
+        <translation>Kodowanie nazw plików</translation>
     </message>
     <message>
         <source>Find out automatically</source>
-        <translation type="unfinished"></translation>
+        <translation>Wykryj automatycznie</translation>
     </message>
     <message>
         <source>Files at once</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki jednocześnie</translation>
     </message>
     <message>
         <source>Shift file times, minutes</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesunięcie czasu plików, minuty</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa</translation>
     </message>
     <message>
         <source>Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Folder</translation>
     </message>
     <message>
         <source>none</source>
-        <translation type="unfinished"></translation>
+        <translation>brak</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolor</translation>
     </message>
     <message>
         <source>No color</source>
-        <translation type="unfinished"></translation>
+        <translation>Bez koloru</translation>
     </message>
     <message>
         <source>Notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Notatki</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisz</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Połącz</translation>
     </message>
 </context>
 <context>
     <name>Session</name>
     <message>
         <source>The editor did not start. Choose another one in the settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytor się nie uruchomił. Wybierz inny w ustawieniach.</translation>
     </message>
 </context>
 <context>
     <name>SessionTab</name>
     <message>
         <source>Folders are no longer opened together: you left the ones you started from</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery nie są już otwierane razem: opuszczono te początkowe</translation>
     </message>
     <message>
         <source>Open a drive or a folder to download to first</source>
-        <translation type="unfinished"></translation>
+        <translation>Najpierw otwórz dysk lub folder, do którego pobierać</translation>
     </message>
     <message>
         <source>A whole drive cannot be sent: open it and choose folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można wysłać całego dysku: otwórz go i wybierz foldery</translation>
     </message>
 </context>
 <context>
     <name>SettingsDialog</name>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ustawienia</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Wygląd</translation>
     </message>
     <message>
         <source>Transfers</source>
-        <translation type="unfinished"></translation>
+        <translation>Transfery</translation>
     </message>
     <message>
         <source>Files</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki</translation>
     </message>
     <message>
         <source>Leave out</source>
-        <translation type="unfinished"></translation>
+        <translation>Wykluczenia</translation>
     </message>
     <message>
         <source>Connection</source>
-        <translation type="unfinished"></translation>
+        <translation>Połączenie</translation>
     </message>
     <message>
         <source>Language</source>
-        <translation type="unfinished"></translation>
+        <translation>Język</translation>
     </message>
     <message>
         <source>Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Motyw</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>Ciemny</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>Jasny</translation>
     </message>
     <message>
         <source>As in Windows</source>
-        <translation type="unfinished"></translation>
+        <translation>Jak w Windows</translation>
     </message>
     <message>
         <source>Motion</source>
-        <translation type="unfinished"></translation>
+        <translation>Animacje</translation>
     </message>
     <message>
         <source>Waves, flights and smooth transitions. If effects are off in Windows, they are off here too.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fale, przeloty i płynne przejścia. Jeśli efekty są wyłączone w Windows, tutaj też.</translation>
     </message>
     <message>
         <source>Folder tree above the files</source>
-        <translation type="unfinished"></translation>
+        <translation>Drzewo folderów nad plikami</translation>
     </message>
     <message>
         <source>Show hidden files on this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokazuj ukryte pliki na tym komputerze</translation>
     </message>
     <message>
         <source>Show hidden files on servers</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokazuj ukryte pliki na serwerach</translation>
     </message>
     <message>
         <source>For example .htaccess</source>
-        <translation type="unfinished"></translation>
+        <translation>Na przykład .htaccess</translation>
     </message>
     <message>
         <source>When uploading, files with the same name</source>
-        <translation type="unfinished"></translation>
+        <translation>Przy wysyłaniu: pliki o tej samej nazwie</translation>
     </message>
     <message>
         <source>Folders are always merged; files that are only at the destination are never touched.</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldery są zawsze scalane; pliki, które są tylko w miejscu docelowym, pozostają nietknięte.</translation>
     </message>
     <message>
         <source>When downloading, files with the same name</source>
-        <translation type="unfinished"></translation>
+        <translation>Przy pobieraniu: pliki o tej samej nazwie</translation>
     </message>
     <message>
         <source>Files at once, over all servers</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki jednocześnie, na wszystkich serwerach</translation>
     </message>
     <message>
         <source>Of those, uploads and downloads</source>
-        <translation type="unfinished"></translation>
+        <translation>W tym wysyłane i pobierane</translation>
     </message>
     <message>
         <source>0: no limit of its own</source>
-        <translation type="unfinished"></translation>
+        <translation>0: bez osobnego limitu</translation>
     </message>
     <message>
         <source>Upload limit, KB/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Limit wysyłania, KB/s</translation>
     </message>
     <message>
         <source>0: no limit</source>
-        <translation type="unfinished"></translation>
+        <translation>0: bez limitu</translation>
     </message>
     <message>
         <source>Download limit, KB/s</source>
-        <translation type="unfinished"></translation>
+        <translation>Limit pobierania, KB/s</translation>
     </message>
     <message>
         <source>Upload under a temporary name</source>
-        <translation type="unfinished"></translation>
+        <translation>Wysyłaj pod tymczasową nazwą</translation>
     </message>
     <message>
         <source>The old file on the server stays in place until the new one has arrived whole.</source>
-        <translation type="unfinished"></translation>
+        <translation>Stary plik zostaje na serwerze, dopóki nowy nie dotrze w całości.</translation>
     </message>
     <message>
         <source>Keep the dates of files</source>
-        <translation type="unfinished"></translation>
+        <translation>Zachowuj daty plików</translation>
     </message>
     <message>
         <source>Double click on a file</source>
-        <translation type="unfinished"></translation>
+        <translation>Dwukrotne kliknięcie pliku</translation>
     </message>
     <message>
         <source>Transfers it</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesyła go</translation>
     </message>
     <message>
         <source>Adds it to the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dodaje go do kolejki</translation>
     </message>
     <message>
         <source>Opens it for editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwiera go do edycji</translation>
     </message>
     <message>
         <source>Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytor</translation>
     </message>
     <message>
         <source>Empty: the program Windows opens such files with</source>
-        <translation type="unfinished"></translation>
+        <translation>Puste: program, którym Windows otwiera takie pliki</translation>
     </message>
     <message>
         <source>Browse…</source>
-        <translation type="unfinished"></translation>
+        <translation>Przeglądaj…</translation>
     </message>
     <message>
         <source>Choose an editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Wybierz edytor</translation>
     </message>
     <message>
         <source>Programs</source>
-        <translation type="unfinished"></translation>
+        <translation>Programy</translation>
     </message>
     <message>
         <source>After a file from a server is saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Po zapisaniu pliku z serwera</translation>
     </message>
     <message>
         <source>Ask whether to upload it</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapytaj, czy go wysłać</translation>
     </message>
     <message>
         <source>Upload it at once</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyślij od razu</translation>
     </message>
     <message>
         <source>Files and folders with these names are neither shown nor transferred, on both sides.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki i foldery o tych nazwach nie są ani pokazywane, ani przesyłane, po obu stronach.</translation>
     </message>
     <message>
         <source>Version control</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrola wersji</translation>
     </message>
     <message>
         <source>Node.js packages</source>
-        <translation type="unfinished"></translation>
+        <translation>Pakiety Node.js</translation>
     </message>
     <message>
         <source>System files</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki systemowe</translation>
     </message>
     <message>
         <source>Temporary files</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki tymczasowe</translation>
     </message>
     <message>
         <source>Your own masks</source>
-        <translation type="unfinished"></translation>
+        <translation>Własne maski</translation>
     </message>
     <message>
         <source>One per line. * is any text, ? any character; a slash at the end is for folders only: cache/</source>
-        <translation type="unfinished"></translation>
+        <translation>Po jednej w wierszu. * to dowolny tekst, ? dowolny znak; ukośnik na końcu oznacza tylko foldery: cache/</translation>
     </message>
     <message>
         <source>Wait for an answer, seconds</source>
-        <translation type="unfinished"></translation>
+        <translation>Czekaj na odpowiedź, sekundy</translation>
     </message>
     <message>
         <source>Tries after a failure, and seconds between them</source>
-        <translation type="unfinished"></translation>
+        <translation>Próby po błędzie i sekundy między nimi</translation>
     </message>
     <message>
         <source>Active mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Tryb aktywny</translation>
     </message>
     <message>
         <source>The server connects back to this computer. Needed for a few old servers only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer sam łączy się z tym komputerem. Potrzebne tylko nielicznym starym serwerom.</translation>
     </message>
     <message>
         <source>Address to announce</source>
-        <translation type="unfinished"></translation>
+        <translation>Podawany adres</translation>
     </message>
     <message>
         <source>Empty: the one of this computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Puste: adres tego komputera</translation>
     </message>
     <message>
         <source>Ports from and to</source>
-        <translation type="unfinished"></translation>
+        <translation>Porty od i do</translation>
     </message>
     <message>
         <source>0: any</source>
-        <translation type="unfinished"></translation>
+        <translation>0: dowolny</translation>
     </message>
     <message>
         <source>Proxy server</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwer proxy</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak</translation>
     </message>
     <message>
         <source>Address</source>
-        <translation type="unfinished"></translation>
+        <translation>Adres</translation>
     </message>
     <message>
         <source>Port</source>
-        <translation type="unfinished"></translation>
+        <translation>Port</translation>
     </message>
     <message>
         <source>User name</source>
-        <translation type="unfinished"></translation>
+        <translation>Nazwa użytkownika</translation>
     </message>
     <message>
         <source>Password</source>
-        <translation type="unfinished"></translation>
+        <translation>Hasło</translation>
     </message>
     <message>
         <source>unchanged</source>
-        <translation type="unfinished"></translation>
+        <translation>bez zmian</translation>
     </message>
     <message>
         <source>Done</source>
-        <translation type="unfinished"></translation>
+        <translation>Gotowe</translation>
     </message>
 </context>
 <context>
     <name>Sidebar</name>
     <message>
         <source>Servers</source>
-        <translation type="unfinished"></translation>
+        <translation>Serwery</translation>
     </message>
     <message>
         <source>Import and export</source>
-        <translation type="unfinished"></translation>
+        <translation>Import i eksport</translation>
     </message>
     <message>
         <source>Import from FileZilla…</source>
-        <translation type="unfinished"></translation>
+        <translation>Importuj z FileZilli…</translation>
     </message>
     <message>
         <source>Export for FileZilla…</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksportuj dla FileZilli…</translation>
     </message>
     <message>
         <source>Actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Działania</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozłącz</translation>
     </message>
     <message>
         <source>Connect</source>
-        <translation type="unfinished"></translation>
+        <translation>Połącz</translation>
     </message>
     <message>
         <source>Open in a new tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwórz w nowej karcie</translation>
     </message>
     <message>
         <source>Edit…</source>
-        <translation type="unfinished"></translation>
+        <translation>Edytuj…</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplikuj</translation>
     </message>
     <message>
         <source>%1 (copy)</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 (kopia)</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesuń w górę</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesuń w dół</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń</translation>
     </message>
     <message>
         <source>New server</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowy serwer</translation>
     </message>
     <message>
         <source>This computer</source>
-        <translation type="unfinished"></translation>
+        <translation>Ten komputer</translation>
     </message>
     <message>
         <source>Drive %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Dysk %1</translation>
     </message>
     <message>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Ustawienia</translation>
     </message>
 </context>
 <context>
     <name>SpeedGraph</name>
     <message>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobierz</translation>
     </message>
     <message>
         <source>Upload</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyślij</translation>
     </message>
     <message>
         <source>%1 s ago</source>
         <comment>seconds</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1 s temu</translation>
     </message>
     <message>
         <source>%1 min ago</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 min temu</translation>
     </message>
     <message>
         <source>now</source>
-        <translation type="unfinished"></translation>
+        <translation>teraz</translation>
     </message>
 </context>
 <context>
     <name>TitleBar</name>
     <message>
         <source>Expand the sidebar</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozwiń panel boczny</translation>
     </message>
     <message>
         <source>Collapse the sidebar</source>
-        <translation type="unfinished"></translation>
+        <translation>Zwiń panel boczny</translation>
     </message>
     <message>
         <source>New tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Nowa karta</translation>
     </message>
     <message>
         <source>Close the tab</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij kartę</translation>
     </message>
     <message>
         <source>Compare the folders</source>
-        <translation type="unfinished"></translation>
+        <translation>Porównaj foldery</translation>
     </message>
     <message>
         <source>Do not compare</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie porównuj</translation>
     </message>
     <message>
         <source>By size</source>
-        <translation type="unfinished"></translation>
+        <translation>Według rozmiaru</translation>
     </message>
     <message>
         <source>By date</source>
-        <translation type="unfinished"></translation>
+        <translation>Według daty</translation>
     </message>
     <message>
         <source>Hide identical files</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukryj identyczne pliki</translation>
     </message>
     <message>
         <source>Open folders on both sides together</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwieraj foldery po obu stronach razem</translation>
     </message>
     <message>
         <source>Find files</source>
-        <translation type="unfinished"></translation>
+        <translation>Znajdź pliki</translation>
     </message>
     <message>
         <source>Files to leave out</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomijane pliki</translation>
     </message>
     <message>
         <source>Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Dziennik</translation>
     </message>
     <message>
         <source>Disconnect</source>
-        <translation type="unfinished"></translation>
+        <translation>Rozłącz</translation>
     </message>
 </context>
 <context>
     <name>TransferList</name>
     <message numerus="yes">
         <source>%1 and %n more</source>
-        <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>%1 i %n inny</numerusform>
+            <numerusform>%1 i %n inne</numerusform>
+            <numerusform>%1 i %n innych</numerusform>
         </translation>
     </message>
     <message>
         <source>%1 of %2</source>
         <comment>files done of all</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1 z %2</translation>
     </message>
     <message>
         <source>Counting files: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Liczenie plików: %1</translation>
     </message>
     <message>
         <source>Uploading</source>
-        <translation type="unfinished"></translation>
+        <translation>Wysyłanie</translation>
     </message>
     <message>
         <source>Downloading</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobieranie</translation>
     </message>
     <message>
         <source>Paused: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstrzymano: %1</translation>
     </message>
     <message>
         <source>Paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstrzymano</translation>
     </message>
     <message>
         <source>Waiting for your decision: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Czeka na Twoją decyzję: %1</translation>
     </message>
     <message>
         <source>In the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>W kolejce</translation>
     </message>
     <message>
         <source>Uploaded: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Wysłano: %1</translation>
     </message>
     <message>
         <source>Downloaded: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Pobrano: %1</translation>
     </message>
     <message>
         <source>skipped: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>pominięto: %1</translation>
     </message>
     <message>
         <source>Not transferred: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie przesłano: %1</translation>
     </message>
     <message>
         <source>Hide the files</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukryj pliki</translation>
     </message>
     <message>
         <source>Show the files</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokaż pliki</translation>
     </message>
     <message>
         <source>%1 of %2</source>
         <comment>bytes done of all</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1 z %2</translation>
     </message>
     <message>
         <source>Decide</source>
-        <translation type="unfinished"></translation>
+        <translation>Zdecyduj</translation>
     </message>
     <message>
         <source>Try again</source>
-        <translation type="unfinished"></translation>
+        <translation>Spróbuj ponownie</translation>
     </message>
     <message>
         <source>Continue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dalej</translation>
     </message>
     <message>
         <source>Pause</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstrzymaj</translation>
     </message>
     <message>
         <source>Stop and remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Zatrzymaj i usuń</translation>
     </message>
     <message>
         <source>Remove from the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń z listy</translation>
     </message>
     <message>
         <source>Skipped</source>
-        <translation type="unfinished"></translation>
+        <translation>Pominięto</translation>
     </message>
     <message>
         <source>Needs your decision</source>
-        <translation type="unfinished"></translation>
+        <translation>Czeka na Twoją decyzję</translation>
     </message>
     <message>
         <source>Remove this file</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń ten plik</translation>
     </message>
     <message>
         <source>and %1 more</source>
-        <translation type="unfinished"></translation>
+        <translation>i jeszcze %1</translation>
     </message>
     <message>
         <source>Move to the front of the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Przesuń na początek kolejki</translation>
     </message>
     <message>
         <source>Copy the server folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiuj folder serwera</translation>
     </message>
     <message>
         <source>Open the folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Otwórz folder</translation>
     </message>
     <message>
         <source>Drag files from one side to the other</source>
-        <translation type="unfinished"></translation>
+        <translation>Przeciągnij pliki z jednej strony na drugą</translation>
     </message>
     <message>
         <source>Nothing has failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Brak błędów</translation>
     </message>
     <message>
         <source>Nothing here</source>
-        <translation type="unfinished"></translation>
+        <translation>Nic tu nie ma</translation>
     </message>
 </context>
 <context>
     <name>TransferPane</name>
     <message>
         <source>Queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Kolejka</translation>
     </message>
     <message>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation>Prędkość</translation>
     </message>
     <message>
         <source>Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Dziennik</translation>
     </message>
     <message>
         <source>Copy all</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiuj wszystko</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyczyść</translation>
     </message>
     <message>
         <source>Remove finished</source>
-        <translation type="unfinished"></translation>
+        <translation>Usuń zakończone</translation>
     </message>
     <message>
         <source>Show</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokaż</translation>
     </message>
     <message>
         <source>All</source>
-        <translation type="unfinished"></translation>
+        <translation>Wszystkie</translation>
     </message>
     <message>
         <source>Unfinished</source>
-        <translation type="unfinished"></translation>
+        <translation>Niezakończone</translation>
     </message>
     <message>
         <source>With errors</source>
-        <translation type="unfinished"></translation>
+        <translation>Z błędami</translation>
     </message>
     <message>
         <source>Finished</source>
-        <translation type="unfinished"></translation>
+        <translation>Zakończone</translation>
     </message>
     <message>
         <source>Start the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Uruchom kolejkę</translation>
     </message>
     <message>
         <source>Pause the queue</source>
-        <translation type="unfinished"></translation>
+        <translation>Wstrzymaj kolejkę</translation>
     </message>
     <message>
         <source>When the queue is done</source>
-        <translation type="unfinished"></translation>
+        <translation>Po zakończeniu kolejki</translation>
     </message>
     <message>
         <source>Do nothing</source>
-        <translation type="unfinished"></translation>
+        <translation>Nic nie rób</translation>
     </message>
     <message>
         <source>Quit Flux FTP</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij Flux FTP</translation>
     </message>
     <message>
         <source>Sleep</source>
-        <translation type="unfinished"></translation>
+        <translation>Uśpij</translation>
     </message>
     <message>
         <source>Hibernate</source>
-        <translation type="unfinished"></translation>
+        <translation>Hibernuj</translation>
     </message>
     <message>
         <source>Shut down</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyłącz komputer</translation>
     </message>
     <message>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukryj</translation>
     </message>
 </context>
 <context>
     <name>UiInput</name>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyczyść</translation>
     </message>
 </context>
 <context>
     <name>WindowButtons</name>
     <message>
         <source>Minimize</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimalizuj</translation>
     </message>
     <message>
         <source>Restore</source>
-        <translation type="unfinished"></translation>
+        <translation>Przywróć</translation>
     </message>
     <message>
         <source>Maximize</source>
-        <translation type="unfinished"></translation>
+        <translation>Maksymalizuj</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Zamknij</translation>
     </message>
 </context>
 </TS>

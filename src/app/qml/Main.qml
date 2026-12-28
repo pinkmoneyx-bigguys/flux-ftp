@@ -124,7 +124,7 @@ FramelessWindow {
                 return Session.toast(err.message, true)
             Session.loadSites()
             const some = r.added === 0 ? qsTr("All these servers are already in the list") : qsTr("Servers added: %1").arg(r.added)
-            Session.toast(r.locked > 0 ? some + ". " + qsTr("%n password(s) are locked with a master password and have to be typed in", "", r.locked) : some, r.locked > 0)
+            Session.toast(r.locked > 0 ? some + ". " + qsTr("%n password(s) are locked with a master password and have to be typed in", "", r.locked) : some, false)
         })
     }
     function askImport() {
@@ -222,7 +222,7 @@ FramelessWindow {
                 const at = view.table.tilePoint(view.pane.rowOf(item.name))
                 if (!at || view.pane.childPath(item.name) !== item.path)
                     continue
-                flights.fly(at, to, view.pane.itemAt(view.pane.rowOf(item.name)).category, n * 45, false)
+                flights.fly(at, to, view.pane.itemAt(view.pane.rowOf(item.name)).category, n * 45)
                 if (++n >= 6)
                     break
             }
@@ -321,7 +321,7 @@ FramelessWindow {
             const row = view.pane.rowOf(name)
             const at = view.table.tilePoint(row)
             if (at)
-                flights.fly(from, at, view.pane.itemAt(row).category, n * 45, true)
+                flights.fly(from, at, view.pane.itemAt(row).category, n * 45, view.table.list)
             if (++n >= 6)
                 break
         }

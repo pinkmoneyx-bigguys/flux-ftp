@@ -5,11 +5,11 @@ import FluxFtp
 Item {
     id: layer
 
-    // from, to: points of the scene; category: kind of the file
-    function fly(from, to, category, delay, landing) {
+    // from, to: points of the scene; category: kind of the file; list: the view it lands in, followed as it scrolls
+    function fly(from, to, category, delay, list) {
         if (Theme.reducedMotion)
             return
-        flight.createObject(layer, { from, to, category, delay, landing: landing === true })
+        flight.createObject(layer, { from, to, category, delay, list: list ?? null, scrolled: list?.contentY ?? 0 })
     }
 
     Component {
@@ -20,14 +20,17 @@ Item {
             property point to
             property string category
             property int delay
-            property bool landing
+            property Flickable list
+            property real scrolled: 0
+            readonly property bool landing: list !== null
+            readonly property real goal: to.y - (list ? list.contentY - scrolled : 0)
             property real t: 0
             // an arc: sideways first, then down (the other way round when landing)
             readonly property point bend: landing ? Qt.point(to.x, from.y - 34) : Qt.point(from.x + (to.x - from.x) * 0.25, Math.min(from.y, to.y) - 26)
             readonly property real u: 1 - t
 
             x: u * u * from.x + 2 * u * t * bend.x + t * t * to.x
-            y: u * u * from.y + 2 * u * t * bend.y + t * t * to.y
+            y: u * u * from.y + 2 * u * t * bend.y + t * t * goal
             opacity: 0
             scale: landing ? 0.7 + 0.3 * t : 1 - 0.3 * t
 

@@ -19,7 +19,7 @@ UiDialog {
 
     signal showRequested(string side, string dir, string name)
 
-    preferredWidth: 760
+    preferredWidth: 784
     title: qsTr("Find files")
 
     function begin(from) {
@@ -106,11 +106,11 @@ UiDialog {
     RowLayout {
         Layout.fillWidth: true
         spacing: 8
-        UiSelect { id: kind; implicitWidth: 170; text: qsTr("What to look for"); currentKey: ""; model: [{ key: "", label: qsTr("Files and folders") }, { key: "file", label: qsTr("Only files") }, { key: "dir", label: qsTr("Only folders") }] }
-        UiSelect { id: sizeSign; implicitWidth: 140; text: qsTr("Size"); currentKey: "min"; model: [{ key: "min", label: qsTr("Larger than") }, { key: "max", label: qsTr("Smaller than") }] }
-        UiInput { id: size; implicitWidth: 74; clearable: false; placeholderText: qsTr("MB"); field.validator: DoubleValidator { bottom: 0; locale: "C" } }
-        UiSelect { id: sinceSign; implicitWidth: 140; text: qsTr("Changed"); currentKey: "after"; model: [{ key: "after", label: qsTr("Changed after") }, { key: "before", label: qsTr("Changed before") }] }
-        UiInput { id: since; Layout.fillWidth: true; implicitWidth: 110; clearable: false; placeholderText: "2026-01-31"; field.validator: RegularExpressionValidator { regularExpression: /[\d-]{0,10}/ } }
+        UiSelect { id: kind; implicitWidth: 168; text: qsTr("What to look for"); currentKey: ""; model: [{ key: "", label: qsTr("Files and folders") }, { key: "file", label: qsTr("Only files") }, { key: "dir", label: qsTr("Only folders") }] }
+        UiSelect { id: sizeSign; implicitWidth: 134; text: qsTr("Size"); currentKey: "min"; model: [{ key: "min", label: qsTr("Larger than") }, { key: "max", label: qsTr("Smaller than") }] }
+        UiInput { id: size; implicitWidth: 58; clearable: false; placeholderText: qsTr("MB"); field.validator: DoubleValidator { bottom: 0; locale: "C" } }
+        UiSelect { id: sinceSign; implicitWidth: 134; text: qsTr("Changed"); currentKey: "after"; model: [{ key: "after", label: qsTr("Changed after") }, { key: "before", label: qsTr("Changed before") }] }
+        UiInput { id: since; Layout.fillWidth: true; Layout.minimumWidth: 104; clearable: false; placeholderText: "2026-01-31"; field.validator: RegularExpressionValidator { regularExpression: /[\d-]{0,10}/ } }
         UiButton { objectName: "searchGo"; variant: root.running ? "outline" : "default"; text: root.running ? qsTr("Stop") : qsTr("Find"); onClicked: root.running ? root.stop() : root.start() }
     }
 

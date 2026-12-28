@@ -48,6 +48,11 @@ struct There {
     rough: u8,
     /// A name next to it that is free.
     free: String,
+    /// The rights it has on the server, for the file that takes its place.
+    #[serde(default)]
+    perms: Option<u32>,
+    #[serde(default)]
+    link: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -141,6 +146,11 @@ impl Job {
         let mut s = self.local.as_os_str().to_owned();
         s.push(local::PART);
         s.into()
+    }
+    /// It takes the place of a file, which has to stay until this one is whole. A link is written through
+    /// instead: renaming would put a file where the link was.
+    fn takes_a_place(&self) -> bool {
+        !self.append && self.there.as_ref().is_some_and(|t| !t.link)
     }
     fn goes_to(&self) -> String {
         if self.temp { format!("{}{}", self.remote, local::PART) } else { self.remote.clone() }
@@ -819,7 +829,7 @@ impl Queue {
         let job = &mut b.jobs[index];
         job.stage = Stage::Running;
         if !job.started {
-            job.temp = c.safe_upload && b.direction == Direction::Upload && !job.append;
+            job.temp = c.safe_upload && b.direction == Direction::Upload && job.takes_a_place();
         }
         b.current = job.name.clone();
         st.turn = turn;
@@ -996,7 +1006,15 @@ impl Queue {
             t.wire.fetch_add(n, Relaxed);
         };
         match t.direction {
-            Direction::Upload => upload(conn, &t.job, &t.cancel, &start, &progress),
+            Direction::Upload => upload(conn, &t.job, &t.cancel, &start, &progress).map_err(|e| {
+                if t.job.temp && !begun.load(Relaxed) && e.keeps_connection() {
+                    return Error::Other(msg!(
+                        "No temporary file could be made next to the old one. If this server only allows writing over it, turn off “Replace files under a temporary name” in the settings. %1",
+                        e.msg()
+                    ));
+                }
+                e
+            }),
             Direction::Download => download(conn, &t.job, &t.cancel, &start, &progress),
         }
     }
@@ -1019,6 +1037,10 @@ fn upload(conn: &mut dyn Remote, job: &Job, cancel: &Arc<AtomicBool>, start: &dy
         conn.upload(&to, offset, &mut file, cancel, progress)?;
     }
     if job.temp {
+        // A new file has the server's usual rights: a script would no longer run, a private file could be read.
+        if let Some(perms) = job.there.as_ref().and_then(|t| t.perms) {
+            let _ = conn.chmod(&to, perms);
+        }
         conn.replace(&to, &job.remote)?;
     }
     if config().keep_times
@@ -1252,7 +1274,7 @@ fn by_name(list: Vec<Entry>) -> HashMap<String, Entry> {
     list.into_iter().map(|e| (e.name.clone(), e)).collect()
 }
 fn taken(e: &Entry, free: String) -> There {
-    There { size: e.size, modified: e.modified, rough: e.rough, free }
+    There { size: e.size, modified: e.modified, rough: e.rough, free, perms: e.perms, link: e.kind == Kind::Link }
 }
 
 /// "report.pdf" becomes "report (2).pdf" when the name is taken.

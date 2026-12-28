@@ -52,7 +52,7 @@ pub struct Config {
     pub downloads: usize,
     pub on_upload: Action,
     pub on_download: Action,
-    /// Send to a temporary name and put the file in place once it is whole.
+    /// Send what replaces a file to a temporary name and put it in place once it is whole.
     pub safe_upload: bool,
     pub keep_times: bool,
     /// Active mode for servers that leave it to the default.
@@ -80,7 +80,7 @@ impl Default for Config {
             downloads: 0,
             on_upload: Action::Ask,
             on_download: Action::Ask,
-            safe_upload: false,
+            safe_upload: true,
             keep_times: true,
             active_mode: false,
             active_address: String::new(),

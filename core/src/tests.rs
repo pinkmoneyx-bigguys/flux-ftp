@@ -502,7 +502,11 @@ fn stopping_an_upload_keeps_the_old_files() {
     c.until(id, "bytes", |b| b["bytesDone"].as_u64() > Some(600_000));
     c.ok("batch_pause", json!({ "id": id }));
     let b = c.until(id, "the pause", |b| b["state"] == "paused");
-    assert_eq!(fs::read_dir(&srv).unwrap().filter(|e| e.as_ref().unwrap().file_name() != "fresh.bin").count(), 5);
+    // Each file is still the old one or already the new one, never a part of it.
+    for i in 0..5 {
+        let there = fs::read(srv.join(format!("f{i}.bin"))).unwrap();
+        assert!(there == b"old" || there == fs::read(src.join(format!("f{i}.bin"))).unwrap(), "f{i}: {} bytes", there.len());
+    }
     let was = b["bytesDone"].as_u64().unwrap();
     assert!(was > 0);
     c.ok("batch_resume", json!({ "id": id }));
@@ -672,6 +676,26 @@ fn unreachable_server_pauses_the_queue() {
     c.app.sites.change(&id, |s| s.port = 2121).unwrap();
     c.ok("batch_resume", json!({ "id": batch }));
     assert_eq!(c.wait(batch)["state"], "done");
+}
+
+#[test]
+fn a_replaced_file_keeps_its_rights() {
+    let (_s, Some(c)) = (usual(), Client::new("keep-rights")) else { return };
+    put(&base().unwrap().join("srv-sftp/keep"), &[("run.sh", "old")]);
+    let id = c.trusted(2222, json!({ "protocol": "sftp" }));
+    c.open(&id);
+    let had = c.entry("/keep", "run.sh")["perms"].as_u64().expect("its rights");
+    fs::write(c.dir.join("run.sh"), "new one").unwrap();
+    fs::write(c.dir.join("fresh.sh"), "fresh").unwrap();
+    c.done("upload", vec![item(c.dir.join("run.sh"), "file"), item(c.dir.join("fresh.sh"), "file")], "/keep", "replace");
+    let log: Vec<String> = c.events.lock().unwrap().iter().filter(|(n, _)| n == "log")
+        .flat_map(|(_, v)| v.as_array().unwrap().clone()).filter_map(|l| l["text"].as_str().map(String::from)).collect();
+    let at = |what: String| log.iter().position(|l| *l == what).unwrap_or_else(|| panic!("no {what:?} in {log:#?}"));
+    let part = format!("/keep/run.sh{}", local::PART);
+    assert!(at(format!("put {part}")) < at(format!("chmod {had:03o} {part}")));
+    assert!(at(format!("chmod {had:03o} {part}")) < at(format!("mv {part} /keep/run.sh")));
+    // Nothing is there to protect for a new file.
+    at("put /keep/fresh.sh".into());
 }
 
 #[test]

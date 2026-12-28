@@ -9,7 +9,7 @@ QtObject {
 
     readonly property var defaults: ({
         timeout: 20, retries: 2, retryDelay: 5, upLimit: 0, downLimit: 0, transfers: 4, uploads: 0, downloads: 0,
-        onUpload: "ask", onDownload: "ask", safeUpload: false, keepTimes: true,
+        onUpload: "ask", onDownload: "ask", safeUpload: true, keepTimes: true,
         activeMode: false, activeAddress: "", activeFrom: 0, activeTo: 0,
         proxyKind: "", proxyHost: "", proxyPort: 1080, proxyUser: "",
         filters: "", masks: "", editor: "", editUpload: "ask", doubleClick: "transfer",

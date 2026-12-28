@@ -26,6 +26,7 @@
     QT_TRANSLATE_NOOP("Core", "Internal error"),
     QT_TRANSLATE_NOOP("Core", "No SSH agent is running. Start Pageant or the OpenSSH agent and add your key to it"),
     QT_TRANSLATE_NOOP("Core", "No free port for active mode"),
+    QT_TRANSLATE_NOOP("Core", "No temporary file could be made next to the old one. If this server only allows writing over it, turn off “Replace files under a temporary name” in the settings. %1"),
     QT_TRANSLATE_NOOP("Core", "Not connected to a server"),
     QT_TRANSLATE_NOOP("Core", "Nothing to transfer"),
     QT_TRANSLATE_NOOP("Core", "SSH error: %1"),

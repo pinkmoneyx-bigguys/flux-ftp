@@ -691,7 +691,9 @@ fn a_replaced_file_keeps_its_rights() {
     let log: Vec<String> = c.events.lock().unwrap().iter().filter(|(n, _)| n == "log")
         .flat_map(|(_, v)| v.as_array().unwrap().clone()).filter_map(|l| l["text"].as_str().map(String::from)).collect();
     let at = |what: String| log.iter().position(|l| *l == what).unwrap_or_else(|| panic!("no {what:?} in {log:#?}"));
-    let part = format!("/keep/run.sh{}", local::PART);
+    let part = log.iter().find_map(|l| l.strip_prefix("put /keep/run.sh.")).unwrap();
+    assert_eq!(part.len(), 8 + local::PART.len(), "{part}");
+    let part = format!("/keep/run.sh.{part}");
     assert!(at(format!("put {part}")) < at(format!("chmod {had:03o} {part}")));
     assert!(at(format!("chmod {had:03o} {part}")) < at(format!("mv {part} /keep/run.sh")));
     // Nothing is there to protect for a new file.

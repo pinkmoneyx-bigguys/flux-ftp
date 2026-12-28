@@ -10,12 +10,13 @@ use crate::listing::{Entry, Kind};
 use crate::local;
 use crate::msg;
 use crate::msg::Msg;
-use crate::remote::{self, Logger, Remote, Target, join, read_failed, write_failed};
+use crate::remote::{self, Logger, Remote, Target, join, parent, read_failed, write_failed};
 use crate::session::{Emit, Item, Session};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque, hash_map::RandomState};
 use std::fs;
+use std::hash::BuildHasher;
 use std::io::{Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering::Relaxed};
@@ -86,6 +87,9 @@ struct Job {
     /// Goes to a temporary name first.
     #[serde(default)]
     temp: bool,
+    /// What makes that name one nobody can guess: a link waiting under it would lead the file elsewhere.
+    #[serde(default)]
+    tag: String,
     /// Continues the file that was found at the destination.
     #[serde(default)]
     append: bool,
@@ -153,7 +157,11 @@ impl Job {
         !self.append && self.there.as_ref().is_some_and(|t| !t.link)
     }
     fn goes_to(&self) -> String {
-        if self.temp { format!("{}{}", self.remote, local::PART) } else { self.remote.clone() }
+        match (self.temp, self.tag.as_str()) {
+            (false, _) => self.remote.clone(),
+            (true, "") => format!("{}{}", self.remote, local::PART),
+            (true, tag) => format!("{}.{tag}{}", self.remote, local::PART),
+        }
     }
 }
 
@@ -830,6 +838,7 @@ impl Queue {
         job.stage = Stage::Running;
         if !job.started {
             job.temp = c.safe_upload && b.direction == Direction::Upload && job.takes_a_place();
+            job.tag = if job.temp { format!("{:08x}", RandomState::new().hash_one(job.id) as u32) } else { String::new() };
         }
         b.current = job.name.clone();
         st.turn = turn;
@@ -1020,6 +1029,20 @@ impl Queue {
     }
 }
 
+/// Makes `path` an empty file that is as closed to others as the one it is for, before anything is in it.
+fn keep_private(conn: &mut dyn Remote, path: &str, perms: u32, cancel: &Arc<AtomicBool>) -> Result<()> {
+    conn.upload(path, 0, &mut std::io::empty(), cancel, &|_| ())?;
+    // we still have to write into it
+    let refused = match conn.chmod(path, perms | 0o200) {
+        Err(e) if e.keeps_connection() => e,
+        r => return r,
+    };
+    // Some servers give every file the same rights and let nobody change them. Then there is nothing to lose.
+    let name = path.rsplit('/').next().unwrap_or(path);
+    let given = conn.list(parent(path))?.into_iter().find(|e| e.name == name).and_then(|e| e.perms);
+    if given.is_some_and(|p| p & 0o077 & !perms == 0) { Ok(()) } else { Err(refused) }
+}
+
 fn upload(conn: &mut dyn Remote, job: &Job, cancel: &Arc<AtomicBool>, start: &dyn Fn(u64), progress: &dyn Fn(u64)) -> Result<u64> {
     let mut file = fs::File::open(&job.local).map_err(|e| read_failed(&e))?;
     let meta = file.metadata().map_err(|e| read_failed(&e))?;
@@ -1032,6 +1055,14 @@ fn upload(conn: &mut dyn Remote, job: &Job, cancel: &Arc<AtomicBool>, start: &dy
         0
     };
     start(offset);
+    if job.temp
+        && offset == 0
+        && let Some(perms) = job.there.as_ref().and_then(|t| t.perms).filter(|p| p & 0o004 == 0)
+        && let Err(e) = keep_private(conn, &to, perms, cancel)
+    {
+        let _ = conn.delete(&to);
+        return Err(e);
+    }
     if offset == 0 || offset < size {
         file.seek(SeekFrom::Start(offset)).map_err(|e| read_failed(&e))?;
         conn.upload(&to, offset, &mut file, cancel, progress)?;
@@ -1124,6 +1155,7 @@ impl Scan<'_> {
                     there,
                     started: false,
                     temp: false,
+                    tag: String::new(),
                     append: false,
                     tries: 0,
                     scan: error.is_some(),
@@ -1287,4 +1319,115 @@ pub fn unique(name: &str, taken: impl Fn(&str) -> bool) -> String {
         _ => (name, ""),
     };
     (2..).map(|n| format!("{stem} ({n}){ext}")).find(|n| !taken(n)).unwrap()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Read, Write};
+
+    /// A server that notes what is asked of it. `lets`: rights can be changed; `gives`: those of a new file.
+    #[derive(Default)]
+    struct Fake {
+        said: Vec<String>,
+        lets: bool,
+        gives: u32,
+    }
+    impl Remote for Fake {
+        fn encrypted(&self) -> bool {
+            true
+        }
+        fn home(&mut self) -> Result<String> {
+            Ok("/".into())
+        }
+        fn list(&mut self, path: &str) -> Result<Vec<Entry>> {
+            self.said.push(format!("list {path}"));
+            let mut e = Entry::new("key.pem.1a2b3c4d.fluxpart".into(), Kind::File, Some(0), None);
+            e.perms = Some(self.gives);
+            Ok(vec![e])
+        }
+        fn is_dir(&mut self, _: &str) -> Result<bool> {
+            Ok(false)
+        }
+        fn size(&mut self, _: &str) -> Result<Option<u64>> {
+            Ok(None)
+        }
+        fn mkdir(&mut self, _: &str) -> Result<()> {
+            Ok(())
+        }
+        fn delete(&mut self, path: &str) -> Result<()> {
+            self.said.push(format!("delete {path}"));
+            Ok(())
+        }
+        fn rmdir(&mut self, _: &str) -> Result<()> {
+            Ok(())
+        }
+        fn rename(&mut self, _: &str, _: &str) -> Result<()> {
+            Ok(())
+        }
+        fn replace(&mut self, from: &str, to: &str) -> Result<()> {
+            self.said.push(format!("replace {from} {to}"));
+            Ok(())
+        }
+        fn chmod(&mut self, path: &str, mode: u32) -> Result<()> {
+            self.said.push(format!("chmod {mode:o} {path}"));
+            if self.lets { Ok(()) } else { Err(Error::Reply(502, "Not here".into())) }
+        }
+        fn set_modified(&mut self, _: &str, _: i64) -> Result<()> {
+            Ok(())
+        }
+        fn command(&mut self, _: &str) -> Result<()> {
+            Ok(())
+        }
+        fn noop(&mut self) -> Result<()> {
+            Ok(())
+        }
+        fn quit(&mut self) {}
+        fn download(&mut self, _: &str, _: u64, _: Option<u64>, _: &mut dyn Write, _: &Arc<AtomicBool>, _: &dyn Fn(u64)) -> Result<u64> {
+            Ok(0)
+        }
+        fn upload(&mut self, path: &str, _: u64, input: &mut dyn Read, _: &Arc<AtomicBool>, _: &dyn Fn(u64)) -> Result<u64> {
+            let mut b = vec![];
+            input.read_to_end(&mut b).unwrap();
+            self.said.push(format!("put {} {path}", b.len()));
+            Ok(b.len() as u64)
+        }
+    }
+
+    fn send(perms: Option<u32>, lets: bool, gives: u32) -> (bool, Vec<String>) {
+        let local = std::env::temp_dir().join(format!("flux-ftp-key-{perms:?}-{lets}-{gives}"));
+        fs::write(&local, "secret").unwrap();
+        let job: Job = serde_json::from_value(json!({
+            "id": 1, "local": local, "remote": "/ssl/key.pem", "name": "key.pem", "size": 6, "modified": null,
+            "there": { "size": 3, "modified": null, "rough": 0, "free": "key (2).pem", "perms": perms },
+            "stage": "running", "temp": true, "tag": "1a2b3c4d"
+        }))
+        .unwrap();
+        let mut server = Fake { lets, gives, ..Fake::default() };
+        let r = upload(&mut server, &job, &Arc::default(), &|_| (), &|_| ());
+        fs::remove_file(local).unwrap();
+        (r.is_ok(), server.said.iter().map(|s| s.replace("/ssl/key.pem.1a2b3c4d.fluxpart", "PART")).collect())
+    }
+
+    #[test]
+    fn a_private_file_is_private_before_anything_is_in_it() {
+        let (ok, said) = send(Some(0o600), true, 0o644);
+        assert!(ok);
+        assert_eq!(said, ["put 0 PART", "chmod 600 PART", "put 6 PART", "chmod 600 PART", "replace PART /ssl/key.pem"]);
+        // read-only: writable for us until it is written
+        assert_eq!(send(Some(0o440), true, 0o644).1[1..4], ["chmod 640 PART", "put 6 PART", "chmod 440 PART"]);
+        // others may read the old one: nothing to hide
+        assert_eq!(send(Some(0o755), true, 0o644).1, ["put 6 PART", "chmod 755 PART", "replace PART /ssl/key.pem"]);
+    }
+
+    #[test]
+    fn a_private_file_is_not_sent_where_others_could_read_it() {
+        let (ok, said) = send(Some(0o600), false, 0o644);
+        assert!(!ok);
+        assert_eq!(said, ["put 0 PART", "chmod 600 PART", "list /ssl", "delete PART"]);
+        // a server that gives every file the rights the old one has
+        let (ok, said) = send(Some(0o600), false, 0o600);
+        assert!(ok);
+        assert_eq!(said.last().unwrap(), "replace PART /ssl/key.pem");
+    }
 }

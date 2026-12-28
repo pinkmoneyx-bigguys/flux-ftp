@@ -44,13 +44,14 @@ namespace
         return QUrl(u"https://api.github.com/repos/%1/releases/latest"_s.arg(QStringLiteral(FLUX_REPOSITORY)));
     }
 
+    // The releases of this repository, and nothing else
     bool trusted(const QUrl &url)
     {
 #ifdef FLUX_DEVTOOLS
         if (url.host() == u"127.0.0.1")
             return true;
 #endif
-        return url.scheme() == u"https";
+        return url.toString().startsWith(u"https://github.com/" FLUX_REPOSITORY "/releases/download/"_s, Qt::CaseInsensitive);
     }
 
     // Put there by the setup, which can put a newer version in its place
@@ -96,7 +97,7 @@ Updater::Updater(QObject *parent)
 bool Updater::canInstall() const
 {
     // without a checksum to compare there is no telling what was downloaded
-    return installed() && !m_release.setupUrl.isEmpty() && (m_release.sha256.size() == 64);
+    return installed() && trusted(QUrl(m_release.setupUrl)) && (m_release.sha256.size() == 64);
 }
 
 bool Updater::automatic() const
@@ -238,7 +239,7 @@ void Updater::download()
     if (m_state != u"available")
         return;
     const QUrl url {m_release.setupUrl};
-    if (!canInstall() || !trusted(url))
+    if (!canInstall())
         return;
     QDir(workDir()).removeRecursively();
     QDir().mkpath(workDir());

@@ -54,7 +54,8 @@ try {
 $sums = foreach ($file in $setup, $zip) {
     '{0}  {1}' -f (Get-FileHash $file -Algorithm SHA256).Hash.ToLower(), (Split-Path $file -Leaf)
 }
-Set-Content -Path (Join-Path $dist 'SHA256SUMS.txt') -Value $sums -Encoding ascii
+# with plain line ends, or sha256sum -c takes the carriage return for a part of the name
+[System.IO.File]::WriteAllText((Join-Path $dist 'SHA256SUMS.txt'), ($sums -join "`n") + "`n")
 
 # 4. Release notes: this version's section of CHANGELOG.md, then the downloads
 $changelog = Get-Content (Join-Path $repo 'CHANGELOG.md') -Raw -Encoding UTF8

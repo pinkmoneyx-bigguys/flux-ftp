@@ -25,6 +25,8 @@ use std::time::{Duration, Instant, UNIX_EPOCH};
 
 const WORKER_IDLE: Duration = Duration::from_secs(20);
 const TICK: Duration = Duration::from_millis(100);
+/// The speed is an average over this long: data often goes in bursts.
+const SPEED_OVER: Duration = Duration::from_secs(3);
 const SAVE_EVERY: Duration = Duration::from_secs(4);
 /// While folders are still being read, a question waits this long, so that it covers more files.
 const GATHER: Duration = Duration::from_millis(1200);
@@ -196,7 +198,7 @@ struct Batch {
     #[serde(skip)]
     speed: f64,
     #[serde(skip)]
-    measured: Option<(Instant, u64)>,
+    measured: VecDeque<(Instant, u64)>,
     #[serde(skip)]
     served: u64,
 }
@@ -477,7 +479,7 @@ impl Queue {
                 cancel: Arc::default(),
                 current: String::new(),
                 speed: 0.0,
-                measured: None,
+                measured: VecDeque::new(),
                 served: 0,
             });
             id
@@ -729,16 +731,19 @@ impl Queue {
                     let mut st = me.state();
                     for b in &mut st.batches {
                         let now = b.wire.load(Relaxed);
-                        let (at, was) = *b.measured.get_or_insert((Instant::now(), now));
-                        let dt = at.elapsed().as_secs_f64();
-                        if b.running == 0 {
-                            b.speed = 0.0;
-                            b.measured = None;
-                        } else if dt > 0.05 {
-                            let v = now.saturating_sub(was) as f64 / dt;
-                            b.speed = if b.speed == 0.0 { v } else { b.speed * 0.9 + v * 0.1 };
-                            b.measured = Some((Instant::now(), now));
+                        // after a rest, or at the very start, the time counts from now
+                        if b.measured.back().is_none_or(|m| m.0.elapsed() > TICK * 10) {
+                            let was = b.measured.back().map_or(0, |m| m.1);
+                            b.measured = [(Instant::now(), was)].into();
                         }
+                        b.measured.push_back((Instant::now(), now));
+                        // while nothing moves, only the latest count is kept to start from
+                        let span = if b.running == 0 { Duration::ZERO } else { SPEED_OVER };
+                        while b.measured.len() > 1 && b.measured[1].0.elapsed() >= span {
+                            b.measured.pop_front();
+                        }
+                        let (at, was) = b.measured[0];
+                        b.speed = now.saturating_sub(was) as f64 / at.elapsed().as_secs_f64().max(0.5);
                     }
                     if st.saved.elapsed() > SAVE_EVERY {
                         me.save(&mut st);

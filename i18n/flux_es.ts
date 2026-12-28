@@ -665,6 +665,10 @@
 <context>
     <name>LogView</name>
     <message>
+        <source>Command for the server, for example SITE HELP</source>
+        <translation>Comando para el servidor, por ejemplo SITE HELP</translation>
+    </message>
+    <message>
         <source>What the servers say will appear here</source>
         <translation>Aquí aparecerá lo que digan los servidores</translation>
     </message>

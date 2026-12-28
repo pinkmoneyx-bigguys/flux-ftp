@@ -37,7 +37,29 @@ pub fn describe(e: &std::io::Error) -> Msg {
 }
 
 pub fn list(path: &Path) -> Result<Value, Msg> {
+    let path = &tidy(path);
     Ok(json!({ "path": path, "entries": entries(path)? }))
+}
+
+/// The one way to write a folder, however it was typed: "C:" alone would be the drive's current folder,
+/// and "C:/Sites/" is "C:\\Sites".
+fn tidy(path: &Path) -> PathBuf {
+    let text = path.to_string_lossy().trim().replace('/', "\\");
+    let bytes = text.as_bytes();
+    if bytes.len() < 2 || !bytes[0].is_ascii_alphabetic() || bytes[1] != b':' {
+        return path.into();
+    }
+    match text[2..].trim_matches('\\') {
+        "" => format!("{}\\", &text[..2]).into(),
+        rest => format!("{}\\{rest}", &text[..2]).into(),
+    }
+}
+
+#[test]
+fn folders_are_written_one_way() {
+    for (typed, meant) in [("C:", "C:\\"), ("c:/", "c:\\"), ("C:\\a\\", "C:\\a"), ("C:/a/b c", "C:\\a\\b c"), ("\\\\nas\\disk\\", "\\\\nas\\disk\\")] {
+        assert_eq!(tidy(Path::new(typed)), PathBuf::from(meant), "{typed}");
+    }
 }
 
 pub fn entries(path: &Path) -> Result<Vec<Entry>, Msg> {

@@ -7,6 +7,21 @@ Item {
     id: root
 
     property bool pinned: true
+    // a command of one's own is for FTP: SFTP has none
+    readonly property bool canCommand: Session.ready && Session.current.site.protocol !== "sftp"
+    function send() {
+        const line = command.text.trim()
+        if (!line)
+            return
+        root.pinned = true
+        command.field.selectAll()
+        Core.call("remote_command", { tab: Session.current.number, path: line }, (r, err) => {
+            if (!err)
+                return
+            lines.append({ dir: "error", line: err.message })
+            Qt.callLater(list.positionViewAtEnd)
+        })
+    }
     function clear() { lines.clear() }
     function copyAll() {
         const out = []
@@ -33,7 +48,7 @@ Item {
 
     ListView {
         id: list
-        anchors.fill: parent
+        anchors { left: parent.left; right: parent.right; top: parent.top; bottom: command.visible ? command.top : parent.bottom }
         topMargin: 8
         bottomMargin: 8
         model: lines
@@ -75,8 +90,18 @@ Item {
             }
         }
     }
+    UiInput {
+        id: command
+        objectName: "logCommand"
+        visible: root.canCommand
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: Theme.sp(3); topMargin: Theme.sp(1) }
+        iconPath: Icons.terminal
+        placeholderText: qsTr("Command for the server, for example SITE HELP")
+        field.font.family: text ? Theme.fontMono : Theme.font
+        onAccepted: root.send()
+    }
     Label {
-        anchors.centerIn: parent
+        anchors.centerIn: list
         visible: lines.count === 0
         text: qsTr("What the servers say will appear here")
         color: Theme.textFaint

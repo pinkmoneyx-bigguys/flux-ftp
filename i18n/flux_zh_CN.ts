@@ -663,6 +663,10 @@
 <context>
     <name>LogView</name>
     <message>
+        <source>Command for the server, for example SITE HELP</source>
+        <translation>发送给服务器的命令，例如 SITE HELP</translation>
+    </message>
+    <message>
         <source>What the servers say will appear here</source>
         <translation>服务器的回复会显示在这里</translation>
     </message>

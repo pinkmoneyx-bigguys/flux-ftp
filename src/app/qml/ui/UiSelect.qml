@@ -72,6 +72,7 @@ AbstractButton {
         }
         Text {
             Layout.fillWidth: true
+            textFormat: Text.PlainText
             text: root.currentLabel
             color: Theme.text
             font.family: Theme.fontText

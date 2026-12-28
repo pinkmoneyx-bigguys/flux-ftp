@@ -28,7 +28,7 @@ bool SingleInstance::handOver(const QStringList &arguments)
     m_mutex = ::CreateMutexW(nullptr, FALSE, MUTEX);
     if (::GetLastError() != ERROR_ALREADY_EXISTS)
         return false;
-    // Первая копия могла ещё не показать окно: немного ждём
+    // The first copy may not have shown its window yet: wait a little
     for (int i = 0; i < 30; ++i)
     {
         HWND found = nullptr;

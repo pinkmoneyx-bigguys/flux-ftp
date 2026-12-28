@@ -41,6 +41,7 @@ MenuItem {
         }
         Text {
             Layout.fillWidth: true
+            textFormat: Text.PlainText
             text: root.text
             color: root._fg
             font.family: Theme.fontText

@@ -1,16 +1,9 @@
 #include "core.h"
 
-#include <QClipboard>
+#include <QCoreApplication>
 #include <QDir>
-#include <QGuiApplication>
 #include <QJSEngine>
 #include <QJsonDocument>
-#include <QStandardPaths>
-#include <QUrl>
-
-#include <qt_windows.h>
-#include <shellapi.h>
-#include <shlobj.h>
 
 #include "flux_ftp.h"
 #include "uisettings.h"
@@ -19,7 +12,7 @@ using namespace Qt::Literals::StringLiterals;
 
 Core *Core::instance()
 {
-    static Core *core = new Core; // живёт до конца процесса: события приходят из потоков ядра
+    static Core *core = new Core; // lives as long as the process: events come from the core's threads
     return core;
 }
 
@@ -47,6 +40,30 @@ void Core::shutdown()
     flux_shutdown();
 }
 
+QString Core::text(const QJsonValue &message)
+{
+    if (!message.isObject())
+        return message.toString();
+    const QJsonObject o = message.toObject();
+    // The templates are listed in coremessages.h for the translators
+    const QString pattern = QCoreApplication::translate("Core", o.value(u"t"_s).toString().toUtf8().constData());
+    const QJsonArray args = o.value(u"a"_s).toArray();
+    // By hand: QString::arg() would also replace a "%2" that came in with the first argument
+    QString out;
+    for (qsizetype i = 0; i < pattern.size(); ++i)
+    {
+        const int n = pattern.at(i) == u'%' && i + 1 < pattern.size() ? pattern.at(i + 1).digitValue() : 0;
+        if (n > 0 && n <= args.size())
+        {
+            out += text(args.at(n - 1));
+            ++i;
+        }
+        else
+            out += pattern.at(i);
+    }
+    return out;
+}
+
 void Core::request(const QString &command, const QJsonObject &args, QObject *context, Reply reply)
 {
     const quint64 id = m_nextId++;
@@ -71,72 +88,35 @@ void Core::call(const QString &command, const QVariantMap &args, const QJSValue 
 
 void Core::onEvent(const QByteArray &name, const QByteArray &json)
 {
-    // "connect-phase" присылает голую строку, поэтому читаем через массив
-    const QJsonValue value = QJsonDocument::fromJson("[" + json + "]").array().at(0);
+    const QJsonDocument document = QJsonDocument::fromJson(json);
+    const QJsonObject o = document.object();
     if (name == "reply")
     {
-        const QJsonObject o = value.toObject();
         const Pending p = m_pending.take(static_cast<quint64>(o.value(u"id"_s).toDouble()));
-        if (p.reply && p.context)
-            p.reply(o.value(u"ok"_s), o.value(u"error"_s).toObject());
+        if (!p.reply || !p.context)
+            return;
+        QJsonObject error = o.value(u"error"_s).toObject();
+        if (!error.isEmpty())
+            error.insert(u"message"_s, text(error.value(u"message"_s)));
+        p.reply(o.value(u"ok"_s), error);
     }
     else if (name == "transfers")
-        emit transfers(value.toArray());
+        emit transfers(o);
     else if (name == "log")
-        emit log(value.toArray().toVariantList());
-    else if (name == "connect-phase")
-        emit phase(value.toString());
-}
-
-QString Core::computerName() const
-{
-    return qEnvironmentVariable("COMPUTERNAME");
-}
-
-QVariantList Core::places() const
-{
-    QVariantList out;
-    const auto add = [&out](const QString &key, QStandardPaths::StandardLocation where, const QString &name)
     {
-        const QString path = QStandardPaths::writableLocation(where);
-        if (!path.isEmpty() && QDir(path).exists())
-            out.append(QVariantMap {{u"key"_s, key}, {u"name"_s, name}, {u"path"_s, QDir::toNativeSeparators(path)}});
-    };
-    add(u"desktop"_s, QStandardPaths::DesktopLocation, u"Рабочий стол"_s);
-    add(u"downloads"_s, QStandardPaths::DownloadLocation, u"Загрузки"_s);
-    add(u"documents"_s, QStandardPaths::DocumentsLocation, u"Документы"_s);
-    add(u"pictures"_s, QStandardPaths::PicturesLocation, u"Изображения"_s);
-    return out;
-}
-
-bool Core::openPath(const QString &path) const
-{
-    const auto file = QDir::toNativeSeparators(path).toStdWString();
-    return reinterpret_cast<INT_PTR>(::ShellExecuteW(nullptr, L"open", file.c_str(), nullptr, nullptr, SW_SHOWNORMAL)) > 32;
-}
-
-void Core::reveal(const QString &path) const
-{
-    const auto file = QDir::toNativeSeparators(path).toStdWString();
-    if (PIDLIST_ABSOLUTE id = ::ILCreateFromPathW(file.c_str()))
-    {
-        ::SHOpenFolderAndSelectItems(id, 0, nullptr, 0);
-        ::ILFree(id);
+        QVariantList lines;
+        for (const QJsonValue &l : document.array())
+            lines.append(QVariantMap {{u"dir"_s, l[u"dir"_s].toString()}, {u"text"_s, text(l[u"text"_s])}});
+        emit log(lines);
     }
-}
-
-void Core::copyText(const QString &text) const
-{
-    QGuiApplication::clipboard()->setText(text);
-}
-
-QStringList Core::localPaths(const QList<QUrl> &urls) const
-{
-    QStringList out;
-    for (const QUrl &url : urls)
-    {
-        if (url.isLocalFile())
-            out.append(QDir::toNativeSeparators(url.toLocalFile()));
-    }
-    return out;
+    else if (name == "phase")
+        emit phase(o.value(u"tab"_s).toInt(), o.value(u"phase"_s).toString());
+    else if (name == "question")
+        emit question(o.toVariantMap());
+    else if (name == "task")
+        emit task(o.value(u"id"_s).toInt(), o.value(u"done"_s).toInt(), o.value(u"name"_s).toString());
+    else if (name == "found")
+        emit found(o.value(u"id"_s).toInt(), o.value(u"items"_s).toArray().toVariantList());
+    else if (name == "edited")
+        emit edited(o.toVariantMap());
 }

@@ -3,7 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import FluxFtp
 
-// Полоса между панелями и передачами: компьютер слева, сервер справа и канал между ними.
+// The strip between the panes and the transfers: this computer on the left, the server on the right, and
+// the channel between them.
 Item {
     id: channel
 
@@ -14,7 +15,7 @@ Item {
 
     implicitHeight: 60
 
-    // Точка, где файлы заходят в канал (сцена): "local" — левый берег, "remote" — правый
+    // The point of the scene where files enter the channel: "local" is the left shore, "remote" the right one
     function shore(side) {
         const n = side === "local" ? pcNode : serverNode
         return n.mapToItem(null, n.width / 2, n.height / 2)
@@ -38,7 +39,7 @@ Item {
         target: Transfers
         function onProgressed(batch) { Session.show(batch) }
         function onSettled(batch) {
-            if (batch.state !== "done" || Theme.reducedMotion || !channel.Window.window.visible
+            if (batch.state !== "done" || batch.site !== Transfers.site || Theme.reducedMotion || !channel.Window.window.visible
                     || channel.Window.window.visibility === Window.Minimized) {
                 Session.show(batch)
                 return
@@ -48,6 +49,10 @@ Item {
     }
     Connections {
         target: Session
+        function onCurrentChanged() {
+            upLane.reset()
+            downLane.reset()
+        }
         function onStatusChanged() {
             upLane.reset()
             downLane.reset()
@@ -60,7 +65,7 @@ Item {
             if (downLane.awake) downLane.tick(frameTime)
         }
     }
-    // без анимации — то же положение, только сразу
+    // without motion the same place, only at once
     Binding { target: upLane; property: "head"; value: Transfers.up.progress ?? 0; when: Theme.reducedMotion }
     Binding { target: upLane; property: "shown"; value: Transfers.up.active > 0 ? 1 : 0; when: Theme.reducedMotion }
     Binding { target: downLane; property: "head"; value: Transfers.down.progress ?? 0; when: Theme.reducedMotion }
@@ -89,7 +94,8 @@ Item {
         Text {
             id: pcName
             width: parent.width
-            text: Core.computerName
+            textFormat: Text.PlainText
+            text: Desktop.computerName
             color: Theme.text
             font.family: Theme.fontText
             font.pixelSize: Theme.textSm
@@ -134,12 +140,13 @@ Item {
                 color: Session.encrypted ? Theme.success : Theme.warn
                 HoverHandler { id: lockHover }
                 UiTooltip {
-                    text: Session.encrypted ? "Соединение зашифровано" : "Соединение без шифрования: пароль и файлы видны в сети"
+                    text: Session.encrypted ? qsTr("The connection is encrypted") : qsTr("Not encrypted: others on the network can read the password and the files")
                     shown: lockHover.hovered
                 }
             }
             Text {
                 width: Math.min(implicitWidth, 154)
+                textFormat: Text.PlainText
                 text: Session.siteName
                 color: Theme.text
                 font.family: Theme.fontText
@@ -168,7 +175,7 @@ Item {
         anchors.rightMargin: Theme.sp(4)
         height: parent.height
 
-        // обе дорожки сразу — расходятся, одна — идёт по середине
+        // two lanes at once part, a single one runs in the middle
         property real spread: upLane.awake && downLane.awake ? 13 : 0
         Behavior on spread {
             enabled: !Theme.reducedMotion
@@ -190,7 +197,7 @@ Item {
         Head { lane: downLane; iconPath: Icons.back; y: track.height / 2 + track.spread - height / 2 }
     }
 
-    // Голова волны: плитка со стрелкой, а рядом — проценты
+    // The head of the wave: a tile with an arrow, and the percentage beside it
     component Head: Item {
         id: head
         required property FlowLane lane
@@ -224,12 +231,12 @@ Item {
             }
         }
         Text {
-            // перед головой, чтобы не ложиться на волну; у самого берега прячется за ней
+            // ahead of the head, clear of the wave; close to the shore it moves above
             readonly property bool turned: head.lane.head > 0.88
             anchors.verticalCenter: parent.verticalCenter
             anchors.verticalCenterOffset: turned ? -20 : 0
             x: turned ? (head.width - width) / 2 : head.lane.direction > 0 ? head.width + 7 : -width - 7
-            text: head.lane.info.scanning ? "считаем файлы" : Math.round(head.lane.head * 100) + "%"
+            text: head.lane.info.scanning ? qsTr("counting files") : Math.round(head.lane.head * 100) + "%"
             color: Theme.text
             font.family: Theme.fontMono
             font.pixelSize: 11

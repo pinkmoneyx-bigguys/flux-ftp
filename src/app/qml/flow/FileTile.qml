@@ -1,13 +1,13 @@
 import QtQuick
 import FluxFtp
 
-// Плитка вида файла, как в таблицах Flux
+// The tile of a file kind, as in the tables of Flux
 Rectangle {
     id: tile
 
     property string category: "file"
     property real side: 24
-    property bool open: false // папка приоткрывается, когда над ней держат файлы
+    property bool open: false // a folder opens a little while files are held over it
     readonly property color tint: Format.kindColor(category)
     readonly property bool quiet: tint === Theme.textDim
 

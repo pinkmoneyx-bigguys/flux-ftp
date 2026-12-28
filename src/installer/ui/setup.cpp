@@ -21,6 +21,7 @@
 #include <QLocale>
 #include <QSaveFile>
 #include <QSet>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QStorageInfo>
@@ -39,9 +40,9 @@ namespace
     const QString SETUP_EXE = u"FluxFTPSetup.exe"_s;
     const QString SHORTCUT_NAME = u"Flux FTP.lnk"_s;
     const QString APP_NAME = u"Flux FTP"_s;
-    // ссылки, которые программа открывает, если попросить
+    // the links the program opens when asked to
     const QString URL_PROG_ID = u"FluxFTP.Url"_s;
-    const QStringList SCHEMES {u"ftp"_s, u"ftps"_s};
+    const QStringList SCHEMES {u"ftp"_s, u"ftps"_s, u"sftp"_s};
 
     Setup::Options g_options;
 
@@ -73,7 +74,15 @@ namespace
             return {};
         QStringList files;
         for (const QJsonValue &v : QJsonDocument::fromJson(file.readAll()).object().value(u"files"_s).toArray())
-            files.append(v.toString());
+        {
+            // The listed files get deleted, so the list may only name files inside the folder: no drives,
+            // no "..", nothing that means something in the script finish() writes
+            static const QRegularExpression odd {u"[:*?\"<>|%&^\\x00-\\x1f]"_s};
+            const QString path = QDir::cleanPath(QDir::fromNativeSeparators(v.toString()));
+            const bool inside = !path.isEmpty() && path != u"." && !path.startsWith(u'/') && path != u".." && !path.startsWith(u"../");
+            if (inside && !path.contains(odd))
+                files.append(path);
+        }
         return files;
     }
 
@@ -198,7 +207,7 @@ namespace
         return true;
     }
 
-    // Сохранённые пароли: ядро держит их в диспетчере учётных данных как «<сервер>.Flux FTP»
+    // Saved passwords: the core keeps them in the credential store as "<server>.Flux FTP"
     void deletePasswords()
     {
         DWORD count = 0;
@@ -321,13 +330,26 @@ QString Setup::defaultTargetDir()
 
 QString Setup::systemLanguage()
 {
+    static const QStringList codes {u"en"_s, u"ru"_s, u"uk"_s, u"de"_s, u"es"_s, u"fr"_s, u"pt_BR"_s, u"pl"_s, u"zh_CN"_s};
     for (const QString &wanted : QLocale::system().uiLanguages())
     {
-        const QLocale::Language language = QLocale(wanted).language();
-        if ((language == QLocale::Russian) || (language == QLocale::Ukrainian) || (language == QLocale::Belarusian))
-            return u"ru"_s;
-        if (language == QLocale::English)
-            return u"en"_s;
+        const QLocale locale {wanted};
+        if (locale.language() == QLocale::Chinese)
+        {
+            if ((locale.script() != QLocale::TraditionalChineseScript) && (locale.territory() != QLocale::Taiwan)
+                && (locale.territory() != QLocale::HongKong))
+            {
+                return u"zh_CN"_s;
+            }
+            continue;
+        }
+        if (locale.language() == QLocale::Portuguese)
+            return u"pt_BR"_s;
+        for (const QString &code : codes)
+        {
+            if (QLocale(code).language() == locale.language())
+                return code;
+        }
     }
     return u"en"_s;
 }
@@ -619,7 +641,7 @@ void Setup::uninstall()
     for (const QString &file : files)
     {
         // this program and the Qt it runs on stay until it quits (finish() removes them then)
-        if (!file.contains(u"..") && !QFile::remove(target.filePath(file)) && QFileInfo::exists(target.filePath(file)))
+        if (!QFile::remove(target.filePath(file)) && QFileInfo::exists(target.filePath(file)))
             m_leftovers.append(file);
         m_progress = 0.8 * (++i) / std::max<qsizetype>(1, files.size());
         QMetaObject::invokeMethod(this, &Setup::progressChanged);

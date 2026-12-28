@@ -1,11 +1,11 @@
 import QtQuick
 import FluxFtp
 
-// Плитки, которые перелетают между строками и каналом. Слой поверх окна, мышь сквозь него проходит.
+// Tiles that fly between the rows and the channel. A layer over the window that lets the mouse through.
 Item {
     id: layer
 
-    // from, to: точки сцены; category: вид файла
+    // from, to: points of the scene; category: kind of the file
     function fly(from, to, category, delay, landing) {
         if (Theme.reducedMotion)
             return
@@ -22,7 +22,7 @@ Item {
             property int delay
             property bool landing
             property real t: 0
-            // дуга: сначала вбок, затем вниз (или наоборот при посадке)
+            // an arc: sideways first, then down (the other way round when landing)
             readonly property point bend: landing ? Qt.point(to.x, from.y - 34) : Qt.point(from.x + (to.x - from.x) * 0.25, Math.min(from.y, to.y) - 26)
             readonly property real u: 1 - t
 

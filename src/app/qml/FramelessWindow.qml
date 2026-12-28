@@ -9,7 +9,7 @@ import FluxFtp
 ApplicationWindow {
     id: window
 
-    property bool quiet: false // стенд проверки: невидимое окно, без фокуса и мыши
+    property bool quiet: false // the test bench: an invisible window without focus or mouse
     property Item titleArea: null
     property Item minimizeButton: null
     property Item maximizeButton: null

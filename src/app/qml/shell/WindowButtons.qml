@@ -57,7 +57,7 @@ RowLayout {
     WindowButton {
         id: minBtn
         visible: root.showMinimize
-        text: "Свернуть"
+        text: qsTr("Minimize")
         iconPath: Icons.minimize
         onClicked: root.Window.window.showMinimized()
     }
@@ -65,13 +65,13 @@ RowLayout {
         id: maxBtn
         visible: root.showMaximize
         readonly property bool maximized: root.Window.window && root.Window.window.visibility === Window.Maximized
-        text: maximized ? "Восстановить" : "Развернуть"
+        text: maximized ? qsTr("Restore") : qsTr("Maximize")
         iconPath: Icons.maximize
         onClicked: maximized ? root.Window.window.showNormal() : root.Window.window.showMaximized()
     }
     WindowButton {
         id: closeBtn
-        text: "Закрыть"
+        text: qsTr("Close")
         iconPath: Icons.close
         danger: true
         onClicked: root.Window.window.close()

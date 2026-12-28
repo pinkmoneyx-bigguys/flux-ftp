@@ -1,8 +1,8 @@
 import QtQuick
 import FluxFtp
 
-// Перетаскивание между панелями: стопка плиток под курсором наклоняется по ходу движения,
-// а панель под ней показывает, куда упадут файлы.
+// Dragging between the panes: a stack of tiles under the pointer leans into the movement, and the pane
+// below shows where the files will land.
 Item {
     id: layer
 
@@ -10,9 +10,10 @@ Item {
     property string from
     property var items: []
     property point pointer
-    // {side, row}: панель под курсором и папка в ней (row -1 — сама открытая папка); null — бросать некуда
+    // {side, path, row, node}: the pane under the pointer, the folder that takes the files, and its row in the
+    // list or in the tree (-1: the open folder itself); null: they cannot be dropped here
     property var target: null
-    // ищет цель под точкой сцены; задаёт Main
+    // finds the target under a point of the scene; set by Main
     property var probe: () => null
 
     signal dropped(var items, string from, var target)
@@ -78,7 +79,7 @@ Item {
             }
         }
 
-        // под первой плашкой видны края следующих
+        // the edges of the next ones show below the first
         Repeater {
             model: Math.min(3, layer.items.length)
             Rectangle {
@@ -100,15 +101,12 @@ Item {
             y: 7
             category: layer.items.length > 0 ? layer.items[0].category : "file"
         }
-        Text {
+        Label {
             x: 40
             y: 0
             width: layer.items.length > 1 ? 130 : 160
             height: 38
             text: layer.items.length > 0 ? layer.items[0].name : ""
-            color: Theme.text
-            font.family: Theme.fontText
-            font.pixelSize: Theme.textSm
             elide: Text.ElideMiddle
             verticalAlignment: Text.AlignVCenter
         }

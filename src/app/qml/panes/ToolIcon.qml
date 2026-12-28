@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import FluxFtp
 
-// Кнопка-значок панели и заголовка окна с подсказкой
+// An icon button of a pane or the title bar, with a tooltip
 AbstractButton {
     id: root
 

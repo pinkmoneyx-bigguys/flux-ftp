@@ -26,7 +26,7 @@ QtObject {
     readonly property string play: "M7 4.5v15l12-7.5z"
 
     // --- Things ----------------------------------------------------------------------------------
-    // Знак Flux FTP (он же на значке программы, tools/make_ico.py): волна Flux между двумя берегами
+    // The mark of Flux FTP (also on the program icon, tools/make_ico.py): the wave of Flux between two shores
     readonly property string logo: "M5.5 12A1.25 1.25 0 1 1 3 12A1.25 1.25 0 1 1 5.5 12ZM21 12A1.25 1.25 0 1 1 18.5 12A1.25 1.25 0 1 1 21 12ZM5.5 12C7.6 12 7.4 7.5 9.1 7.5C11.2 7.5 12.8 16.5 14.9 16.5C16.6 16.5 16.4 12 18.5 12"
     readonly property string archive: "M3 3h18a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"
     readonly property string lock: "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"
@@ -68,5 +68,16 @@ QtObject {
     readonly property string link: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
     readonly property string music: "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
     readonly property string docText: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"
+    readonly property string filePlus: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 14.5h6M12 11.5v6"
+    readonly property string tree: "M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1zM20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1zM3 5a2 2 0 0 0 2 2h3M3 3v13a2 2 0 0 0 2 2h3"
+    readonly property string compare: "M5 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM17 9h.01M17 13h.01"
+    readonly property string filter: "M3 5h18l-7 8.5V19l-4 2v-7.5z"
+    readonly property string bookmark: "M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"
+    readonly property string shield: "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"
+    readonly property string merge: "M7 3v6a6 6 0 0 0 6 6h4M7 21v-7M14 12l3 3-3 3"
+    readonly property string queue: "M4 6h16M4 12h10M4 18h7M17 14v6M14 17h6"
+    readonly property string first: "M5 4h14M12 20V9M7 13l5-5 5 5"
+    readonly property string power: "M12 3v9M18.4 7.6a9 9 0 1 1-12.8 0"
+    readonly property string columns: "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM9 4v16M15 4v16"
     readonly property string app: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM3 9h18"
 }

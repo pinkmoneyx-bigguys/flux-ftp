@@ -68,7 +68,7 @@ Surface {
             variant: "ghost"
             iconPath: Icons.x
             implicitHeight: 22
-            Accessible.name: "Очистить"
+            Accessible.name: qsTr("Clear")
             onClicked: field.text = ""
         }
     }

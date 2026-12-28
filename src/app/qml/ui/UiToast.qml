@@ -70,6 +70,7 @@ Rectangle {
         Text {
             Layout.fillWidth: true
             Layout.maximumWidth: 300
+            textFormat: Text.PlainText
             text: root.text
             color: Theme.text
             font.family: Theme.fontText

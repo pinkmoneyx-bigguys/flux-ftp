@@ -30,7 +30,7 @@ class Setup : public QObject
     Q_PROPERTY(QString version READ version CONSTANT FINAL)
     // the version already installed for this user, "" if none
     Q_PROPERTY(QString installedVersion READ installedVersion CONSTANT FINAL)
-    // the UI language: "en" or "ru"
+    // the UI language, one of those in Strings.js
     Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged FINAL)
 
     Q_PROPERTY(QString targetDir READ targetDir WRITE setTargetDir NOTIFY targetChanged FINAL)

@@ -86,6 +86,7 @@ AbstractButton {
             }
             Text {
                 visible: !root._iconOnly && root.text !== ""
+                textFormat: Text.PlainText
                 text: root.text
                 color: root._fg
                 font.family: Theme.fontText

@@ -1,13 +1,13 @@
 import QtQuick
 import FluxFtp
 
-// Одна дорожка канала: где сейчас голова волны, какой у неё размах и видна ли она вообще.
-// Числа ведёт tick() каждый кадр, поэтому скорость и прогресс перетекают, а не прыгают.
+// One lane of the channel: where the head of the wave is, how far it swings and whether it shows at all.
+// tick() moves the numbers every frame, so speed and progress flow instead of jumping.
 QtObject {
     id: lane
 
-    property int direction: 1 // 1 — отправка, -1 — скачивание
-    // {active, scanning, progress, speed} из Transfers
+    property int direction: 1 // 1: upload, -1: download
+    // {active, scanning, progress, speed} from Transfers
     property var info: ({ active: 0 })
     property color tint
 
@@ -15,14 +15,14 @@ QtObject {
     property real amp: 0
     property real shown: 0
     property real flow: 0
-    // партии, которые дойдут до берега вместе с волной
+    // batches that reach the shore together with the wave
     property var arriving: []
     readonly property bool busy: info.active > 0
     readonly property bool awake: busy || shown > 0.002 || arriving.length > 0
 
     signal arrived(var batches)
 
-    // Партия закончилась. Последняя в своём направлении доезжает до конца, остальные показываем сразу.
+    // A batch has finished. The last one of its direction rides to the end, the others show at once.
     function finish(batch) {
         if (busy) {
             arrived([batch])
@@ -50,7 +50,7 @@ QtObject {
                 arrived(list)
             }
         }
-        // размах растёт с логарифмом скорости: и мегабайт, и сто мегабайт в секунду видны
+        // the swing grows with the logarithm of the speed: one megabyte a second shows, and so do a hundred
         const push = busy ? 3 + Math.min(6.5, Math.log2(1 + (info.speed ?? 0) / 131072)) : landing ? 4 : 0
         amp += (push - amp) * ease(landing || busy ? 5 : 9)
         shown += ((busy || landing ? 1 : 0) - shown) * ease(busy || landing ? 12 : 5)

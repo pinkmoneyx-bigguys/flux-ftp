@@ -3,9 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import FluxFtp
 
-// Таблица файлов одной панели: заголовок с сортировкой, строки, выделение мышью и клавиатурой,
-// правка имени на месте. Мышь ведёт одна область поверх списка: так перетаскивание не обрывается,
-// когда список под ним обновляется.
+// The file table of a pane: a header that sorts and resizes, rows, selection by mouse and keyboard, renaming
+// in place. A single area over the list handles the mouse, so that a drag survives a refresh of the list.
 Item {
     id: root
 
@@ -14,12 +13,40 @@ Item {
     required property DragLayer dnd
     readonly property alias list: list
     readonly property bool editing: editor.visible
-    readonly property bool compact: width < 430
-    readonly property int rowHeight: 36
+    readonly property int rowHeight: 34
     readonly property int hovered: mouse.containsMouse && !dnd.active ? mouse.row : -1
-    // папка, над которой держат перетаскиваемые файлы
+    // the folder the dragged files are held over
     readonly property int dropRow: (dnd.active && dnd.target && dnd.target.side === side) ? dnd.target.row : externalRow
     property int externalRow: -1
+
+    // --- Columns ---------------------------------------------------------------------------------
+    readonly property var columnNames: ({ size: qsTr("Size"), modified: qsTr("Modified"), type: qsTr("Type"), perms: qsTr("Permissions"), owner: qsTr("Owner") })
+    readonly property var columnOrder: side === "remote" ? ["size", "modified", "perms", "type", "owner"] : ["size", "modified", "type"]
+    property var wanted: UiSettings.layoutValue(side + "Shown", side === "remote" ? "size modified perms" : "size modified").split(" ")
+    property var widths: Object.assign({ size: 78, modified: 124, type: 76, perms: 92, owner: 96 }, UiSettings.columnWidths(side))
+    // the ones that fit: the name keeps its room, the last columns give way first
+    readonly property var shown: {
+        const out = {}
+        let left = width - Theme.sp(8) - 34 - 150
+        for (const key of columnOrder) {
+            if (!wanted.includes(key))
+                continue
+            left -= widths[key] + 14
+            if (left < 0)
+                break
+            out[key] = true
+        }
+        return out
+    }
+    function toggleColumn(key) {
+        wanted = wanted.includes(key) ? wanted.filter(k => k !== key) : wanted.concat([key])
+        UiSettings.setLayoutValue(side + "Shown", wanted.join(" "))
+    }
+    function resizeColumn(key, to) {
+        const next = Object.assign({}, widths)
+        next[key] = Math.round(Math.max(48, Math.min(320, to)))
+        widths = next
+    }
 
     signal activated(int row)
     signal menuRequested(point at)
@@ -29,7 +56,7 @@ Item {
         const r = Math.floor(p / rowHeight)
         return p >= 0 && r < list.count ? r : -1
     }
-    // Середина плитки строки в координатах сцены; null, если строки не видно
+    // Middle of a row's tile in the scene; null when the row is out of view
     function tilePoint(row) {
         const y = row * rowHeight + list.originY - list.contentY + rowHeight / 2
         if (row < 0 || y < 0 || y > list.height)
@@ -40,7 +67,7 @@ Item {
         if (row < 0)
             return
         list.positionViewAtIndex(row, ListView.Contain)
-        // нижнюю строку поднимаем над полоской действий
+        // the last row rises above the action bar
         const under = (row + 1) * rowHeight + list.originY - list.contentY - (list.height - list.bottomMargin)
         if (list.bottomMargin > 0 && under > 0)
             list.contentY += under
@@ -67,7 +94,7 @@ Item {
             entrance.play(direction)
         }
     }
-    // Список въезжает оттуда, куда мы идём: внутрь — справа, наружу — слева
+    // The list comes in from where we are going: from the right when deeper, from the left when outwards
     ParallelAnimation {
         id: entrance
         property real from: 0
@@ -86,6 +113,10 @@ Item {
         id: hc
         property string key
         property bool alignRight: false
+        readonly property bool resizable: key !== "name"
+        visible: key === "name" || root.shown[key] === true
+        text: root.columnNames[key] ?? ""
+        Layout.preferredWidth: resizable ? root.widths[key] : -1
         readonly property bool sorted: root.pane.sortKey === key
         Layout.fillHeight: true
         hoverEnabled: true
@@ -97,15 +128,14 @@ Item {
         contentItem: RowLayout {
             spacing: 4
             layoutDirection: hc.alignRight ? Qt.RightToLeft : Qt.LeftToRight
-            Text {
+            Label {
+                Layout.maximumWidth: Math.max(10, hc.width - 16)
                 text: hc.text
                 color: hc.hovered || hc.sorted ? Theme.text : Theme.textFaint
                 Behavior on color { enabled: !Theme.reducedMotion; ColorAnimation { duration: Theme.durFast } }
-                font.family: Theme.fontText
-                font.pixelSize: 11
+                font.pixelSize: Theme.textXs
                 font.weight: Font.Medium
-                font.letterSpacing: 0.6
-                font.capitalization: Font.AllUppercase
+                elide: Text.ElideRight
             }
             Icon {
                 opacity: hc.sorted ? 1 : 0
@@ -119,22 +149,65 @@ Item {
             }
             Item { Layout.fillWidth: true }
         }
+        TapHandler { acceptedButtons: Qt.RightButton; onTapped: columnMenu.popup() }
+        // the left edge pulls the width: the name column takes what is left over
+        MouseArea {
+            visible: hc.resizable
+            x: -10
+            width: 9
+            height: parent.height
+            cursorShape: Qt.SplitHCursor
+            preventStealing: true
+            property real from
+            property real start
+            onPressed: e => { from = mapToItem(root, e.x, 0).x; start = root.widths[hc.key] }
+            onPositionChanged: e => { if (pressed) root.resizeColumn(hc.key, start + from - mapToItem(root, e.x, 0).x) }
+            onReleased: UiSettings.setColumnWidths(root.side, root.widths)
+        }
+    }
+    UiMenu {
+        id: columnMenu
+        Instantiator {
+            model: root.columnOrder
+            onObjectAdded: (i, o) => columnMenu.insertItem(i, o)
+            onObjectRemoved: (i, o) => columnMenu.removeItem(o)
+            UiMenuItem {
+                required property string modelData
+                readonly property bool on: root.wanted.includes(modelData)
+                text: root.columnNames[modelData]
+                iconPath: on ? Icons.check : ""
+                leftPadding: on ? 8 : 32
+                onTriggered: root.toggleColumn(modelData)
+            }
+        }
+    }
+
+    component Cell: Label {
+        property string key
+        visible: root.shown[key] === true
+        Layout.preferredWidth: root.widths[key]
+        color: Theme.textDim
+        font.pixelSize: Theme.textXs
+        elide: Text.ElideRight
     }
 
     Rectangle {
         id: header
         width: parent.width
-        height: 32
+        height: 30
         color: Theme.light ? "#FAFAFA" : "#111111"
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: Theme.sp(4) + 34
             anchors.rightMargin: Theme.sp(4)
-            spacing: 16
-            HeadCell { text: "Имя"; key: "name"; Layout.fillWidth: true }
-            HeadCell { text: "Размер"; key: "size"; alignRight: true; Layout.preferredWidth: 76 }
-            HeadCell { visible: !root.compact; text: "Изменён"; key: "modified"; Layout.preferredWidth: 112 }
+            spacing: 14
+            HeadCell { text: qsTr("Name"); key: "name"; Layout.fillWidth: true }
+            HeadCell { key: "size"; alignRight: true }
+            HeadCell { key: "modified" }
+            HeadCell { key: "perms"; visible: root.shown.perms === true }
+            HeadCell { key: "type" }
+            HeadCell { key: "owner"; visible: root.shown.owner === true }
         }
     }
 
@@ -183,7 +256,7 @@ Item {
         displaced: Transition {
             enabled: !Theme.reducedMotion
             NumberAnimation { properties: "y"; duration: Theme.durSlow; easing.type: Theme.easing.type; easing.bezierCurve: Theme.easing.bezierCurve }
-            // прерванное появление не должно оставить строку полупрозрачной
+            // an interrupted entrance must not leave a row half transparent
             NumberAnimation { properties: "opacity,scale"; to: 1; duration: Theme.durFast }
         }
 
@@ -195,6 +268,9 @@ Item {
             required property string category
             required property real size
             required property real modified
+            required property string perms
+            required property string owner
+            required property string mark
             required property bool isHidden
             required property bool selected
             required property bool fresh
@@ -215,7 +291,7 @@ Item {
                      : rowItem.isHovered ? Theme.alpha(Theme.muted, 0.5) : Theme.alpha(Theme.muted, 0)
                 Behavior on color { enabled: !Theme.reducedMotion; ColorAnimation { duration: 90 } }
             }
-            // приехавший файл: подсветка, которая медленно гаснет
+            // a file that has just arrived: a light that slowly goes out
             Rectangle {
                 id: arrivalGlow
                 anchors.fill: parent
@@ -245,42 +321,39 @@ Item {
                 anchors.fill: parent
                 anchors.leftMargin: Theme.sp(4)
                 anchors.rightMargin: Theme.sp(4)
-                spacing: 16
+                spacing: 14
                 opacity: rowItem.isHidden ? 0.55 : 1
 
                 FileTile {
-                    Layout.rightMargin: -6
+                    Layout.rightMargin: -4
                     category: rowItem.category
                     open: rowItem.isDrop
                     scale: rowItem.isDrop ? 1.12 : 1
                     Behavior on scale { enabled: !Theme.reducedMotion; NumberAnimation { duration: Theme.durMed; easing.type: Easing.OutBack } }
                 }
-                Text {
+                RowLayout {
                     Layout.fillWidth: true
-                    text: rowItem.name
-                    color: Theme.text
-                    font.family: Theme.fontText
-                    font.pixelSize: Theme.textSm
-                    font.weight: rowItem.kind === "dir" ? Font.Medium : Font.Normal
-                    elide: Text.ElideMiddle
+                    spacing: 8
+                    Label {
+                        Layout.fillWidth: true
+                        text: rowItem.name
+                        font.weight: rowItem.kind === "dir" ? Font.Medium : Font.Normal
+                        elide: Text.ElideMiddle
+                    }
+                    // what the comparison found
+                    Label {
+                        visible: text !== ""
+                        text: ({ only: qsTr("only here"), newer: qsTr("newer"), older: qsTr("older"), differs: qsTr("differs") })[rowItem.mark] ?? ""
+                        color: ({ only: Theme.info, newer: Theme.success, older: Theme.textDim, differs: Theme.warn })[rowItem.mark] ?? Theme.textDim
+                        font.pixelSize: 11
+                        font.weight: Font.Medium
+                    }
                 }
-                Text {
-                    Layout.preferredWidth: 76
-                    text: rowItem.kind === "file" ? Format.size(rowItem.size) : ""
-                    color: Theme.textDim
-                    font.family: Theme.fontMono
-                    font.pixelSize: 12
-                    horizontalAlignment: Text.AlignRight
-                }
-                Text {
-                    visible: !root.compact
-                    Layout.preferredWidth: 112
-                    text: rowItem.modified >= 0 ? Format.date(rowItem.modified) : ""
-                    color: Theme.textDim
-                    font.family: Theme.fontText
-                    font.pixelSize: Theme.textXs
-                    elide: Text.ElideRight
-                }
+                Cell { key: "size"; text: rowItem.kind === "file" ? Format.size(rowItem.size) : ""; font.family: Theme.fontMono; horizontalAlignment: Text.AlignRight }
+                Cell { key: "modified"; text: rowItem.modified >= 0 ? Format.date(rowItem.modified) : "" }
+                Cell { key: "perms"; text: rowItem.perms; font.family: Theme.fontMono }
+                Cell { key: "type"; text: Format.type(rowItem.name, rowItem.kind) }
+                Cell { key: "owner"; text: rowItem.owner }
             }
         }
 
@@ -356,7 +429,7 @@ Item {
         property point start
         property bool deferred: false
 
-        // колесо прокручивает список и под неподвижным курсором
+        // the wheel moves the list under a resting pointer too
         function track() { row = containsMouse ? root.rowAt(mouseY + list.y) : -1 }
         Connections { target: list; function onContentYChanged() { mouse.track() } }
 
@@ -378,7 +451,7 @@ Item {
             } else if (e.modifiers & Qt.ShiftModifier) {
                 root.pane.select(row, FilePane.Range)
             } else if (root.pane.isSelected(row)) {
-                deferred = true // может, это начало перетаскивания всей группы
+                deferred = true // this may be the start of dragging the whole group
             } else {
                 root.pane.select(row, FilePane.One)
             }
@@ -391,7 +464,7 @@ Item {
             const at = mapToItem(null, e.x, e.y)
             if (root.dnd.active) {
                 root.dnd.drag(at)
-            } else if (Session.ready && root.pane.selectedCount > 0 && row >= 0 && !root.pane.atDrives
+            } else if (root.pane.selectedCount > 0 && row >= 0 && !root.pane.atDrives
                        && Math.hypot(e.x - start.x, e.y - start.y) > 7) {
                 deferred = false
                 root.dnd.begin(root.side, root.pane.selectedItems(), at)
@@ -409,7 +482,7 @@ Item {
         }
         onCanceled: root.dnd.cancel()
         onDoubleClicked: e => {
-            // папка может открыться раньше, чем кнопку отпустят: новую строку под курсором не выделяем
+            // the folder may open before the button is released: the new row under the pointer stays unselected
             deferred = false
             if (e.button === Qt.LeftButton && row >= 0)
                 root.activated(row)
@@ -428,8 +501,13 @@ Item {
         visible: false
         z: 10
         x: Theme.sp(4) + 28
-        y: list.y + row * root.rowHeight + list.originY - list.contentY + 4
-        width: Math.max(160, root.width - x - (root.compact ? 100 : 224))
+        y: list.y + row * root.rowHeight + list.originY - list.contentY + 3
+        width: {
+            let w = root.width - x - Theme.sp(3)
+            for (const key in root.shown)
+                w -= root.widths[key] + 14
+            return Math.max(160, w)
+        }
         height: 28
         leftPadding: 7
         rightPadding: 7
@@ -445,7 +523,7 @@ Item {
             border.width: 1
             border.color: Theme.ring
         }
-        Accessible.name: "Новое имя"
+        Accessible.name: qsTr("New name")
         function finish(commit) {
             if (!visible)
                 return
@@ -465,12 +543,11 @@ Item {
         spacing: Theme.sp(3)
         visible: root.pane.ready && root.pane.count === 0
         FileTile { anchors.horizontalCenter: parent.horizontalCenter; category: "dir"; side: 40; open: true }
-        Text {
+        Label {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.pane.filter !== "" ? "Нет имён с «" + root.pane.filter + "»" : root.pane.totalCount > 0 ? "Здесь только скрытые файлы" : "Папка пуста"
+            text: root.pane.filter !== "" ? qsTr("No names match “%1”").arg(root.pane.filter)
+                : root.pane.totalCount > 0 ? (root.pane.hideSame && root.pane.compareMode !== "" ? qsTr("Nothing differs") : qsTr("Everything here is hidden by the filters")) : qsTr("This folder is empty")
             color: Theme.textDim
-            font.family: Theme.fontText
-            font.pixelSize: Theme.textSm
         }
     }
 }

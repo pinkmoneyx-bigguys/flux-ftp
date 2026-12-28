@@ -8,6 +8,9 @@
 
 #include <memory>
 
+class QJSEngine;
+class QQmlEngine;
+
 // Interface choices, kept in %LOCALAPPDATA%\FluxFTP\settings.ini.
 // Tests set FLUXFTP_SETTINGS=memory to keep everything in memory.
 class UiSettings : public QObject
@@ -19,17 +22,14 @@ class UiSettings : public QObject
 
     // "default" (dark), "light" or "system" (as Windows apps); anything else reads as "default"
     Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY styleChanged FINAL)
-    // UI language: "" follows Windows, else "en" or "ru"
-    Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged FINAL)
 
 public:
-    explicit UiSettings(QObject *parent = nullptr);
+    static UiSettings *instance();
+    static UiSettings *create(QQmlEngine *, QJSEngine *);
     ~UiSettings() override;
 
     QString style() const;
     void setStyle(const QString &style);
-    QString language() const;
-    void setLanguage(const QString &language);
 
     // Column widths a table remembers, {columnKey: pixels}; {} when never set
     Q_INVOKABLE QVariantMap columnWidths(const QString &table) const;
@@ -40,10 +40,7 @@ public:
     Q_INVOKABLE QVariant layoutValue(const QString &key, const QVariant &defaultValue) const;
     Q_INVOKABLE void setLayoutValue(const QString &key, const QVariant &value);
 
-    // Saved option sets of dialogs ("Options/<dialog>"), e.g. the extraction dialog's "Save settings"
-    Q_INVOKABLE QVariantMap options(const QString &dialog) const;
-    Q_INVOKABLE void setOptions(const QString &dialog, const QVariantMap &values);
-    // A plain value ("Section/Key"), written out at once: Explorer's menu reads some of them
+    // A plain value ("Section/Key"), written out at once
     Q_INVOKABLE QVariant setting(const QString &key, const QVariant &defaultValue) const;
     Q_INVOKABLE void setSetting(const QString &key, const QVariant &value);
 
@@ -52,14 +49,13 @@ public:
 
 signals:
     void styleChanged();
-    void languageChanged();
 
 private:
+    UiSettings();
     QVariant value(const QString &key, const QVariant &defaultValue = {}) const;
     void store(const QString &key, const QVariant &value);
 
     std::unique_ptr<QSettings> m_settings; // null: memory only
     QVariantMap m_memory;
     QString m_style;
-    QString m_language;
 };

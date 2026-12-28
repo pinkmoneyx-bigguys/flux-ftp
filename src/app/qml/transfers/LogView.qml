@@ -2,12 +2,21 @@ import QtQuick
 import QtQuick.Controls.Basic
 import FluxFtp
 
-// Разговор с сервером: команды и ответы
+// The talk with the servers: commands and answers
 Item {
     id: root
 
     property bool pinned: true
     function clear() { lines.clear() }
+    function copyAll() {
+        const out = []
+        for (let i = 0; i < lines.count; ++i) {
+            const l = lines.get(i)
+            out.push(({ out: "> ", in: "< ", error: "! " }[l.dir] ?? "  ") + l.line)
+        }
+        Desktop.copyText(out.join("\n"))
+    }
+    readonly property int count: lines.count
 
     ListModel { id: lines }
     Connections {
@@ -43,34 +52,33 @@ Item {
             Icon {
                 x: Theme.sp(4)
                 y: 5
-                path: entry.dir === "out" ? Icons.forward : entry.dir === "in" ? Icons.back : Icons.info
+                path: entry.dir === "error" ? Icons.alert : entry.dir === "out" ? Icons.forward : entry.dir === "in" ? Icons.back : Icons.info
                 size: 11
                 strokeWidth: 2.2
-                color: entry.dir === "out" ? Theme.upload : entry.dir === "in" ? Theme.download : Theme.textFaint
+                color: entry.dir === "error" ? Theme.error : entry.dir === "out" ? Theme.upload : entry.dir === "in" ? Theme.download : Theme.textFaint
             }
             TextEdit {
                 id: text
                 x: Theme.sp(4) + 22
                 y: 2
                 width: parent.width - x - Theme.sp(4)
+                textFormat: TextEdit.PlainText
                 text: entry.line
                 readOnly: true
                 selectByMouse: true
                 selectionColor: Theme.selection
                 selectedTextColor: Theme.text
-                color: /^[45]\d\d/.test(entry.line) && entry.dir === "in" ? Theme.error : entry.dir === "out" ? Theme.text : Theme.textDim
+                color: entry.dir === "error" || /^[45]\d\d/.test(entry.line) && entry.dir !== "out" ? Theme.error : entry.dir === "out" ? Theme.text : Theme.textDim
                 font.family: Theme.fontMono
                 font.pixelSize: 12
                 wrapMode: TextEdit.Wrap
             }
         }
     }
-    Text {
+    Label {
         anchors.centerIn: parent
         visible: lines.count === 0
-        text: "Здесь появится разговор с сервером"
+        text: qsTr("What the servers say will appear here")
         color: Theme.textFaint
-        font.family: Theme.fontText
-        font.pixelSize: Theme.textSm
     }
 }

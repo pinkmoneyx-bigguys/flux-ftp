@@ -3,8 +3,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import FluxFtp
 
-// Нижняя часть карточки: передачи, скорость и журнал. Верхний край тянется, двойной щелчок по нему
-// возвращает обычную высоту.
+// The lower part of the card: the queue, the speed and the log. The upper edge can be dragged, a double click
+// on it restores the usual height.
 Item {
     id: root
 
@@ -13,7 +13,6 @@ Item {
     property real chosenHeight: UiSettings.layoutValue("transfersHeight", 0)
     property real maxHeight: 400
     readonly property real openHeight: Math.max(130, Math.min(maxHeight, chosenHeight > 0 ? chosenHeight : 204))
-    signal errorsRequested(var batch)
     signal closeRequested()
 
     implicitHeight: open ? openHeight : 0
@@ -38,7 +37,7 @@ Item {
                 x: Theme.sp(4)
                 variant: "line"
                 currentKey: root.tab
-                model: [{ key: "list", label: "Передачи", count: Transfers.activeCount }, { key: "speed", label: "Скорость" }, { key: "log", label: "Журнал" }]
+                model: [{ key: "list", label: qsTr("Queue"), count: Transfers.activeCount }, { key: "speed", label: qsTr("Speed") }, { key: "log", label: qsTr("Log") }]
                 onActivated: key => root.tab = key
             }
             Row {
@@ -47,21 +46,76 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
                 UiButton {
-                    visible: root.tab === "log" || (root.tab === "list" && Transfers.count > Transfers.activeCount)
+                    visible: root.tab === "log" && log.count > 0
                     implicitHeight: 28
                     variant: "ghost"
                     focusPolicy: Qt.NoFocus
-                    text: root.tab === "log" ? "Очистить" : "Убрать завершённые"
-                    onClicked: root.tab === "log" ? log.clear() : Transfers.dismissSettled()
+                    text: qsTr("Copy all")
+                    onClicked: log.copyAll()
                 }
-                ToolIcon { text: "Свернуть"; placement: "top"; iconPath: Icons.chevronDown; onClicked: root.closeRequested() }
+                UiButton {
+                    objectName: "clearDone"
+                    visible: root.tab === "log" ? log.count > 0 : root.tab === "list" && Transfers.count > Transfers.activeCount
+                    implicitHeight: 28
+                    variant: "ghost"
+                    focusPolicy: Qt.NoFocus
+                    text: root.tab === "log" ? qsTr("Clear") : qsTr("Remove finished")
+                    onClicked: root.tab === "log" ? log.clear() : Core.call("queue_clear")
+                }
+                UiSelect {
+                    objectName: "queueShow"
+                    visible: root.tab === "list" && Transfers.count > 0
+                    implicitHeight: 28
+                    implicitWidth: 132
+                    text: qsTr("Show")
+                    currentKey: list.show
+                    model: [{ key: "all", label: qsTr("All") }, { key: "active", label: qsTr("Unfinished") }, { key: "failed", label: qsTr("With errors") }, { key: "done", label: qsTr("Finished") }]
+                    onActivated: key => list.show = key
+                }
+                ToolIcon {
+                    objectName: "pauseQueue"
+                    visible: root.tab === "list" && (Transfers.activeCount > 0 || Transfers.paused)
+                    placement: "top"
+                    text: Transfers.paused ? qsTr("Start the queue") : qsTr("Pause the queue")
+                    iconPath: Transfers.paused ? Icons.play : Icons.pause
+                    ink: Transfers.paused ? Theme.warn : hovered ? Theme.text : Theme.textDim
+                    onClicked: Core.call("queue_pause", { id: 0, on: !Transfers.paused })
+                }
+                ToolIcon {
+                    objectName: "afterQueue"
+                    visible: root.tab === "list"
+                    placement: "top"
+                    text: qsTr("When the queue is done")
+                    iconPath: Icons.power
+                    checked: Options.afterQueue !== ""
+                    onClicked: after.popup(this, 0, height + 4)
+                    UiMenu {
+                        id: after
+                        implicitWidth: 230
+                        Instantiator {
+                            model: [{ key: "", label: qsTr("Do nothing") }, { key: "close", label: qsTr("Quit Flux FTP") }, { key: "sleep", label: qsTr("Sleep") },
+                                    { key: "hibernate", label: qsTr("Hibernate") }, { key: "shutdown", label: qsTr("Shut down") }]
+                            onObjectAdded: (i, o) => after.insertItem(i, o)
+                            onObjectRemoved: (i, o) => after.removeItem(o)
+                            UiMenuItem {
+                                required property var modelData
+                                readonly property bool on: Options.afterQueue === modelData.key
+                                text: modelData.label
+                                iconPath: on ? Icons.check : ""
+                                leftPadding: on ? 8 : 32
+                                onTriggered: Options.afterQueue = modelData.key
+                            }
+                        }
+                    }
+                }
+                ToolIcon { text: qsTr("Hide"); placement: "top"; iconPath: Icons.chevronDown; onClicked: root.closeRequested() }
             }
             Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
         }
         Item {
             anchors.fill: parent
             anchors.topMargin: head.height
-            TransferList { anchors.fill: parent; visible: root.tab === "list"; onErrorsRequested: batch => root.errorsRequested(batch) }
+            TransferList { id: list; anchors.fill: parent; visible: root.tab === "list" }
             SpeedGraph { anchors.fill: parent; anchors.margins: Theme.sp(4); anchors.topMargin: Theme.sp(3); anchors.bottomMargin: Theme.sp(2); visible: root.tab === "speed" }
             LogView { id: log; anchors.fill: parent; visible: root.tab === "log" }
         }

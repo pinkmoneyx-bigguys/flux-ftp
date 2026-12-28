@@ -33,18 +33,18 @@ void DevScript::run(QQmlApplicationEngine *engine, QQuickWindow *window, const Q
     QTimer::singleShot(400, dev, [=]
     {
         QWindowSystemInterface::handleFocusWindowChanged<QWindowSystemInterface::SynchronousDelivery>(window);
-        dev->say(u"показано %1, видно %2"_s.arg(window->isExposed()).arg(window->isVisible()));
+        dev->say(u"shown %1, visible %2"_s.arg(window->isExposed()).arg(window->isVisible()));
         QFile source(file);
         if (!source.open(QIODevice::ReadOnly))
             return QCoreApplication::exit(2);
         auto *context = new QQmlContext(QQmlEngine::contextForObject(window), dev);
         context->setContextProperty(u"dev"_s, dev);
-        for (const char *name : {"Session", "Theme", "Transfers", "UiSettings", "Core"})
+        for (const char *name : {"Session", "Theme", "Transfers", "UiSettings", "Core", "Options", "Languages", "Desktop"})
             context->setContextProperty(QString::fromLatin1(name), engine->singletonInstance<QObject *>("FluxFtp", name));
         QQmlExpression script(context, window, QString::fromUtf8(source.readAll()));
         script.evaluate();
         if (script.hasError())
-            dev->say(u"ОШИБКА "_s + script.error().toString());
+            dev->say(u"ERROR "_s + script.error().toString());
         QCoreApplication::exit(script.hasError() ? 3 : 0);
     });
 }
@@ -65,14 +65,14 @@ bool DevScript::until(const QJSValue &condition, int ms)
         const QJSValue v = condition.call();
         if (v.isError())
         {
-            say(u"ОШИБКА "_s + v.toString());
+            say(u"ERROR "_s + v.toString());
             return false;
         }
         if (v.toBool())
             return true;
         wait(20);
     }
-    say(u"НЕ ДОЖДАЛИСЬ "_s + condition.toString());
+    say(u"TIMED OUT "_s + condition.toString());
     return false;
 }
 
@@ -88,8 +88,23 @@ QQuickItem *DevScript::find(const QString &objectName, int index) const
             return item;
         queue.append(item->childItems());
     }
-    const_cast<DevScript *>(this)->say(u"НЕТ ЭЛЕМЕНТА "_s + objectName);
+    const_cast<DevScript *>(this)->say(u"NO ITEM "_s + objectName);
     return nullptr;
+}
+
+bool DevScript::has(const QString &objectName) const
+{
+    QList<QQuickItem *> queue {m_window->contentItem()};
+    while (!queue.isEmpty())
+    {
+        QQuickItem *item = queue.takeFirst();
+        if (!item->isVisible())
+            continue;
+        if (item->objectName() == objectName)
+            return true;
+        queue.append(item->childItems());
+    }
+    return false;
 }
 
 QPointF DevScript::at(QQuickItem *item, double fx, double fy) const
@@ -184,5 +199,5 @@ QString DevScript::frames(int ms)
     });
     wait(ms);
     disconnect(c);
-    return u"%1 к/с, худший кадр %2 мс"_s.arg(count * 1000 / ms).arg(worst);
+    return u"%1 fps, worst frame %2 ms"_s.arg(count * 1000 / ms).arg(worst);
 }

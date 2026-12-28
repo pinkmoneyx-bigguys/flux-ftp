@@ -15,6 +15,8 @@ Popup {
     // Items on the left of the footer (secondary actions)
     property alias footerLeftItems: footerLeftRow.data
     property real preferredWidth: 512
+    // nothing between the text and the buttons
+    property bool bare: false
 
     parent: Overlay.overlay
     anchors.centerIn: parent
@@ -58,6 +60,7 @@ Popup {
 
             Text {
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: root.title
                 color: Theme.text
                 font.family: Theme.fontText
@@ -70,6 +73,7 @@ Popup {
             Text {
                 visible: root.description !== ""
                 Layout.fillWidth: true
+                textFormat: Text.PlainText
                 text: root.description
                 color: Theme.textDim
                 font.family: Theme.fontText
@@ -81,6 +85,7 @@ Popup {
 
         ColumnLayout {
             id: bodyColumn
+            visible: !root.bare
             Layout.fillWidth: true
             // a dialog given a height (a long list in it) shares it out here
             Layout.fillHeight: true

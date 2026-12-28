@@ -2,35 +2,75 @@ import QtQuick
 import QtQuick.Layouts
 import FluxFtp
 
-// Вопрос с кнопками. actions: [{key, text, variant}]; ответ — answered(key), "" — отмена.
+// A question with buttons: ask({title, text, lines, fields, actions, cancel}, answer).
+//   lines    names, or {name, message}, shown as a list
+//   fields   [{label, text, secret}] to fill in
+//   actions  [{key, text, variant}]
+// answer(key, values) gets "" when cancelled. A question that comes while another is open waits for its turn.
 UiDialog {
     id: root
 
     property var actions: []
-    property var lines: []       // имена или [{name, message}] списком
-    property string cancelText: "Отмена"
+    property var lines: []
+    property var fields: []
+    property string cancelText
+    property var _waiting: []
     property var _answer: null
 
     preferredWidth: 460
+    bare: lines.length === 0 && fields.length === 0
 
     function ask(options, answer) {
+        if (visible) {
+            _waiting.push([options, answer])
+            return
+        }
         title = options.title
         description = options.text ?? ""
         lines = options.lines ?? []
+        fields = options.fields ?? []
         actions = options.actions
-        cancelText = options.cancel ?? "Отмена"
+        cancelText = options.cancel ?? qsTr("Cancel")
         _answer = answer
         open()
-        cancel.forceActiveFocus(Qt.TabFocusReason)
+        if (fields.length > 0)
+            inputs.itemAt(0).input.field.forceActiveFocus()
+        else
+            cancel.forceActiveFocus(Qt.TabFocusReason)
     }
     function reply(key) {
-        const f = _answer
+        const f = _answer, values = fields.map((x, i) => inputs.itemAt(i).input.text)
         _answer = null
         close()
         if (f)
-            f(key)
+            f(key, values)
     }
-    onClosed: if (_answer) reply("")
+    onClosed: {
+        if (_answer)
+            reply("")
+        fields = []
+        const next = _waiting.shift()
+        if (next)
+            Qt.callLater(() => root.ask(next[0], next[1]))
+    }
+
+    Repeater {
+        id: inputs
+        model: root.fields.length
+        Field {
+            required property int index
+            readonly property alias input: box
+            label: root.fields[index]?.label ?? ""
+            UiInput {
+                id: box
+                objectName: "answerField"
+                Layout.fillWidth: true
+                text: root.fields[parent.parent.index]?.text ?? ""
+                field.echoMode: root.fields[parent.parent.index]?.secret ? TextInput.Password : TextInput.Normal
+                onAccepted: root.reply(root.actions[0].key)
+            }
+        }
+    }
 
     Rectangle {
         visible: root.lines.length > 0
@@ -52,20 +92,16 @@ UiDialog {
                 required property var modelData
                 width: ListView.view.width
                 padding: 4
-                Text {
+                Label {
                     width: parent.width - 8
                     text: entry.modelData.name ?? entry.modelData
-                    color: Theme.text
-                    font.family: Theme.fontText
-                    font.pixelSize: Theme.textSm
                     elide: Text.ElideMiddle
                 }
-                Text {
+                Label {
                     visible: entry.modelData.message !== undefined
                     width: parent.width - 8
                     text: entry.modelData.message ?? ""
                     color: Theme.textDim
-                    font.family: Theme.fontText
                     font.pixelSize: Theme.textXs
                     wrapMode: Text.Wrap
                 }

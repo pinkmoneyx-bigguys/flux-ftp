@@ -6,7 +6,7 @@
 
 class QWindow;
 
-// Одно окно на пользователя: вторая копия передаёт свои аргументы (ссылку ftp://) первой и выходит.
+// One window per person: a second copy hands its arguments (an ftp:// link) to the first and exits.
 class SingleInstance final : public QObject, public QAbstractNativeEventFilter
 {
     Q_OBJECT
@@ -15,7 +15,7 @@ public:
     explicit SingleInstance(QObject *parent = nullptr);
     ~SingleInstance() override;
 
-    // true — уже запущена другая копия, аргументы ей переданы
+    // true: another copy is running and has got the arguments
     bool handOver(const QStringList &arguments);
     void watch(QWindow *window);
 

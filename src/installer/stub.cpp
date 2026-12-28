@@ -47,8 +47,14 @@ namespace
         wchar_t name[LOCALE_NAME_MAX_LENGTH] = {};
         ::LCIDToLocaleName(MAKELCID(::GetUserDefaultUILanguage(), SORT_DEFAULT), name, LOCALE_NAME_MAX_LENGTH, 0);
         const std::wstring lang = std::wstring(name).substr(0, 2);
-        if ((lang == L"ru") || (lang == L"uk") || (lang == L"be"))
-            return L"Подготовка установки…";
+        if (lang == L"ru") return L"Подготовка установки…";
+        if (lang == L"uk") return L"Підготовка встановлення…";
+        if (lang == L"de") return L"Installation wird vorbereitet…";
+        if (lang == L"es") return L"Preparando la instalación…";
+        if (lang == L"fr") return L"Préparation de l’installation…";
+        if (lang == L"pt") return L"Preparando a instalação…";
+        if (lang == L"pl") return L"Przygotowywanie instalacji…";
+        if (lang == L"zh") return L"正在准备安装…";
         return L"Preparing the setup…";
     }
 
@@ -429,6 +435,8 @@ namespace
 
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int)
 {
+    // Setups run from the Downloads folder, where anything may lie around: libraries come from Windows only
+    ::SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);
     ::SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
 
     wchar_t self[MAX_PATH * 4] = {};

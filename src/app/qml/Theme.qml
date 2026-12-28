@@ -13,7 +13,7 @@ QtObject {
     // --- Look -----------------------------------------------------------------------------------
     // Plain property bound to the saved choice, so tests can switch it without touching the profile
     property string style: UiSettings.style
-    readonly property bool glass: false // Liquid Glass здесь нет, но общие компоненты Flux о нём спрашивают
+    readonly property bool glass: false // there is no glass look here, but the shared components of Flux ask for it
     readonly property bool light: style === "light"
                                   || (style === "system" && Application.styleHints.colorScheme === Qt.ColorScheme.Light)
 
@@ -112,7 +112,7 @@ QtObject {
     readonly property int durFast: 150
     readonly property int durMed: 240
     readonly property int durSlow: 340
-    // Движение по экрану (перелёт, смена папки): мягкий разгон и торможение
+    // Movement across the screen (a flight, a change of folder): soft at both ends
     readonly property var glide: ({ type: Easing.BezierSpline, bezierCurve: [0.65, 0, 0.2, 1, 1, 1] })
     // Value changes of bars and gauges: long enough to read as movement, not as a jump
     readonly property int durValue: 600

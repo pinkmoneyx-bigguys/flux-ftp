@@ -3,6 +3,7 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QJSEngine>
 #include <QStandardPaths>
 
 using namespace Qt::Literals::StringLiterals;
@@ -14,19 +15,25 @@ namespace
         return ((style == u"light") || (style == u"system")) ? style : u"default"_s;
     }
 
-    QString normalizedLanguage(const QString &language)
-    {
-        return ((language == u"en") || (language == u"ru")) ? language : QString();
-    }
-
     bool inMemory()
     {
         return qEnvironmentVariable("FLUXFTP_SETTINGS") == u"memory";
     }
 }
 
-UiSettings::UiSettings(QObject *parent)
-    : QObject(parent)
+UiSettings *UiSettings::instance()
+{
+    static UiSettings *settings = new UiSettings;
+    return settings;
+}
+
+UiSettings *UiSettings::create(QQmlEngine *, QJSEngine *)
+{
+    QJSEngine::setObjectOwnership(instance(), QJSEngine::CppOwnership);
+    return instance();
+}
+
+UiSettings::UiSettings()
 {
     if (!inMemory())
     {
@@ -36,14 +43,13 @@ UiSettings::UiSettings(QObject *parent)
     // FLUXFTP_STYLE overrides the saved look (window captures of both looks)
     const QString forced = qEnvironmentVariable("FLUXFTP_STYLE");
     m_style = normalizedStyle(forced.isEmpty() ? value(u"Appearance/Style"_s).toString() : forced);
-    m_language = normalizedLanguage(value(u"Appearance/Language"_s).toString());
 }
 
 UiSettings::~UiSettings() = default;
 
 QString UiSettings::dataDir()
 {
-    // Стенд проверки держит настройки отдельно
+    // The test bench keeps its settings apart
     if (const QString dir = qEnvironmentVariable("FLUXFTP_DATA"); !dir.isEmpty())
         return dir;
     // Portable mode: a "portable" file next to the program keeps everything beside it
@@ -81,21 +87,6 @@ void UiSettings::setStyle(const QString &style)
     emit styleChanged();
 }
 
-QString UiSettings::language() const
-{
-    return m_language;
-}
-
-void UiSettings::setLanguage(const QString &language)
-{
-    const QString value = normalizedLanguage(language);
-    if (value == m_language)
-        return;
-    m_language = value;
-    store(u"Appearance/Language"_s, m_language);
-    emit languageChanged();
-}
-
 QVariantMap UiSettings::columnWidths(const QString &table) const
 {
     const QVariantMap stored = value(u"Layout/%1Columns"_s.arg(table)).toMap();
@@ -118,10 +109,7 @@ void UiSettings::setColumnWidths(const QString &table, const QVariantMap &widths
 
 QVariant UiSettings::layoutValue(const QString &key, const QVariant &defaultValue) const
 {
-    QVariant result = value(u"Layout/"_s + key, defaultValue);
-    if (defaultValue.isValid() && result.canConvert(defaultValue.metaType()))
-        result.convert(defaultValue.metaType());
-    return result;
+    return setting(u"Layout/"_s + key, defaultValue);
 }
 
 void UiSettings::setLayoutValue(const QString &key, const QVariant &value)
@@ -129,19 +117,13 @@ void UiSettings::setLayoutValue(const QString &key, const QVariant &value)
     store(u"Layout/"_s + key, value);
 }
 
-QVariantMap UiSettings::options(const QString &dialog) const
-{
-    return value(u"Options/"_s + dialog).toMap();
-}
-
-void UiSettings::setOptions(const QString &dialog, const QVariantMap &values)
-{
-    store(u"Options/"_s + dialog, values);
-}
-
 QVariant UiSettings::setting(const QString &key, const QVariant &defaultValue) const
 {
-    return value(key, defaultValue);
+    // the INI file hands everything back as strings
+    QVariant result = value(key, defaultValue);
+    if (defaultValue.isValid() && result.canConvert(defaultValue.metaType()))
+        result.convert(defaultValue.metaType());
+    return result;
 }
 
 void UiSettings::setSetting(const QString &key, const QVariant &value)

@@ -16,20 +16,26 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-    // Больше стольких перестановок глазом не проследить: список меняется целиком
-    constexpr int ANIMATED_CHANGES = 300;
-
-    // Порядок имён как в Проводнике: числа по величине, латиница, затем кириллица. Ключ берём у Windows сами:
-    // QCollatorSortKey сравнивает его словами, а не байтами, и алфавиты перемешиваются.
-    QByteArray nameKey(const QString &name)
+    // 0644 as "rw-r--r--"
+    QString rightsText(uint mode)
     {
-        constexpr DWORD flags = LCMAP_SORTKEY | LINGUISTIC_IGNORECASE | SORT_DIGITSASNUMBERS;
-        const auto *text = reinterpret_cast<const wchar_t *>(name.utf16());
-        const int size = LCMapStringEx(L"ru-RU", flags, text, int(name.size()), nullptr, 0, nullptr, nullptr, 0);
-        QByteArray key(size, Qt::Uninitialized);
-        LCMapStringEx(L"ru-RU", flags, text, int(name.size()), reinterpret_cast<wchar_t *>(key.data()), size, nullptr, nullptr, 0);
-        return key;
+        QString text = u"rwxrwxrwx"_s;
+        for (int i = 0; i < 9; ++i)
+        {
+            if (!(mode & (1u << (8 - i))))
+                text[i] = u'-';
+        }
+        for (int i = 0; i < 3; ++i) // set user, set group, sticky
+        {
+            const int at = i * 3 + 2;
+            if (mode & (1u << (11 - i)))
+                text[at] = i < 2 ? (text.at(at) == u'x' ? u's' : u'S') : (text.at(at) == u'x' ? u't' : u'T');
+        }
+        return text;
     }
+
+    // The eye cannot follow more moves than this: the list changes as a whole
+    constexpr int ANIMATED_CHANGES = 300;
 
     QString categoryOf(const QString &name, const QString &kind)
     {
@@ -56,6 +62,40 @@ namespace
         return dot < 0 ? kind : known.value(name.sliced(dot + 1).toLower(), kind);
     }
 
+    bool matches(const QString &name, const QList<QRegularExpression> &masks)
+    {
+        return std::any_of(masks.cbegin(), masks.cend(), [&name](const QRegularExpression &m) { return m.match(name).hasMatch(); });
+    }
+
+    QRegularExpression maskOf(const QString &mask)
+    {
+        return QRegularExpression(QRegularExpression::wildcardToRegularExpression(mask, QRegularExpression::NonPathWildcardConversion)
+            , QRegularExpression::CaseInsensitiveOption);
+    }
+
+    QJsonArray pathsOf(const QVariantList &items)
+    {
+        QJsonArray paths;
+        for (const QVariant &i : items)
+            paths.append(i.toMap().value(u"path"_s).toString());
+        return paths;
+    }
+
+    // Only what the core knows
+    QJsonArray coreItems(const QVariantList &items)
+    {
+        QJsonArray out;
+        for (const QVariant &i : items)
+        {
+            const QJsonObject o = QJsonObject::fromVariantMap(i.toMap());
+            QJsonObject item;
+            for (const QString &key : {u"path"_s, u"name"_s, u"kind"_s, u"size"_s, u"modified"_s})
+                item.insert(key, o.value(key));
+            out.append(item);
+        }
+        return out;
+    }
+
     QString baseName(const QString &path)
     {
         static const QRegularExpression tail(u"[\\\\/]+$"_s);
@@ -68,6 +108,27 @@ namespace
 FilePane::FilePane(QObject *parent)
     : QAbstractListModel(parent)
 {
+    connect(Core::instance(), &Core::task, this, [this](int id, int done, const QString &name)
+    {
+        if (m_job.value(u"id"_s).toInt() != id)
+            return;
+        QVariantMap job = m_job;
+        job.insert(u"done"_s, done);
+        job.insert(u"name"_s, name);
+        setJob(job);
+    });
+}
+
+// The order of Explorer: numbers by value, then the alphabets of the user's language. The key comes from
+// Windows itself: QCollatorSortKey compares it by words and not by bytes, which mixes the alphabets.
+QByteArray FilePane::nameKey(const QString &name)
+{
+    constexpr DWORD flags = LCMAP_SORTKEY | LINGUISTIC_IGNORECASE | SORT_DIGITSASNUMBERS;
+    const auto *text = reinterpret_cast<const wchar_t *>(name.utf16());
+    const int size = LCMapStringEx(LOCALE_NAME_USER_DEFAULT, flags, text, int(name.size()), nullptr, 0, nullptr, nullptr, 0);
+    QByteArray key(size, Qt::Uninitialized);
+    LCMapStringEx(LOCALE_NAME_USER_DEFAULT, flags, text, int(name.size()), reinterpret_cast<wchar_t *>(key.data()), size, nullptr, nullptr, 0);
+    return key;
 }
 
 int FilePane::rowCount(const QModelIndex &parent) const
@@ -88,10 +149,12 @@ QVariant FilePane::data(const QModelIndex &index, int role) const
     case CategoryRole: return e.category;
     case SizeRole: return e.size;
     case ModifiedRole: return e.modified;
+    case PermsRole: return e.perms;
+    case OwnerRole: return e.owner;
+    case MarkRole: return e.mark;
     case HiddenRole: return e.hidden;
     case SelectedRole: return m_selected.contains(e.name);
     case FreshRole: return m_fresh.contains(e.name);
-    case TransferRole: return m_transferring.contains(e.name);
     default: return {};
     }
 }
@@ -100,10 +163,10 @@ QHash<int, QByteArray> FilePane::roleNames() const
 {
     return {{NameRole, "name"}, {KindRole, "kind"}, {CategoryRole, "category"}, {SizeRole, "size"}
         , {ModifiedRole, "modified"}, {HiddenRole, "isHidden"}, {SelectedRole, "selected"}, {FreshRole, "fresh"}
-        , {TransferRole, "transferring"}};
+        , {PermsRole, "perms"}, {OwnerRole, "owner"}, {MarkRole, "mark"}};
 }
 
-// ---------- Пути. Локальный "" — список дисков ----------
+// ---------- Paths. The local "" is the list of drives ----------
 
 QString FilePane::join(const QString &dir, const QString &name) const
 {
@@ -177,7 +240,7 @@ QString FilePane::cleanPath(const QString &raw) const
     return p;
 }
 
-// ---------- Загрузка ----------
+// ---------- Loading ----------
 
 QList<FilePane::Entry> FilePane::parse(const QVariantList &list) const
 {
@@ -198,6 +261,10 @@ QList<FilePane::Entry> FilePane::parse(const QVariantList &list) const
         e.size = e.kind == u"dir" ? -1 : number(u"size"_s);
         e.modified = number(u"modified"_s);
         e.hidden = m.value(u"hidden"_s).toBool();
+        if (const QVariant mode = m.value(u"perms"_s); !mode.isNull())
+            e.perms = rightsText(mode.toUInt());
+        e.owner = m.value(u"owner"_s).toString();
+        e.rough = m.value(u"rough"_s).toInt();
         out.append(std::move(e));
     }
     return out;
@@ -216,7 +283,7 @@ void FilePane::fetch(const QString &path, std::function<void(const QString &, co
         });
         return;
     }
-    Core::instance()->request(m_remote ? u"remote_list"_s : u"local_list"_s, {{u"path"_s, path}}, this
+    Core::instance()->request(m_remote ? u"remote_list"_s : u"local_list"_s, {{u"path"_s, path}, {u"tab"_s, m_tab}}, this
         , [this, done](const QJsonValue &result, const QJsonObject &error)
     {
         done(result[u"path"_s].toString(), parse(result[u"entries"_s].toArray().toVariantList()), error.value(u"message"_s).toString());
@@ -291,7 +358,7 @@ void FilePane::land(const QString &path, QList<Entry> entries, History history)
     };
     const int direction = !had || same ? 0 : deeper(old, path) ? 1 : deeper(path, old) ? -1 : 0;
 
-    // Вышли из папки — курсор остаётся на ней
+    // Left a folder: the cursor stays on it
     QString from;
     if (direction < 0)
     {
@@ -325,7 +392,7 @@ void FilePane::land(const QString &path, QList<Entry> entries, History history)
     m_selected = from.isEmpty() ? QSet<QString>() : QSet<QString> {from};
     m_current = m_anchor = from;
     m_fresh.clear();
-    m_transferring.clear();
+    compare();
     if (!m_filter.isEmpty())
     {
         m_filter.clear();
@@ -337,6 +404,7 @@ void FilePane::land(const QString &path, QList<Entry> entries, History history)
     emit pathChanged();
     emit countChanged();
     emit selectionChanged();
+    emit listed();
     emit navigated(direction);
 }
 
@@ -362,7 +430,7 @@ void FilePane::reset()
     m_current.clear();
     m_anchor.clear();
     m_fresh.clear();
-    m_transferring.clear();
+    setJob({});
     beginResetModel();
     m_rows.clear();
     endResetModel();
@@ -371,6 +439,7 @@ void FilePane::reset()
     emit pathChanged();
     emit countChanged();
     emit selectionChanged();
+    emit listed();
 }
 
 void FilePane::refresh(const QStringList &fresh)
@@ -387,15 +456,25 @@ void FilePane::refresh(const QStringList &fresh)
             return setNotice(error);
         m_all = entries;
         m_fresh = QSet<QString>(fresh.cbegin(), fresh.cend());
+        compare();
         rebuild(true);
+        emit listed();
     });
 }
 
-// ---------- Порядок строк ----------
+// ---------- The rows and their order ----------
 
 QList<FilePane::Entry> FilePane::arranged() const
 {
     const QString q = m_filter.trimmed();
+    // "*.jpg" is a mask, anything else is a part of the name
+    const bool mask = q.contains(u'*') || q.contains(u'?');
+    const QRegularExpression wanted = mask ? maskOf(q) : QRegularExpression();
+    // a mask ending in "/" is about folders only, as in the core
+    QList<QRegularExpression> skip;
+    QList<QRegularExpression> skipFolders;
+    for (const QString &m : m_skip)
+        (m.endsWith(u'/') ? skipFolders : skip).append(maskOf(m.endsWith(u'/') ? m.chopped(1) : m));
     struct Keyed
     {
         const Entry *entry;
@@ -405,13 +484,21 @@ QList<FilePane::Entry> FilePane::arranged() const
     list.reserve(size_t(m_all.size()));
     for (const Entry &e : m_all)
     {
-        if ((m_showHidden || !e.hidden) && (q.isEmpty() || e.name.contains(q, Qt::CaseInsensitive)))
+        if ((e.hidden && !m_showHidden) || (m_hideSame && e.mark == u"same") || matches(e.name, skip)
+            || (e.kind == u"dir" && matches(e.name, skipFolders)))
+            continue;
+        if (q.isEmpty() || (mask ? wanted.match(e.name).hasMatch() : e.name.contains(q, Qt::CaseInsensitive)))
             list.push_back({&e, nameKey(e.name)});
     }
     const int by = m_sortKey == u"size" ? 1 : m_sortKey == u"modified" ? 2 : 0;
-    std::stable_sort(list.begin(), list.end(), [by, this](const Keyed &a, const Keyed &b)
+    const auto word = [this](const Entry *e)
     {
-        // папки всегда сверху
+        return m_sortKey == u"type" ? e->name.section(u'.', e->name.contains(u'.') ? -1 : 1).toLower()
+            : m_sortKey == u"perms" ? e->perms : m_sortKey == u"owner" ? e->owner : QString();
+    };
+    std::stable_sort(list.begin(), list.end(), [by, word, this](const Keyed &a, const Keyed &b)
+    {
+        // folders always come first
         const bool da = a.entry->kind != u"file" && a.entry->kind != u"link";
         const bool db = b.entry->kind != u"file" && b.entry->kind != u"link";
         if (da != db)
@@ -423,6 +510,8 @@ QList<FilePane::Entry> FilePane::arranged() const
             if (x != y)
                 return m_descending ? x > y : x < y;
         }
+        else if (const int w = word(a.entry).compare(word(b.entry)); w != 0)
+            return m_descending ? w > 0 : w < 0;
         const int c = a.key.compare(b.key);
         return m_descending ? c > 0 : c < 0;
     });
@@ -444,7 +533,7 @@ void FilePane::rebuild(bool animated)
     bool done = false;
     if (animated && !m_rows.isEmpty() && !next.isEmpty())
     {
-        // Сколько строк придётся тронуть; если много — проще и честнее заменить список
+        // How many rows are to be touched; when there are many, it is better to replace the list
         int changes = 0;
         QSet<QString> had;
         for (const Entry &e : std::as_const(m_rows))
@@ -525,7 +614,7 @@ void FilePane::sortBy(const QString &key)
     else
     {
         m_sortKey = key;
-        m_descending = key != u"name";
+        m_descending = key == u"size" || key == u"modified";
     }
     emit sortChanged();
     rebuild(true);
@@ -550,7 +639,6 @@ void FilePane::setShowHidden(bool on)
         rebuild(true);
 }
 
-// ---------- Выделение ----------
 
 int FilePane::rowOf(const QString &name) const
 {
@@ -656,9 +744,11 @@ QVariantMap FilePane::itemAt(int row) const
         return {};
     const Entry &e = m_rows.at(row);
     QVariantMap out {{u"name"_s, e.name}, {u"kind"_s, e.kind}, {u"category"_s, e.category}, {u"path"_s, join(path(), e.name)}};
-    // ядро ждёт целые числа или null
+    // the core expects whole numbers or null
     out.insert(u"size"_s, e.size < 0 ? QVariant::fromValue(nullptr) : QVariant(qint64(e.size)));
     out.insert(u"modified"_s, e.modified < 0 ? QVariant::fromValue(nullptr) : QVariant(qint64(e.modified)));
+    out.insert(u"perms"_s, e.perms);
+    out.insert(u"owner"_s, e.owner);
     return out;
 }
 
@@ -673,34 +763,195 @@ QVariantList FilePane::selectedItems() const
     return out;
 }
 
-void FilePane::setTransferring(const QStringList &names)
+void FilePane::invertSelection()
 {
-    const QSet<QString> next(names.cbegin(), names.cend());
-    if (next == m_transferring)
-        return;
-    m_transferring = next;
-    if (!m_rows.isEmpty())
-        emit dataChanged(index(0), index(int(m_rows.size()) - 1), {TransferRole});
+    QSet<QString> next;
+    for (const Entry &e : std::as_const(m_rows))
+    {
+        if (!m_selected.contains(e.name))
+            next.insert(e.name);
+    }
+    m_selected = next;
+    selectionTouched();
 }
 
-// ---------- Действия ----------
+void FilePane::selectDifferent()
+{
+    m_selected.clear();
+    for (const Entry &e : std::as_const(m_rows))
+    {
+        if (e.mark == u"only" || e.mark == u"newer" || e.mark == u"differs")
+            m_selected.insert(e.name);
+    }
+    selectionTouched();
+}
 
-void FilePane::createFolder()
+QStringList FilePane::folders() const
+{
+    QStringList out;
+    for (const Entry &e : m_all)
+    {
+        if ((e.kind == u"dir" || e.kind == u"drive") && (m_showHidden || !e.hidden))
+            out.append(e.name);
+    }
+    return out;
+}
+
+void FilePane::setSkip(const QStringList &masks)
+{
+    if (m_skip == masks)
+        return;
+    m_skip = masks;
+    emit skipChanged();
+    rebuild(true);
+}
+
+// ---------- Comparison ----------
+
+void FilePane::setPeer(FilePane *peer)
+{
+    if (m_peer == peer)
+        return;
+    disconnect(m_peerListed);
+    m_peer = peer;
+    if (peer)
+    {
+        m_peerListed = connect(peer, &FilePane::listed, this, [this]
+        {
+            if (m_compare.isEmpty())
+                return;
+            compare();
+            rebuild(true);
+        });
+    }
+    emit compareChanged();
+}
+
+void FilePane::setCompareMode(const QString &mode)
+{
+    if (m_compare == mode)
+        return;
+    m_compare = mode;
+    compare();
+    rebuild(true);
+    emit compareChanged();
+}
+
+void FilePane::setHideSame(bool on)
+{
+    if (m_hideSame == on)
+        return;
+    m_hideSame = on;
+    rebuild(true);
+    emit compareChanged();
+}
+
+void FilePane::compare()
+{
+    const bool on = !m_compare.isEmpty() && m_peer && m_peer->ready() && ready() && !m_peer->atDrives() && !atDrives();
+    QHash<QString, const Entry *> there;
+    if (on)
+    {
+        for (const Entry &e : std::as_const(m_peer->m_all))
+            there.insert(e.name, &e);
+    }
+    for (Entry &e : m_all)
+    {
+        e.mark.clear();
+        if (!on)
+            continue;
+        const Entry *o = there.value(e.name);
+        if (!o)
+            e.mark = u"only"_s;
+        else if (e.kind != u"file" || o->kind != u"file")
+            continue; // folders on both sides: what is in them is not known here
+        else if (m_compare == u"date" && e.modified >= 0 && o->modified >= 0)
+        {
+            // servers often give the time to the minute, or only the day
+            const int rough = std::max(e.rough, o->rough);
+            const double grain = rough == 2 ? 86'400'000 : rough == 1 ? 60'000 : 2'000;
+            const double d = e.modified - o->modified;
+            e.mark = std::abs(d) < grain ? (e.size == o->size ? u"same"_s : u"differs"_s) : d > 0 ? u"newer"_s : u"older"_s;
+        }
+        else
+            e.mark = e.size == o->size ? u"same"_s : u"differs"_s;
+    }
+}
+
+// ---------- Actions ----------
+
+void FilePane::setJob(const QVariantMap &job)
+{
+    if (m_job == job)
+        return;
+    m_job = job;
+    emit jobChanged();
+}
+
+void FilePane::startJob(const QString &kind, const QString &command, QJsonObject args)
+{
+    const int task = Core::instance()->newTask();
+    args.insert(u"tab"_s, m_tab);
+    args.insert(u"task"_s, task);
+    setNotice({});
+    setJob({{u"id"_s, task}, {u"kind"_s, kind}, {u"done"_s, 0}, {u"name"_s, QString()}});
+    Core::instance()->request(command, args, this, [this, task](const QJsonValue &, const QJsonObject &error)
+    {
+        if (m_job.value(u"id"_s).toInt() == task)
+            setJob({});
+        if (!error.isEmpty() && error.value(u"kind"_s).toString() != u"cancelled")
+            setNotice(error.value(u"message"_s).toString());
+        refresh();
+    });
+}
+
+void FilePane::stopJob()
+{
+    if (!m_job.isEmpty())
+        Core::instance()->request(u"stop"_s, {{u"id"_s, m_job.value(u"id"_s).toInt()}}, nullptr, {});
+}
+
+void FilePane::setRights(int mode, const QString &inside)
+{
+    startJob(u"rights"_s, u"remote_chmod"_s, {{u"items"_s, coreItems(selectedItems())}, {u"mode"_s, mode}, {u"inside"_s, inside}});
+}
+
+void FilePane::moveInto(const QVariantList &items, const QString &dest)
+{
+    if (items.isEmpty())
+        return;
+    QJsonObject args {{u"tab"_s, m_tab}, {u"dest"_s, dest}};
+    if (m_remote)
+        args.insert(u"items"_s, coreItems(items));
+    else
+        args.insert(u"paths"_s, pathsOf(items));
+    setNotice({});
+    Core::instance()->request(m_remote ? u"remote_move"_s : u"local_move"_s, args, this, [this](const QJsonValue &, const QJsonObject &error)
+    {
+        if (!error.isEmpty())
+            setNotice(error.value(u"message"_s).toString());
+        refresh();
+    });
+}
+
+void FilePane::create(bool folder)
 {
     if (!m_path || atDrives())
         return;
     QSet<QString> taken;
     for (const Entry &e : std::as_const(m_all))
         taken.insert(e.name.toLower());
-    QString name = u"Новая папка"_s;
+    const QString first = folder ? tr("New folder") : tr("New file.txt");
+    QString name = first;
     for (int i = 2; taken.contains(name.toLower()); ++i)
-        name = u"Новая папка (%1)"_s.arg(i);
+        name = folder ? u"%1 (%2)"_s.arg(first).arg(i) : u"%1 (%2).txt"_s.arg(first.chopped(4)).arg(i);
     const int token = m_token;
-    Core::instance()->request(m_remote ? u"remote_mkdir"_s : u"local_mkdir"_s, {{u"dir"_s, *m_path}, {u"name"_s, name}}, this
+    const QString command = (m_remote ? u"remote_"_s : u"local_"_s) + (folder ? u"mkdir"_s : u"touch"_s);
+    Core::instance()->request(command, {{u"tab"_s, m_tab}, {u"dir"_s, *m_path}, {u"name"_s, name}}, this
         , [this, name, token](const QJsonValue &, const QJsonObject &error)
     {
         if (!error.isEmpty())
-            return setNotice(u"Не удалось создать папку. "_s + error.value(u"message"_s).toString());
+            return setNotice(error.value(u"message"_s).toString());
         if (token != m_token)
             return;
         fetch(path(), [this, name, token](const QString &, const QList<Entry> &entries, const QString &failed)
@@ -708,12 +959,14 @@ void FilePane::createFolder()
             if (token != m_token || !failed.isEmpty())
                 return;
             m_all = entries;
+            compare();
             if (!m_filter.isEmpty())
             {
                 m_filter.clear();
                 emit filterChanged();
             }
             rebuild(true);
+            emit listed();
             if (const int row = rowOf(name); row >= 0)
             {
                 select(row, One);
@@ -732,18 +985,18 @@ void FilePane::rename(int row, const QString &to)
     if (name.isEmpty() || name == from)
         return;
     if (m_remote && name.contains(u'/'))
-        return setNotice(u"В имени нельзя использовать «/»"_s);
+        return setNotice(tr("A name cannot contain “/”"));
     const int token = m_token;
     Core::instance()->request(m_remote ? u"remote_rename"_s : u"local_rename"_s
-        , {{u"dir"_s, *m_path}, {u"from"_s, from}, {u"to"_s, name}}, this
+        , {{u"tab"_s, m_tab}, {u"dir"_s, *m_path}, {u"from"_s, from}, {u"to"_s, name}}, this
         , [this, name, from, token](const QJsonValue &, const QJsonObject &error)
     {
         if (!error.isEmpty())
-            return setNotice(u"Не удалось переименовать. "_s + error.value(u"message"_s).toString());
+            return setNotice(error.value(u"message"_s).toString());
         if (token != m_token)
             return;
         setNotice({});
-        // Имя меняется на месте, а порядок поправит обновление
+        // The name changes in place, the refresh puts it where it belongs
         for (QList<Entry> *list : {&m_all, &m_rows})
         {
             for (Entry &e : *list)
@@ -766,21 +1019,12 @@ void FilePane::removeSelected()
     const QVariantList items = selectedItems();
     if (items.isEmpty() || !m_path || atDrives())
         return;
-    QJsonObject args;
     if (m_remote)
-        args.insert(u"items"_s, QJsonArray::fromVariantList(items));
-    else
-    {
-        QJsonArray paths;
-        for (const QVariant &i : items)
-            paths.append(i.toMap().value(u"path"_s).toString());
-        args.insert(u"paths"_s, paths);
-    }
-    const int token = m_token;
+        return startJob(u"delete"_s, u"remote_delete"_s, {{u"items"_s, coreItems(items)}});
     setLoading(true);
     setNotice({});
-    Core::instance()->request(m_remote ? u"remote_delete"_s : u"local_delete"_s, args, this
-        , [this, token](const QJsonValue &, const QJsonObject &error)
+    const int token = m_token;
+    Core::instance()->request(u"local_delete"_s, {{u"paths"_s, pathsOf(items)}}, this, [this, token](const QJsonValue &, const QJsonObject &error)
     {
         if (token != m_token)
             return;

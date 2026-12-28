@@ -1,12 +1,12 @@
 import QtQuick
 import FluxFtp
 
-// Сама линия канала (шейдер): проведённая часть, волны обеих дорожек
+// The line of the channel (a shader): the part drawn so far and the waves of both lanes
 ShaderEffect {
     property real drawn: 1
     property FlowLane upLane
     property FlowLane downLane
-    property real spread: 0 // на сколько дорожки расходятся от середины
+    property real spread: 0 // how far the lanes part from the middle
 
     property real dpr: Screen.devicePixelRatio
     property real pad: 0

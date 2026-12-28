@@ -23,7 +23,8 @@ add_executable(flux_setup_stub WIN32 stub.cpp payload.h "${CMAKE_CURRENT_BINARY_
 set_property(TARGET flux_setup_stub PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
 target_compile_definitions(flux_setup_stub PRIVATE UNICODE _UNICODE)
 # the manifest is our own (stub.manifest): per-user, no administrator rights
-target_link_options(flux_setup_stub PRIVATE /MANIFEST:NO)
+# the libraries it is linked to are taken from System32, not from the folder the setup lies in
+target_link_options(flux_setup_stub PRIVATE /MANIFEST:NO /DEPENDENTLOADFLAG:0x800)
 target_link_libraries(flux_setup_stub PRIVATE Cabinet Gdiplus Dwmapi Shell32 Ole32 User32)
 
 # ---- the interface

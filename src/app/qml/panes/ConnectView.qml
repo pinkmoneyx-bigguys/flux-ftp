@@ -3,14 +3,18 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 import FluxFtp
 
-// Правая половина, пока сервера нет: форма подключения, а во время подключения — канал, который
-// проводит линию к серверу по мере того, как проходят этапы.
+// The right half while there is no server: the form for a quick connection. While connecting, the channel
+// draws its line towards the server stage by stage.
 Item {
     id: root
 
     readonly property bool connecting: Session.status === "connecting"
-    // сервер из списка, для которого не хватает пароля
+    // a server of the list whose password is missing
     readonly property var asked: Session.form ? Session.form.site : null
+
+    property string filezilla
+    signal importRequested(string path)
+    Component.onCompleted: Core.call("filezilla_find", {}, path => filezilla = path ?? "")
 
     function focusForm() { asked ? password.field.forceActiveFocus() : address.field.forceActiveFocus() }
     function fill(url) {
@@ -21,7 +25,7 @@ Item {
         if (asked) {
             const site = Object.assign({}, asked, { remembered: remember.checked })
             const secret = password.text
-            Session.saveSite(site, secret, saved => Session.connectTo(saved, secret))
+            Session.saveSite(site, secret, saved => Session.current.connectTo(saved, secret))
             password.text = ""
             return
         }
@@ -32,17 +36,20 @@ Item {
         }
         const name = user.text.trim() || parsed.user || ""
         const secret = password.text || parsed.password || ""
-        const port = parsed.port ?? (security.currentKey === "implicit" ? 990 : 21)
-        // тот же сервер во второй раз в список не добавляем
-        const same = Session.sites.find(s => s.host === parsed.host && s.port === port && s.user === name)
+        const protocol = parsed.protocol ?? kind.protocol
+        const port = parsed.port ?? kind.port
+        // the same server does not go into the list twice
+        const same = Session.sites.find(s => s.host === parsed.host && s.port === port && s.user === name && s.protocol === protocol)
         const site = Object.assign(Session.blank(), same ?? {}, {
-            host: parsed.host, port, user: name, remembered: remember.checked,
-            security: parsed.security && parsed.security !== "auto" ? parsed.security : security.currentKey
+            host: parsed.host, port, user: name, protocol, remembered: remember.checked,
+            security: parsed.security && parsed.security !== "auto" ? parsed.security : kind.security
         })
+        if (!same)
+            site.auth = name === "" ? "anonymous" : "password"
         if (parsed.path)
             site.path = parsed.path
         Session.saveSite(site, secret !== "" ? secret : null, saved => {
-            Session.connectTo(saved, secret !== "" || name === "" ? secret : null)
+            Session.current.connectTo(saved, secret !== "" || name === "" ? secret : null)
             address.text = user.text = password.text = ""
         })
     }
@@ -59,7 +66,7 @@ Item {
         }
     }
 
-    // --- Форма -----------------------------------------------------------------------------------
+    // --- The form --------------------------------------------------------------------------------
     ColumnLayout {
         id: form
         width: Math.min(340, root.width - 48)
@@ -81,11 +88,9 @@ Item {
         }
 
         ChannelNode { Layout.alignment: Qt.AlignHCenter; side: 44; iconPath: Icons.server }
-        Text {
+        Label {
             Layout.fillWidth: true
-            text: root.asked ? "Пароль для «" + Session.label(root.asked) + "»" : "Подключитесь к серверу"
-            color: Theme.text
-            font.family: Theme.fontText
+            text: root.asked ? qsTr("Password for “%1”").arg(Session.label(root.asked)) : qsTr("Connect to a server")
             font.pixelSize: 16
             font.weight: Font.Medium
             horizontalAlignment: Text.AlignHCenter
@@ -101,24 +106,21 @@ Item {
             border.width: 1
             border.color: Theme.alpha(Theme.error, 0.25)
             Icon { x: 11; y: 10; path: Icons.alert; size: 15; strokeWidth: 1.9; color: Theme.error }
-            Text {
+            Label {
                 id: errorText
                 x: 34
                 y: 9
                 width: parent.width - 44
                 text: parent.message
-                color: Theme.text
-                font.family: Theme.fontText
-                font.pixelSize: Theme.textSm
                 wrapMode: Text.Wrap
             }
         }
         UiButton {
             visible: Session.error !== "" && Session.site !== null && !root.asked
             Layout.fillWidth: true
-            text: "Попробовать «" + Session.siteName + "» ещё раз"
+            text: qsTr("Try “%1” again").arg(Session.siteName)
             iconPath: Icons.refresh
-            onClicked: Session.connectTo(Session.site, null)
+            onClicked: Session.current.connectTo(Session.site, null)
         }
 
         ColumnLayout {
@@ -131,7 +133,7 @@ Item {
                 visible: !root.asked
                 Layout.fillWidth: true
                 iconPath: Icons.server
-                placeholderText: "Адрес или ссылка ftp://"
+                placeholderText: qsTr("Address, or a link such as sftp://…")
                 onAccepted: user.field.forceActiveFocus()
             }
             UiInput {
@@ -140,7 +142,7 @@ Item {
                 visible: !root.asked
                 Layout.fillWidth: true
                 iconPath: Icons.pencil
-                placeholderText: "Имя пользователя (пусто — анонимно)"
+                placeholderText: qsTr("User name (empty: anonymous)")
                 onAccepted: password.field.forceActiveFocus()
             }
             UiInput {
@@ -148,49 +150,62 @@ Item {
                 objectName: "connectPassword"
                 Layout.fillWidth: true
                 iconPath: Icons.key
-                placeholderText: "Пароль"
+                placeholderText: root.asked && root.asked.auth === "key" ? qsTr("Passphrase of the key") : qsTr("Password")
                 field.echoMode: TextInput.Password
                 onAccepted: root.submit()
             }
             UiSelect {
-                id: security
+                id: kind
+                objectName: "connectKind"
+                readonly property string protocol: currentKey === "sftp" ? "sftp" : "ftp"
+                readonly property string security: currentKey === "sftp" ? "auto" : currentKey
+                readonly property int port: currentKey === "sftp" ? 22 : currentKey === "implicit" ? 990 : 21
                 visible: !root.asked
                 Layout.fillWidth: true
                 iconPath: Icons.lock
-                text: "Шифрование"
+                text: qsTr("Protocol")
                 currentKey: "auto"
-                model: Format.securityModes
+                model: [{ key: "auto", label: qsTr("FTP, encrypted if the server can") }, { key: "sftp", label: qsTr("SFTP (over SSH)") }].concat(Format.securityModes.slice(1))
             }
         }
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            UiCheckBox { id: remember; checked: true; Accessible.name: "Запомнить пароль" }
-            Text {
+            UiCheckBox { id: remember; checked: true; Accessible.name: qsTr("Remember the password in Windows") }
+            Label {
                 Layout.fillWidth: true
-                text: "Запомнить пароль в Windows"
+                text: qsTr("Remember the password in Windows")
                 color: Theme.textDim
-                font.family: Theme.fontText
-                font.pixelSize: Theme.textSm
                 TapHandler { onTapped: remember.toggle() }
             }
         }
         RowLayout {
             Layout.fillWidth: true
             spacing: Theme.sp(2)
-            UiButton { visible: root.asked !== null; variant: "outline"; text: "Другой сервер"; onClicked: { Session.form = null; Session.error = "" } }
+            UiButton { visible: root.asked !== null; variant: "outline"; text: qsTr("Another server"); onClicked: { Session.current.form = null; Session.current.error = "" } }
             UiButton {
                 objectName: "connectButton"
                 Layout.fillWidth: true
                 variant: Session.error !== "" && !root.asked ? "outline" : "default"
-                text: "Подключиться"
+                text: qsTr("Connect")
                 enabled: root.asked !== null || address.text.trim() !== ""
                 onClicked: root.submit()
             }
         }
+        // the first start of someone who comes from FileZilla
+        UiButton {
+            objectName: "importOffer"
+            visible: root.filezilla !== "" && Session.sitesLoaded && Session.sites.length === 0
+            Layout.fillWidth: true
+            Layout.topMargin: Theme.sp(2)
+            variant: "ghost"
+            iconPath: Icons.download
+            text: qsTr("Bring my servers over from FileZilla")
+            onClicked: root.importRequested(root.filezilla)
+        }
     }
 
-    // --- Подключение -----------------------------------------------------------------------------
+    // --- Connecting ------------------------------------------------------------------------------
     Item {
         id: progress
         anchors.centerIn: parent
@@ -201,7 +216,7 @@ Item {
         Behavior on opacity { enabled: !Theme.reducedMotion; NumberAnimation { duration: Theme.durMed } }
 
         readonly property var stages: ({ tcp: 0.3, tls: 0.56, auth: 0.8, ready: 1 })
-        readonly property var words: ({ tcp: "Ищем сервер", tls: "Включаем шифрование", auth: "Входим", ready: "Готово" })
+        readonly property var words: ({ tcp: qsTr("Looking for the server"), tls: qsTr("Turning on encryption"), auth: qsTr("Signing in"), ready: qsTr("Connected") })
         property real reach: root.connecting ? stages[Session.phase] ?? 0.3 : 0
         property real shownReach: reach
         Behavior on shownReach {
@@ -243,29 +258,25 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 66
             spacing: 5
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: progress.words[Session.phase] ?? ""
-                color: Theme.text
-                font.family: Theme.fontText
                 font.pixelSize: 15
                 font.weight: Font.Medium
             }
-            Text {
+            Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: Session.site ? Session.site.host : ""
                 color: Theme.textDim
-                font.family: Theme.fontText
-                font.pixelSize: Theme.textSm
             }
         }
         UiButton {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             variant: "outline"
-            text: "Отмена"
+            text: qsTr("Cancel")
             opacity: Session.phase === "ready" ? 0 : 1
-            onClicked: Session.disconnect()
+            onClicked: Session.current.disconnect()
         }
     }
 }

@@ -136,13 +136,13 @@ Item {
         // two fixed items (a model holding the rates would rebuild them, and their figures, every sample)
         LegendItem {
             objectName: "legendDown"
-            label: "Скачивание"
+            label: qsTr("Download")
             tint: Theme.download
             rate: graph.lastDown
         }
         LegendItem {
             objectName: "legendUp"
-            label: "Отправка"
+            label: qsTr("Upload")
             tint: Theme.upload
             rate: graph.lastUp
         }
@@ -319,7 +319,7 @@ Item {
                 y: 7
                 spacing: 3
                 Text {
-                    text: plot.hoverIndex >= 0 ? "%1 с назад".arg(graph.down.length - 1 - plot.hoverIndex) : ""
+                    text: plot.hoverIndex >= 0 ? qsTr("%1 s ago", "seconds").arg(graph.down.length - 1 - plot.hoverIndex) : ""
                     color: Theme.textDim
                     font.family: Theme.fontText
                     font.pixelSize: 11
@@ -359,7 +359,7 @@ Item {
         visible: graph.showTime
         x: plot.x
         y: plot.y + plot.height + 4
-        text: "%1 мин назад".arg(Math.round(graph.span * graph.interval / 60000))
+        text: qsTr("%1 min ago").arg(Math.round(graph.span * graph.interval / 60000))
         color: Theme.textFaint
         font.family: Theme.fontText
         font.pixelSize: 11
@@ -368,7 +368,7 @@ Item {
         visible: graph.showTime
         x: plot.x + plot.width - width
         y: plot.y + plot.height + 4
-        text: "сейчас"
+        text: qsTr("now")
         color: Theme.textFaint
         font.family: Theme.fontText
         font.pixelSize: 11

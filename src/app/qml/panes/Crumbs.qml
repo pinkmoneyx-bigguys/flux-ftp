@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic
 import FluxFtp
 
-// Путь кусочками. Когда не помещается, видны последние папки, начало уходит под мягкий край.
-// Щелчок по пустому месту или Ctrl+L — путь можно вписать руками.
+// The path in pieces. When it does not fit, the last folders show and the start fades out under a soft edge.
+// A click on the empty part or Ctrl+L lets one type the path.
 Item {
     id: root
 
@@ -87,8 +87,9 @@ Item {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                // корень — только значок, если за ним есть путь
+                                // the root is only an icon when a path follows it
                                 visible: crumb.index > 0 || crumb.last
+                                textFormat: Text.PlainText
                                 text: piece.text
                                 color: crumb.last ? Theme.text : Theme.textDim
                                 font.family: Theme.fontText
@@ -100,7 +101,7 @@ Item {
                 }
             }
         }
-        // начало длинного пути растворяется
+        // the start of a long path dissolves
         Rectangle {
             x: flick.contentX
             width: 28
@@ -132,7 +133,7 @@ Item {
             border.width: 1
             border.color: Theme.ring
         }
-        Accessible.name: "Путь"
+        Accessible.name: qsTr("Path")
         onAccepted: {
             const p = root.pane.cleanPath(text)
             visible = false

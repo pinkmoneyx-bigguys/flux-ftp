@@ -28,6 +28,7 @@ ToolTip {
         color: Theme.primary
     }
     contentItem: Text {
+        textFormat: Text.PlainText
         text: root.text
         color: Theme.primaryText
         font.family: Theme.fontText

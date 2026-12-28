@@ -11,6 +11,7 @@
 #include <qt_windows.h>
 
 #include "core.h"
+#include "languages.h"
 #include "singleinstance.h"
 #ifdef FLUX_DEVTOOLS
 #include "devscript.h"
@@ -20,7 +21,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-    // Значок программы из её же ресурсов
+    // The icon of the program, from its own resources
     QIcon programIcon()
     {
         QIcon icon;
@@ -43,11 +44,10 @@ int main(int argc, char *argv[])
     QGuiApplication::setApplicationName(u"Flux FTP"_s);
     QGuiApplication::setApplicationVersion(QStringLiteral(FLUXFTP_VERSION));
     QGuiApplication::setWindowIcon(programIcon());
-    QLocale::setDefault(QLocale(QLocale::Russian));
 
     const QStringList arguments = QGuiApplication::arguments().mid(1);
     SingleInstance instance;
-    // стенд проверки запускает свою копию рядом с рабочей
+    // the test bench starts a copy of its own beside the one in use
 #ifdef FLUX_DEVTOOLS
     const bool bench = qEnvironmentVariableIsSet("FLUXFTP_DATA");
 #else
@@ -56,9 +56,10 @@ int main(int argc, char *argv[])
     if (!bench && instance.handOver(arguments))
         return 0;
 
-    // Все элементы нарисованы поверх Basic
+    // All controls are drawn on top of Basic
     QQuickStyle::setStyle(u"Basic"_s);
     QQmlApplicationEngine engine;
+    Languages::instance()->install(&engine);
     QWK::registerTypes(&engine);
     engine.setInitialProperties({{u"startArgument"_s, arguments.value(0)}, {u"quiet"_s, bench}});
     engine.loadFromModule(u"FluxFtp"_s, u"Main"_s);

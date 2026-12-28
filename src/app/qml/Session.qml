@@ -1,51 +1,83 @@
 pragma Singleton
 import QtQuick
+import FluxFtp
 
-// Состояние программы: список серверов, подключение, две панели и отправка файлов между ними.
-// Вопросы пользователю уходят сигналами — диалоги живут в Main.qml.
+// State of the program: the server list and the tabs. Most of it is that of the tab in front.
 QtObject {
     id: session
 
-    readonly property FilePane local: FilePane {}
-    readonly property FilePane remote: FilePane { remote: true }
+    // --- Tabs ------------------------------------------------------------------------------------
+    readonly property SessionTab _first: SessionTab {}
+    property var tabs: [_first]
+    property int index: 0
+    readonly property SessionTab current: tabs[Math.max(0, Math.min(index, tabs.length - 1))]
+    property int _numbers: 1
+    readonly property Component _maker: Component { SessionTab {} }
+
+    readonly property FilePane local: current.local
+    readonly property FilePane remote: current.remote
+    readonly property FolderTree localTree: current.localTree
+    readonly property FolderTree remoteTree: current.remoteTree
+    readonly property string status: current.status
+    readonly property bool ready: current.ready
+    readonly property var site: current.site
+    readonly property string siteName: current.siteName
+    readonly property string phase: current.phase
+    readonly property bool encrypted: current.encrypted
+    readonly property string error: current.error
+    readonly property var form: current.form
     function pane(side) { return side === "local" ? local : remote }
 
-    property var sites: []
-    property bool sitesLoaded: false
-    // "off", "connecting", "ready"
-    property string status: "off"
-    property var site: null
-    property string phase: "tcp"
-    property bool encrypted: false
-    // чем закончилась последняя попытка
-    property string error: ""
-    // что показать в форме подключения: {site, message, password: нужно ввести пароль}
-    property var form: null
+    function newTab() {
+        const t = _maker.createObject(session, { number: ++_numbers })
+        t.local.open(local.path)
+        tabs = tabs.concat([t])
+        index = tabs.length - 1
+        return t
+    }
+    function closeTab(at) {
+        const t = tabs[at]
+        t.disconnect()
+        if (tabs.length === 1) {
+            t.site = null
+            t.error = ""
+            t.form = null
+            return
+        }
+        const front = current
+        tabs = tabs.filter((x, i) => i !== at)
+        index = front === t ? Math.min(at, tabs.length - 1) : tabs.indexOf(front)
+        if (t !== _first)
+            t.destroy(1000)
+    }
+    function step(by) { index = (index + by + tabs.length) % tabs.length }
 
-    readonly property bool ready: status === "ready"
-    readonly property string siteName: site ? label(site) : ""
-    function label(s) { return s.name !== "" ? s.name : s.host }
-
-    signal certificateAsked(var site, string fingerprint, bool changed, var password)
-    signal conflictAsked(var names, bool folders, string side, var answer)
-    signal leaveAsked(int active, var answer)
+    signal trustAsked(var tab, var site, string kind, string fingerprint, var password)
     signal toast(string text, bool isError)
-    // партия ушла в очередь: можно запускать перелёт из строк
+    // a batch went into the queue: tiles can take off from their rows
     signal launched(string from, var items)
 
-    // --- Серверы --------------------------------------------------------------------------------
+    // --- Servers ---------------------------------------------------------------------------------
+    property var sites: []
+    property bool sitesLoaded: false
+    function label(s) { return s.name !== "" ? s.name : s.host }
+    function siteOf(id) { return sites.find(s => s.id === id) ?? null }
     function loadSites(then) {
         Core.call("sites", {}, list => {
             sites = list ?? []
             sitesLoaded = true
-            if (site)
-                site = sites.find(s => s.id === site.id) ?? site
+            for (const t of tabs) {
+                if (t.site)
+                    t.site = siteOf(t.site.id) ?? t.site
+            }
             if (then)
                 then()
         })
     }
     function blank() {
-        return { id: "", name: "", host: "", port: 21, user: "", security: "auto", path: "", parallel: 3, pin: null, remembered: true }
+        return { id: "", name: "", folder: "", color: "", notes: "", protocol: "ftp", host: "", port: 21, user: "", auth: "password", key: "",
+            security: "auto", mode: "auto", encoding: "", offset: 0, path: "", local: "", sync: false, parallel: 3, bookmarks: [], pin: null,
+            remembered: true, plainOk: false, encrypted: false }
     }
     function saveSite(value, password, then) {
         Core.call("site_save", { site: value, password: password ?? null }, (saved, err) => {
@@ -56,10 +88,15 @@ QtObject {
         })
     }
     function deleteSite(id) {
-        if (site && site.id === id && status !== "off")
-            _disconnect()
-        if (form && form.site && form.site.id === id)
-            form = null
+        for (const t of tabs) {
+            if (t.site && t.site.id === id) {
+                if (t.status !== "off")
+                    t.disconnect()
+                t.form = null
+                t.error = ""
+                t.site = null
+            }
+        }
         Core.call("site_delete", { id }, (r, err) => {
             if (err)
                 toast(err.message, true)
@@ -67,13 +104,33 @@ QtObject {
         })
     }
 
-    // ftp://имя:пароль@адрес:порт/папка или просто адрес:порт
+    // Opens a server: in its own tab if it has one, else here when this tab is free, else in a new tab
+    function open(target, password, fresh) {
+        const at = fresh ? -1 : tabs.findIndex(t => t.site && t.site.id === target.id && t.status !== "off")
+        if (at >= 0) {
+            index = at
+            return
+        }
+        (current.status === "off" && !fresh ? current : newTab()).connectTo(target, password)
+    }
+    function trust(tab, target, kind, fingerprint, password) {
+        const plain = kind === "insecure" || kind === "downgrade"
+        Core.call(plain ? "site_allow_plain" : "site_trust", plain ? { id: target.id } : { id: target.id, fingerprint }, (r, err) => {
+            if (err)
+                return toast(err.message, true)
+            loadSites(() => tab.connectTo(siteOf(target.id) ?? target, password))
+        })
+    }
+
+    // sftp://name:password@host:port/folder, or just host:port
     function parseAddress(text) {
         const out = {}
         let s = text.trim()
-        const scheme = /^(ftps?|ftpes):\/\//i.exec(s)
+        const scheme = /^(ftps?|ftpes|sftp):\/\//i.exec(s)
         if (scheme) {
-            out.security = scheme[1].toLowerCase() === "ftps" ? "implicit" : scheme[1].toLowerCase() === "ftpes" ? "require" : "auto"
+            const kind = scheme[1].toLowerCase()
+            out.protocol = kind === "sftp" ? "sftp" : "ftp"
+            out.security = kind === "ftps" ? "implicit" : kind === "ftpes" ? "require" : "auto"
             s = s.slice(scheme[0].length)
             const slash = s.indexOf("/")
             if (slash >= 0) {
@@ -98,6 +155,8 @@ QtObject {
             s = port[1]
         } else if (out.security === "implicit") {
             out.port = 990
+        } else if (out.protocol === "sftp") {
+            out.port = 22
         }
         out.host = s.replace(/^\[|\]$/g, "")
         return out
@@ -105,120 +164,38 @@ QtObject {
     function _decode(s) {
         try { return decodeURIComponent(s) } catch (e) { return s }
     }
-
-    // --- Подключение ----------------------------------------------------------------------------
-    function connectTo(target, password) {
-        const active = Transfers.activeCount
-        if (status === "ready" && active > 0) {
-            leaveAsked(active, yes => { if (yes) _connect(target, password) })
-            return
-        }
-        _connect(target, password)
-    }
-    function _connect(target, password) {
-        if (status === "ready")
-            _leaveRemote()
-        site = target
-        error = ""
-        form = null
-        phase = "tcp"
-        status = "connecting"
-        Core.call("connect", { id: target.id, password: password ?? null }, (r, err) => {
-            if (err) {
-                if (err.kind === "cancelled")
-                    return
-                status = "off"
-                if (err.fingerprint)
-                    certificateAsked(target, err.fingerprint, err.kind === "cert-changed", password ?? null)
-                else if (err.kind === "login" || err.kind === "password")
-                    form = { site: target, message: err.kind === "login" ? err.message : "", password: true }
-                else
-                    error = err.message
-                return
-            }
-            encrypted = r.encrypted
-            phase = "ready"
-            remote.present(r.path, r.entries)
-            // линия успевает дойти до сервера, прежде чем откроется список
-            arrival.start()
-        })
-    }
-    readonly property Timer arrival: Timer {
-        interval: Theme.reducedMotion ? 1 : 420
-        onTriggered: if (session.status === "connecting") session.status = "ready"
-    }
-    function trust(target, fingerprint, password) {
-        Core.call("site_trust", { id: target.id, fingerprint }, () => loadSites(() => _connect(sites.find(s => s.id === target.id) ?? target, password)))
-    }
-    function _leaveRemote() {
-        Transfers.clear()
-        remote.reset()
-        encrypted = false
-    }
-    function _disconnect() {
-        status = "off"
-        arrival.stop()
-        _leaveRemote()
-        Core.call("disconnect")
-    }
-    function disconnect() {
-        if (status === "ready" && Transfers.activeCount > 0)
-            leaveAsked(Transfers.activeCount, yes => { if (yes) _disconnect() })
-        else
-            _disconnect()
-    }
-    readonly property Connections _phases: Connections {
-        target: Core
-        function onPhase(name) {
-            if (session.status === "connecting" && session.phase !== "ready")
-                session.phase = name
-        }
+    // The address of an object on the server, without the password
+    function linkTo(path) {
+        const s = site
+        const scheme = s.protocol === "sftp" ? "sftp" : s.security === "implicit" ? "ftps" : "ftp"
+        const usual = { sftp: 22, ftps: 990, ftp: 21 }[scheme]
+        const who = s.user !== "" && s.auth !== "anonymous" ? encodeURIComponent(s.user) + "@" : ""
+        const host = s.host.includes(":") ? "[" + s.host + "]" : s.host
+        return scheme + "://" + who + host + (s.port === usual ? "" : ":" + s.port) + path.split("/").map(encodeURIComponent).join("/")
     }
 
-    // --- Передачи -------------------------------------------------------------------------------
-    // Отправляет объекты из панели `from` ("local" | "remote") на другую сторону
-    function send(from, items, dest) {
-        if (!ready || items.length === 0)
-            return
-        const to = from === "local" ? "remote" : "local"
-        const folder = dest ?? pane(to).path
-        if (to === "local" && folder === "") {
-            toast("Сначала откройте диск или папку, куда скачать", true)
-            return
+    // --- Transfers -------------------------------------------------------------------------------
+    // Files of a batch have arrived: shown wherever that folder is open
+    function show(batch) {
+        for (const t of tabs) {
+            const up = batch.direction === "upload"
+            const p = up ? t.remote : t.local
+            if (p.path === batch.dest && p.ready && (!up || (t.site && t.site.id === batch.site)))
+                p.refresh(batch.landed)
         }
-        if (items.some(i => i.kind === "drive")) {
-            toast("Диск целиком отправить нельзя: откройте его и выберите папки", true)
-            return
-        }
-        const direction = from === "local" ? "upload" : "download"
-        const names = items.map(i => i.name)
-        // ядро принимает только свои поля
-        const clean = items.map(i => ({ path: i.path, name: i.name, kind: i.kind, size: i.size, modified: i.modified }))
-        const go = policy => Core.call("enqueue", { direction, items: clean, dest: folder, policy }, (id, err) => {
+    }
+    readonly property Binding _lanes: Binding { target: Transfers; property: "site"; value: session.site ? session.site.id : "" }
+
+    // --- Files opened from a server --------------------------------------------------------------
+    property int opening: 0
+    function edit(item) {
+        ++opening
+        Core.call("edit_open", { tab: current.number, item: { path: item.path, name: item.name, kind: item.kind, size: item.size, modified: item.modified } }, (copy, err) => {
+            --opening
             if (err)
                 toast(err.message, true)
+            else if (!Desktop.edit(copy.local, Options.values.editor))
+                toast(qsTr("The editor did not start. Choose another one in the settings."), true)
         })
-        Core.call("conflicts", { direction, dest: folder, names }, (taken, err) => {
-            if (err) {
-                toast(err.message, true)
-            } else if (taken.length > 0) {
-                const folders = items.some(i => i.kind === "dir" && taken.includes(i.name))
-                conflictAsked(taken, folders, to, policy => {
-                    if (policy !== "") {
-                        launched(from, items)
-                        go(policy)
-                    }
-                })
-            } else {
-                launched(from, items)
-                go("replace")
-            }
-        })
-    }
-    // Файлы партии уже на месте: показываем их, если открыта та самая папка
-    function show(batch) {
-        const p = batch.direction === "upload" ? remote : local
-        if (p.path === batch.dest)
-            p.refresh(batch.landed)
     }
 }

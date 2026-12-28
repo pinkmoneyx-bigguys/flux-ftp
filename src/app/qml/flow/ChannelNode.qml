@@ -1,7 +1,7 @@
 import QtQuick
 import FluxFtp
 
-// Берег канала: плитка со значком. pulse() — расходящийся контур, когда файлы дошли.
+// A shore of the channel: a tile with an icon. pulse(): a ring runs out from it when files arrive.
 Item {
     id: node
 

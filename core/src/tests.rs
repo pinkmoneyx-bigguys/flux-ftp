@@ -712,7 +712,7 @@ fn a_replaced_file_keeps_its_rights() {
     let mut r = remote::connect(&c.app.links.get(&id).unwrap(), Arc::new(|_| ()), &|_| ()).unwrap();
     r.create("/keep/secret", 0o600).unwrap();
     assert!(r.create("/keep/secret", 0o600).is_err(), "it was there already");
-    r.delete("/keep/secret").unwrap();
+    ["/keep/secret", "/keep/fresh.sh"].map(|p| r.delete(p).unwrap());
     r.quit();
 }
 

@@ -39,15 +39,18 @@ pub fn read(xml: &str) -> Result<Found, Msg> {
 fn walk(node: Node, folder: &str, found: &mut Found) {
     for n in node.children().filter(Node::is_element) {
         if n.has_tag_name("Folder") {
-            // The folder's name is the text right inside it.
-            let name = n.children().filter(Node::is_text).filter_map(|t| t.text()).map(str::trim).find(|t| !t.is_empty());
-            let name = name.unwrap_or("");
+            let name = own_text(n);
             let path = if folder.is_empty() { name.to_string() } else { format!("{folder}/{name}") };
             walk(n, &path, found);
         } else if n.has_tag_name("Server") && !text(n, "Host").is_empty() {
             server(n, folder, found);
         }
     }
+}
+
+/// The text right inside an element: the name of a folder, and of a server in the lists of old versions.
+fn own_text<'a>(n: Node<'a, '_>) -> &'a str {
+    n.children().filter(Node::is_text).filter_map(|t| t.text()).map(str::trim).find(|t| !t.is_empty()).unwrap_or("")
 }
 
 fn server(n: Node, folder: &str, found: &mut Found) {
@@ -85,7 +88,7 @@ fn server(n: Node, folder: &str, found: &mut Found) {
         remote: server_path(text(b, "RemoteDir")),
     });
     let site = Site {
-        name: text(n, "Name").into(),
+        name: Some(text(n, "Name")).filter(|t| !t.is_empty()).unwrap_or(own_text(n)).into(),
         folder: folder.into(),
         color: text(n, "Colour").parse::<usize>().ok().and_then(|c| COLORS.get(c)).unwrap_or(&"").to_string(),
         notes: text(n, "Comments").into(),

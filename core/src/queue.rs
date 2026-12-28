@@ -636,19 +636,35 @@ impl Queue {
             left.iter().for_each(|j| drop(fs::remove_file(j.part())));
             return;
         }
-        let left: Vec<String> = left.iter().filter(|j| j.temp || j.there.is_none()).map(Job::goes_to).collect();
+        let mut left: Vec<String> = left.iter().filter(|j| j.temp || j.there.is_none()).map(Job::goes_to).collect();
         if left.is_empty() {
             return;
         }
         let me = self.clone();
         thread::spawn(move || {
-            if let Some(s) = (me.links.session)(&site) {
-                left.iter().for_each(|p| drop(s.with(|f| f.delete(p))));
-            } else if let Ok(mut c) = me.dial(&site) {
-                left.iter().for_each(|p| drop(c.delete(p)));
-                c.quit();
+            // A server may hold on to a file for a moment after its transfer was cut
+            for pause in [0, 400, 1200, 3000] {
+                thread::sleep(Duration::from_millis(pause));
+                // what has been sent there anew in the meantime is not a leftover
+                left.retain(|p| !me.sends_to(&site, p));
+                if left.is_empty() {
+                    break;
+                }
+                if let Some(s) = (me.links.session)(&site) {
+                    left.retain(|p| s.with(|f| f.delete(p)).is_err());
+                } else if let Ok(mut c) = me.dial(&site) {
+                    left.retain(|p| c.delete(p).is_err());
+                    c.quit();
+                }
             }
         });
+    }
+
+    fn sends_to(&self, site: &str, path: &str) -> bool {
+        self.state().batches.iter().filter(|b| b.site == site && b.direction == Direction::Upload).any(|b| {
+            let mut going = b.jobs.iter().filter(|j| matches!(j.stage, Stage::Waiting | Stage::Running));
+            going.any(|j| j.remote == path || j.goes_to() == path)
+        })
     }
 
     /// Stops everything and writes the queue down.

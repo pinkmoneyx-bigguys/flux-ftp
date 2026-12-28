@@ -515,15 +515,24 @@ fn stopping_an_upload_keeps_the_old_files() {
         fs::write(srv.join(format!("f{i}.bin")), b"old").unwrap();
     }
     fs::remove_file(srv.join("fresh.bin")).unwrap();
+    // large enough to be caught on its way
+    fs::write(src.join("fresh.bin"), vec![7; 60_000_000]).unwrap();
     let id = c.send("upload", vec![item(&src, "dir")], "/", json!("replace"));
-    c.until(id, "bytes", |b| b["bytesDone"].as_u64() > Some(600_000));
+    let size = || fs::metadata(srv.join("fresh.bin")).map(|m| m.len()).ok();
+    // Windows tells the size of an open file only once it is closed, so its being there has to do.
+    let b = c.until(id, "a piece of the new file", |_| size().is_some());
+    assert!(b["filesDone"].as_u64() < Some(6), "it arrived before it could be stopped");
     c.ok("batch_remove", json!({ "id": id }));
     ms(900);
     assert_eq!(c.batch(id), Value::Null);
     let left = (0..5).filter(|i| srv.join(format!("f{i}.bin")).exists()).count();
     assert_eq!(left, 5, "files left on the server");
-    let fresh = fs::metadata(srv.join("fresh.bin")).map(|m| m.len()).ok();
-    assert!(fresh.is_none() || fresh == Some(3_000_000), "a piece was left behind: {fresh:?}");
+    // the piece is cleared in the background
+    let from = Instant::now();
+    while size().is_some() {
+        assert!(from.elapsed() < Duration::from_secs(15), "a piece was left behind: {:?}", size());
+        ms(50);
+    }
 }
 
 #[test]

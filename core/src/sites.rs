@@ -227,3 +227,18 @@ impl Sites {
         self.typed.lock().unwrap().remove(id);
     }
 }
+
+#[test]
+fn servers_of_version_0_1_are_kept() {
+    let dir = std::env::temp_dir().join(format!("fluxftp-sites-{}", std::process::id()));
+    fs::create_dir_all(&dir).unwrap();
+    let one = r#"{"id":"a1","name":"Shop","host":"ftp.example.com","port":2121,"user":"me","security":"require","path":"/www","parallel":3,"pin":"AB:CD","remembered":true}"#;
+    let two = r#"{"id":"b2","name":"","host":"example.org","port":21,"user":"","security":"auto","path":"","parallel":0,"pin":null,"remembered":false}"#;
+    fs::write(dir.join("sites.json"), format!("[{one},{two}]")).unwrap();
+    let sites = Sites::load(dir.clone());
+    let list = sites.list.lock().unwrap();
+    assert_eq!((list[0].id.as_str(), list[0].port, list[0].path.as_str(), list[0].remembered), ("a1", 2121, "/www", true));
+    assert_eq!((list[0].security, list[0].auth, list[0].pin.as_deref()), (Security::Require, Auth::Password, Some("AB:CD")));
+    assert_eq!((list[1].auth, list[1].parallel), (Auth::Anonymous, 1));
+    fs::remove_dir_all(dir).unwrap();
+}

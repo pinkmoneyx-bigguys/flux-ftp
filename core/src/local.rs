@@ -1,13 +1,15 @@
-//! Файлы на этом компьютере.
+//! Files on this computer.
 
 use crate::listing::{Entry, Kind};
+use crate::msg;
+use crate::msg::Msg;
 use serde_json::{Value, json};
 use std::fs;
 use std::os::windows::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
-/// Так называется файл, пока он скачивается. В списке его не показываем.
+/// The name a file has while it is on its way. Never shown in a list.
 pub const PART: &str = ".fluxpart";
 const HIDDEN: u32 = 0x2;
 const SYSTEM: u32 = 0x4;
@@ -17,24 +19,28 @@ pub fn modified_ms(m: &fs::Metadata) -> Option<i64> {
     i64::try_from(d.as_millis()).ok()
 }
 
-pub fn describe(e: &std::io::Error) -> String {
+pub fn describe(e: &std::io::Error) -> Msg {
     use std::io::ErrorKind::*;
     if e.raw_os_error() == Some(32) {
-        return "Файл занят другой программой".into();
+        return msg!("Another program is using the file");
     }
     match e.kind() {
-        NotFound => "Такой папки или файла больше нет".into(),
-        PermissionDenied => "Windows не даёт доступ".into(),
-        AlreadyExists => "Такое имя уже занято".into(),
-        StorageFull => "На диске закончилось место".into(),
+        NotFound => msg!("This file or folder no longer exists"),
+        PermissionDenied => msg!("Windows denies access"),
+        AlreadyExists => msg!("This name is already taken"),
+        StorageFull => msg!("The disk is full"),
         _ => {
             let text = e.to_string();
-            text.split(" (os error").next().unwrap_or(&text).trim_end_matches('.').to_string()
+            Msg::raw(text.split(" (os error").next().unwrap_or(&text).trim_end_matches('.'))
         }
     }
 }
 
-pub fn list(path: &Path) -> Result<Value, String> {
+pub fn list(path: &Path) -> Result<Value, Msg> {
+    Ok(json!({ "path": path, "entries": entries(path)? }))
+}
+
+pub fn entries(path: &Path) -> Result<Vec<Entry>, Msg> {
     let mut entries = vec![];
     for e in fs::read_dir(path).map_err(|e| describe(&e))?.flatten() {
         let Ok(meta) = e.metadata() else { continue };
@@ -45,19 +51,16 @@ pub fn list(path: &Path) -> Result<Value, String> {
         let link = meta.file_type().is_symlink();
         let dir = meta.is_dir() || (link && e.path().is_dir());
         let attrs = meta.file_attributes();
-        // Служебные ссылки вроде «Documents and Settings» всё равно не открываются.
+        // System links such as "Documents and Settings" cannot be opened anyway.
         if link && attrs & SYSTEM != 0 {
             continue;
         }
-        entries.push(Entry {
-            kind: if dir { Kind::Dir } else { Kind::File },
-            size: (!dir).then_some(meta.len()),
-            modified: modified_ms(&meta),
-            hidden: attrs & (HIDDEN | SYSTEM) != 0 || name.starts_with('.'),
-            name,
-        });
+        let kind = if dir { Kind::Dir } else { Kind::File };
+        let mut entry = Entry::new(name, kind, Some(meta.len()), modified_ms(&meta));
+        entry.hidden |= attrs & (HIDDEN | SYSTEM) != 0;
+        entries.push(entry);
     }
-    Ok(json!({ "path": path, "entries": entries }))
+    Ok(entries)
 }
 
 #[link(name = "kernel32")]
@@ -65,7 +68,7 @@ unsafe extern "system" {
     safe fn GetLogicalDrives() -> u32;
 }
 
-/// Буквы дисков. Сами диски не трогаем: недоступный сетевой диск завис бы надолго.
+/// Drive letters. The drives themselves are left alone: an unreachable network drive would hang for long.
 pub fn drives() -> Vec<String> {
     let mask = GetLogicalDrives();
     (0..26)
@@ -74,8 +77,8 @@ pub fn drives() -> Vec<String> {
         .collect()
 }
 
-/// Делает из имени на сервере допустимое имя файла Windows.
-/// Заодно не даёт серверу вывести запись за пределы выбранной папки.
+/// Turns a name on the server into one Windows accepts.
+/// It also keeps a server from writing outside the chosen folder.
 pub fn safe_name(name: &str) -> String {
     let mut s: String = name
         .chars()
@@ -94,32 +97,50 @@ pub fn safe_name(name: &str) -> String {
     s
 }
 
-fn check_name(name: &str) -> Result<(), String> {
+fn check_name(name: &str) -> Result<(), Msg> {
     if name.trim().is_empty() {
-        return Err("Введите имя".into());
+        return Err(msg!("Enter a name"));
     }
     if safe_name(name) != name {
-        return Err("В имени есть символы, которые Windows не разрешает".into());
+        return Err(msg!("Windows does not allow some characters in this name"));
     }
     Ok(())
 }
 
-pub fn mkdir(dir: &Path, name: &str) -> Result<(), String> {
+pub fn mkdir(dir: &Path, name: &str) -> Result<(), Msg> {
     check_name(name)?;
     fs::create_dir(dir.join(name)).map_err(|e| describe(&e))
 }
 
-pub fn rename(dir: &Path, from: &str, to: &str) -> Result<(), String> {
+pub fn rename(dir: &Path, from: &str, to: &str) -> Result<(), Msg> {
     check_name(to)?;
     let target = dir.join(to);
-    // fs::rename молча заменяет файл. Смена одного регистра букв — не конфликт.
+    // fs::rename silently replaces a file. Changing only the letter case is no conflict.
     if target.exists() && from.to_lowercase() != to.to_lowercase() {
-        return Err("Такое имя уже занято".into());
+        return Err(msg!("This name is already taken"));
     }
     fs::rename(dir.join(from), target).map_err(|e| describe(&e))
 }
 
-/// Сведения о путях, которые бросили в окно из Проводника.
+pub fn touch(dir: &Path, name: &str) -> Result<(), Msg> {
+    check_name(name)?;
+    fs::File::create_new(dir.join(name)).map(|_| ()).map_err(|e| describe(&e))
+}
+
+/// Moves things into another folder, never over something that is already there.
+pub fn move_to(paths: &[PathBuf], dest: &Path) -> Result<(), Msg> {
+    for p in paths {
+        let Some(name) = p.file_name() else { continue };
+        let to = dest.join(name);
+        if to.exists() {
+            return Err(msg!("“%1” is already there", name.to_string_lossy().into_owned()));
+        }
+        fs::rename(p, to).map_err(|e| describe(&e))?;
+    }
+    Ok(())
+}
+
+/// What is known about paths dropped into the window from Explorer.
 pub fn inspect(paths: &[PathBuf]) -> Vec<Value> {
     paths
         .iter()

@@ -1,7 +1,8 @@
 [package]
 name = "flux-ftp-core"
-version = "0.1.0"
-description = "Ядро Flux FTP: FTP/FTPS-клиент и движок передач"
+version = "0.2.0"
+description = "Core of Flux FTP: FTP, FTPS and SFTP clients, the transfer queue and the server list"
+license = "GPL-3.0-or-later"
 edition = "2024"
 
 [lib]
@@ -19,6 +20,15 @@ rustls = { version = "0.23.49", default-features = false, features = ["ring", "s
 ring = "0.17.14"
 chrono = "0.4.46"
 keyring = { version = "3", features = ["windows-native"] }
+russh = { version = "0.67.1", default-features = false, features = [
+    "ring", "flate2", "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "kex-mlkem",
+    "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1",
+] }
+russh-sftp = { version = "4.0.0", features = ["raw-string"] }
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "net", "time", "io-util", "macros"] }
+futures = "0.3.34"
+roxmltree = "0.21.3"
+base64 = "0.23.1"
 
 [profile.release]
 codegen-units = 1

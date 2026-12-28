@@ -1,4 +1,4 @@
-//! Разбор ответов MLSD и LIST.
+//! Reading MLSD and LIST replies.
 
 use chrono::{Datelike, Local, NaiveDate, NaiveDateTime, NaiveTime, TimeZone, Utc};
 use regex::Regex;
@@ -18,16 +18,24 @@ pub struct Entry {
     pub name: String,
     pub kind: Kind,
     pub size: Option<u64>,
-    /// Миллисекунды Unix-времени.
+    /// Milliseconds since 1970.
     pub modified: Option<i64>,
+    /// How rough the time is: 0 — to the second, 1 — to the minute, 2 — to the day.
+    #[serde(default)]
+    pub rough: u8,
     pub hidden: bool,
+    /// Unix permission bits.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub perms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
 }
 
 impl Entry {
-    fn new(name: String, kind: Kind, size: Option<u64>, modified: Option<i64>) -> Self {
+    pub fn new(name: String, kind: Kind, size: Option<u64>, modified: Option<i64>) -> Self {
         let hidden = name.starts_with('.');
         let size = if kind == Kind::File { size } else { None };
-        Entry { name, kind, size, modified, hidden }
+        Entry { name, kind, size, modified, rough: 0, hidden, perms: None, owner: None }
     }
 }
 
@@ -37,12 +45,13 @@ fn usable(name: &str) -> bool {
 
 pub fn parse_mlsd(line: &str) -> Option<Entry> {
     let (facts, name) = line.split_once(' ')?;
-    // Некоторые серверы присылают полный путь вместо имени.
+    // Some servers send the whole path instead of the name.
     let name = name.rsplit('/').next().unwrap_or(name);
     if !usable(name) {
         return None;
     }
-    let (mut kind, mut size, mut modified) = (Kind::File, None, None);
+    let (mut kind, mut size, mut modified, mut perms) = (Kind::File, None, None, None);
+    let (mut user, mut group) = (None, None);
     for fact in facts.split(';') {
         let Some((key, value)) = fact.split_once('=') else { continue };
         match key.to_ascii_lowercase().as_str() {
@@ -61,13 +70,19 @@ pub fn parse_mlsd(line: &str) -> Option<Entry> {
             }
             "size" => size = value.parse().ok(),
             "modify" => modified = parse_mdtm(value),
+            "unix.mode" => perms = u32::from_str_radix(value, 8).ok().map(|m| m & 0o7777),
+            "unix.owner" | "unix.ownername" => user = Some(value),
+            "unix.group" | "unix.groupname" => group = Some(value),
             _ => {}
         }
     }
-    Some(Entry::new(name.to_string(), kind, size, modified))
+    let mut e = Entry::new(name.to_string(), kind, size, modified);
+    e.perms = perms;
+    e.owner = user.map(|u| [u, group.unwrap_or("")].join(" ").trim_end().to_string());
+    Some(e)
 }
 
-/// `YYYYMMDDHHMMSS[.sss]`, всегда UTC.
+/// `YYYYMMDDHHMMSS[.sss]`, always UTC.
 pub fn parse_mdtm(value: &str) -> Option<i64> {
     let dt = NaiveDateTime::parse_from_str(value.get(..14)?, "%Y%m%d%H%M%S").ok()?;
     Some(Utc.from_utc_datetime(&dt).timestamp_millis())
@@ -75,11 +90,11 @@ pub fn parse_mdtm(value: &str) -> Option<i64> {
 
 static UNIX: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?x)^([-dlbcps])[-rwxsStTlL]{9}[+@.]?\s*
-          (?:\d+\s+)? (?:\S+\s+){0,3}? (\d+)\s+
-          (?:([[:alpha:]]{3})\s+(\d{1,2})\s+(?:(\d{1,2}):(\d{2})|(\d{4}))
-             |(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(?:\s[+-]\d{4})?)
-          \s(.+)$",
+        r"(?x)^([-dlbcps])(?P<perms>[-rwxsStTlL]{9})[+@.]?\s*
+          (?:\d+\s+)? (?P<owner>(?:\S+\s+){0,3}?) (?P<size>\d+)\s+
+          (?:(?P<mon>[[:alpha:]]{3})\s+(?P<day>\d{1,2})\s+(?:(?P<h>\d{1,2}):(?P<m>\d{2})|(?P<year>\d{4}))
+             |(?P<iy>\d{4})-(?P<imo>\d{2})-(?P<id>\d{2})\s+(?P<ih>\d{2}):(?P<im>\d{2})(?::\d{2}(?:\.\d+)?)?(?:\s[+-]\d{4})?)
+          \s(?P<name>.+)$",
     )
     .unwrap()
 });
@@ -96,15 +111,18 @@ pub fn parse_list(line: &str) -> Option<Entry> {
 
 fn parse_list_at(line: &str, now: NaiveDateTime) -> Option<Entry> {
     if let Some(c) = UNIX.captures(line) {
-        let num = |i: usize| c.get(i).and_then(|m| m.as_str().parse::<u32>().ok());
-        let date = if let Some(month) = c.get(3) {
-            let month = month_number(month.as_str());
-            let day = num(4)?;
-            match (month, num(7)) {
-                (Some(m), Some(year)) => date(year as i32, m, day, 0, 0),
+        let num = |k: &str| c.name(k).and_then(|m| m.as_str().parse::<u32>().ok());
+        let mut rough = 1;
+        let date = if let Some(month) = c.name("mon") {
+            let day = num("day")?;
+            match (month_number(month.as_str()), num("year")) {
+                (Some(m), Some(year)) => {
+                    rough = 2;
+                    date(year as i32, m, day, 0, 0)
+                }
                 (Some(m), None) => {
-                    let (h, min) = (num(5)?, num(6)?);
-                    // Год не указан: это последний год, при котором дата не в будущем.
+                    let (h, min) = (num("h")?, num("m")?);
+                    // No year: the latest one that does not put the file in the future.
                     date(now.year(), m, day, h, min)
                         .filter(|d| *d <= now + chrono::Duration::days(1))
                         .or_else(|| date(now.year() - 1, m, day, h, min))
@@ -112,9 +130,9 @@ fn parse_list_at(line: &str, now: NaiveDateTime) -> Option<Entry> {
                 _ => None,
             }
         } else {
-            date(num(8)? as i32, num(9)?, num(10)?, num(11)?, num(12)?)
+            date(num("iy")? as i32, num("imo")?, num("id")?, num("ih")?, num("im")?)
         };
-        let mut name = c[13].to_string();
+        let mut name = c["name"].to_string();
         let kind = match &c[1] {
             "d" => Kind::Dir,
             "l" => {
@@ -125,7 +143,14 @@ fn parse_list_at(line: &str, now: NaiveDateTime) -> Option<Entry> {
             }
             _ => Kind::File,
         };
-        return usable(&name).then(|| Entry::new(name, kind, c[2].parse().ok(), local_ms(date)));
+        if !usable(&name) {
+            return None;
+        }
+        let mut e = Entry::new(name, kind, c["size"].parse().ok(), local_ms(date));
+        e.rough = rough;
+        e.perms = Some(mode_bits(&c["perms"]));
+        e.owner = Some(c["owner"].split_whitespace().collect::<Vec<_>>().join(" ")).filter(|o| !o.is_empty());
+        return Some(e);
     }
     if let Some(c) = DOS.captures(line) {
         let n = |i: usize| c[i].parse::<u32>().unwrap_or(0);
@@ -142,9 +167,28 @@ fn parse_list_at(line: &str, now: NaiveDateTime) -> Option<Entry> {
         let date = date(year, n(1), n(2), hour, n(5));
         let kind = if c[7].starts_with('<') { Kind::Dir } else { Kind::File };
         let name = c[8].to_string();
-        return usable(&name).then(|| Entry::new(name, kind, c[7].parse().ok(), local_ms(date)));
+        if !usable(&name) {
+            return None;
+        }
+        let mut e = Entry::new(name, kind, c[7].parse().ok(), local_ms(date));
+        e.rough = 1;
+        return Some(e);
     }
     None
+}
+
+/// `rwxr-x---` as bits.
+fn mode_bits(text: &str) -> u32 {
+    let mut bits = 0;
+    for (i, c) in text.bytes().take(9).enumerate() {
+        if c != b'-' && c != b'S' && c != b'T' {
+            bits |= 0o400 >> i;
+        }
+        if matches!(c, b's' | b'S' | b't' | b'T') {
+            bits |= 0o4000 >> (i / 3);
+        }
+    }
+    bits
 }
 
 fn date(y: i32, m: u32, d: u32, h: u32, min: u32) -> Option<NaiveDateTime> {
@@ -177,16 +221,18 @@ mod tests {
     fn unix_lines() {
         let e = parse_list_at("-rw-r--r--   1 user  group   1234 Mar  9 08:05 мой файл.txt", now()).unwrap();
         assert_eq!((e.name.as_str(), e.kind, e.size), ("мой файл.txt", Kind::File, Some(1234)));
+        assert_eq!((e.perms, e.owner.as_deref(), e.rough), (Some(0o644), Some("user group"), 1));
+        assert_eq!(mode_bits("rwsr-xr-t"), 0o5755);
         assert_eq!(e.modified, ms(2026, 3, 9, 8, 5));
 
-        // Декабрь при текущем марте — это прошлый год.
+        // December seen in March is last year.
         let e = parse_list_at("drwxr-xr-x 2 0 0 4096 Dec 25 10:00 www", now()).unwrap();
         assert_eq!((e.kind, e.size, e.modified), (Kind::Dir, None, ms(2025, 12, 25, 10, 0)));
 
         let e = parse_list_at("lrwxrwxrwx 1 root root 7 Jan 01 2020 bin -> usr/bin", now()).unwrap();
         assert_eq!((e.name.as_str(), e.kind), ("bin", Kind::Link));
 
-        // Без группы, с ISO-датой, с числом в имени.
+        // No group, an ISO date, a number in the name.
         let e = parse_list_at("-rw-r--r-- 1 owner 55 Jan 02 2021 2020 report", now()).unwrap();
         assert_eq!((e.name.as_str(), e.size), ("2020 report", Some(55)));
         let e = parse_list_at("-rw-r--r-- 1 u g 9 2024-05-06 07:08 a b", now()).unwrap();

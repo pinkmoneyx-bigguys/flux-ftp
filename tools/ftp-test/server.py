@@ -1,4 +1,4 @@
-"""Тестовый FTP-сервер. python server.py <порт> <папка> [tls|implicit|legacy|slow|limit]"""
+"""FTP server for the tests. python server.py <port> <folder> [tls|implicit|legacy|slow|limit|active]"""
 import sys, os, datetime, warnings
 warnings.filterwarnings("ignore")
 from pyftpdlib.authorizers import DummyAuthorizer
@@ -35,7 +35,7 @@ if mode in ("tls", "implicit"):
     cert(pem)
     H.certfile = pem
     H.tls_control_required = H.tls_data_required = True
-if mode == "tls":  # видно, продолжает ли канал данных TLS-сессию управляющего
+if mode == "tls":  # shows whether the data connection resumes the TLS session of the control one
     from pyftpdlib.handlers import TLS_DTPHandler
     class T(TLS_DTPHandler):
         def handle_ssl_established(self):
@@ -48,9 +48,11 @@ if mode == "implicit":
             self.secure_connection(self.ssl_context)
         def handle_ssl_established(self):
             super().handle()
-if mode == "legacy":  # старый сервер: только LIST и Windows-1251
+if mode == "legacy":  # an old server: LIST only, Windows-1251
     H.encoding = "cp1251"
     H.proto_cmds = {k: v for k, v in FTPHandler.proto_cmds.items() if k not in ("MLSD", "MLST", "EPSV", "FEAT", "MFMT")}
+if mode == "active":  # refuses passive mode
+    H.proto_cmds = {k: v for k, v in FTPHandler.proto_cmds.items() if k not in ("PASV", "EPSV")}
 if mode == "slow":
     class D(ThrottledDTPHandler):
         read_limit = write_limit = int(os.environ.get("RATE", 1500000))

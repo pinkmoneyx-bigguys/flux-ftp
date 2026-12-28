@@ -22,6 +22,11 @@ if (-not $SkipBuild) {
     if ($LASTEXITCODE -ne 0) { throw "build.ps1 failed ($LASTEXITCODE)" }
 }
 
+# a copy that has been run in portable mode holds somebody's servers and settings: never pack those
+foreach ($own in 'Data', 'portable') {
+    if (Test-Path (Join-Path $deploy $own)) { throw "deploy\$own is there: run release.ps1 without -SkipBuild for a clean copy" }
+}
+
 # 1. The installer
 & (Join-Path $PSScriptRoot 'package.ps1') -Sign $Sign
 $setup = Join-Path $dist "FluxFTP-$version-setup.exe"

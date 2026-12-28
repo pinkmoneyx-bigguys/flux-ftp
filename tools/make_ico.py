@@ -1,12 +1,12 @@
-"""Значок Flux FTP: светлая плитка Flux и волна между двумя берегами — тот же контур, что рисует
-программа (Icons.logo). Делает .ico (16–256 px, на мелких размерах линии толще) и PNG 1024 px."""
+"""The icon of Flux FTP: the light tile of Flux and the wave between two shores, the same outline the program
+draws (Icons.logo). Makes an .ico (16 to 256 px, with thicker lines at small sizes) and a PNG of 1024 px."""
 import re
 import sys
 
 from PIL import Image, ImageDraw
 
 GLYPH = "M5.5 12C7.6 12 7.4 7.5 9.1 7.5C11.2 7.5 12.8 16.5 14.9 16.5C16.6 16.5 16.4 12 18.5 12"
-DOTS = ((4.25, 12), (19.75, 12))  # берега
+DOTS = ((4.25, 12), (19.75, 12))  # the shores
 TILE = (250, 250, 250, 255)
 INK = (10, 10, 10, 255)
 

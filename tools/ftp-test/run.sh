@@ -11,6 +11,9 @@ for m in plain:2121 tls:2122 legacy:2123 limit:2124 slow:2125 implicit:2126 acti
 done
 start "$here/sftp.py" 2222 "$(cygpath -w "$work/srv-sftp")" >"$work/sftp.log" 2>&1
 for _ in $(seq 100); do [ "$(cat "$work"/*.log | grep -c ^ready)" = 8 ] && break; sleep .1; done
+if [ "$(cat "$work"/*.log | grep -c ^ready)" != 8 ]; then
+  echo "Some test servers did not start; are ports 2121 to 2127 and 2222 free?"; tail -n 3 "$work"/*.log; exit 1
+fi
 cd "$here/../../core" && FLUXFTP_FTP_TEST="$(cygpath -w "$work")" cargo test --lib "$@"
 r=$?
 echo "TLS data connections that resumed the session: $(grep -c "reused True" "$work/tls.log"), that did not: $(grep -c "reused False" "$work/tls.log")"

@@ -1,6 +1,7 @@
 ﻿# Configures and builds Flux FTP (Rust engine + Qt application) with MSVC and Ninja.
 #   .\scripts\build.ps1                 build Release into build\
 #   .\scripts\build.ps1 -Dev            build-dev\ with the scripted bench (tools\bench.sh)
+#   .\scripts\build.ps1 -Translations   only collect new texts into i18n\*.ts
 #   .\scripts\build.ps1 -Deploy         also gather a runnable folder in deploy\
 #   .\scripts\build.ps1 -Deploy -Package  and the installer in dist\
 param(
@@ -8,6 +9,7 @@ param(
     [switch]$Dev,
     [switch]$Deploy,
     [switch]$Package,
+    [switch]$Translations,
     [string]$QtPrefix = 'C:\Qt\6.10.1\msvc2022_64'
 )
 $ErrorActionPreference = 'Stop'
@@ -50,6 +52,10 @@ Invoke-Native 'cmake' @('-S', '.', '-B', $out, '-G', 'Ninja',
     "-DFLUX_DEVTOOLS=$devtools",
     '-DCMAKE_EXPORT_COMPILE_COMMANDS=ON',
     "-DCMAKE_PREFIX_PATH=$QtPrefix")
+if ($Translations) {
+    Invoke-Native 'cmake' @('--build', $out, '--target', 'update_translations')
+    exit 0
+}
 Invoke-Native 'cmake' @('--build', $out)
 
 if ($Deploy) {

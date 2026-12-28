@@ -1,0 +1,10 @@
+/build*/
+/deploy/
+/dist/
+core/target/
+*.log
+*.user
+*.pdb
+.vs/
+.vscode/
+__pycache__/

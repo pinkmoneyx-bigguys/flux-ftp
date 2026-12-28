@@ -1,0 +1,130 @@
+#pragma once
+
+#include <atomic>
+#include <thread>
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+#include <QtQmlIntegration/qqmlintegration.h>
+
+class QJSEngine;
+class QQmlEngine;
+
+// What the setup does, for its QML: installs Flux FTP for the current user (no administrator rights)
+// into a folder of their choice, puts a newer version in place of the one there, or removes it.
+//
+// Installing copies the unpacked files (--source, the stub's temporary folder) into the folder, writes the
+// list of them there (.flux-install.json: an update removes what the new version no longer has, the
+// uninstaller knows what to delete), makes the Start menu and desktop shortcuts, registers the program in
+// "Installed apps" and Default apps, and opens ftp:// links with it if asked.
+class Setup : public QObject
+{
+    Q_OBJECT
+    Q_DISABLE_COPY_MOVE(Setup)
+    QML_ELEMENT
+    QML_SINGLETON
+
+    // "install", "uninstall"
+    Q_PROPERTY(QString mode READ mode CONSTANT FINAL)
+    Q_PROPERTY(QString version READ version CONSTANT FINAL)
+    // the version already installed for this user, "" if none
+    Q_PROPERTY(QString installedVersion READ installedVersion CONSTANT FINAL)
+    // the UI language: "en" or "ru"
+    Q_PROPERTY(QString language READ language WRITE setLanguage NOTIFY languageChanged FINAL)
+
+    Q_PROPERTY(QString targetDir READ targetDir WRITE setTargetDir NOTIFY targetChanged FINAL)
+    Q_PROPERTY(qint64 requiredBytes READ requiredBytes CONSTANT FINAL)
+    Q_PROPERTY(qint64 freeBytes READ freeBytes NOTIFY targetChanged FINAL)
+    // "" when the folder can take the program, else why not ("notEmpty", "notWritable", "noSpace", "relative")
+    Q_PROPERTY(QString targetProblem READ targetProblem NOTIFY targetChanged FINAL)
+
+    Q_PROPERTY(bool desktopShortcut MEMBER m_desktopShortcut NOTIFY optionsChanged FINAL)
+    Q_PROPERTY(bool openLinks MEMBER m_openLinks NOTIFY optionsChanged FINAL)
+    Q_PROPERTY(bool removeUserData MEMBER m_removeUserData NOTIFY optionsChanged FINAL)
+
+    // "idle", "working", "appRunning", "done", "failed"
+    Q_PROPERTY(QString state READ state NOTIFY stateChanged FINAL)
+    Q_PROPERTY(double progress READ progress NOTIFY progressChanged FINAL)
+    Q_PROPERTY(QString currentFile READ currentFile NOTIFY progressChanged FINAL)
+    Q_PROPERTY(QString error READ error NOTIFY stateChanged FINAL)
+
+public:
+    struct Options
+    {
+        QString mode = QStringLiteral("install");
+        QString source;     // the unpacked files
+        QString targetDir;  // --dir
+        QString language;   // --lang
+    };
+
+    static void configure(const Options &options);
+    static Setup *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+
+    QString mode() const;
+    QString version() const;
+    QString installedVersion() const;
+    QString language() const;
+    void setLanguage(const QString &language);
+    QString targetDir() const;
+    void setTargetDir(const QString &dir);
+    qint64 requiredBytes() const;
+    qint64 freeBytes() const;
+    QString targetProblem() const;
+    QString state() const;
+    double progress() const;
+    QString currentFile() const;
+    QString error() const;
+
+    // The folder picker of Windows
+    Q_INVOKABLE void browse();
+    // Installs or removes, by the mode
+    Q_INVOKABLE void start();
+    // Closes the Flux FTP windows that keep the setup waiting, then goes on
+    Q_INVOKABLE void closeApp();
+    // Opens the installed program
+    Q_INVOKABLE void launchApp();
+    // Ends the setup (after removing: once this program has quit, its folder goes too)
+    Q_INVOKABLE void finish();
+
+    static QString defaultTargetDir();
+    static QString systemLanguage();
+
+signals:
+    void languageChanged();
+    void targetChanged();
+    void optionsChanged();
+    void stateChanged();
+    void progressChanged();
+
+private:
+    explicit Setup(QObject *parent = nullptr);
+    ~Setup() override;
+
+    void setState(const QString &state, const QString &error = {});
+    void install();
+    void uninstall();
+    // FluxFTP.exe running from the target folder
+    QList<quint32> runningApp() const;
+    bool waitForApp();
+
+    QString m_mode;
+    QString m_source;
+    QString m_targetDir;
+    QString m_language;
+    QString m_installedVersion;
+    qint64 m_required = 0;
+    bool m_desktopShortcut = true;
+    bool m_openLinks = true;
+    bool m_removeUserData = false;
+
+    QString m_state = QStringLiteral("idle");
+    QString m_error;
+    std::atomic<double> m_progress {0};
+    QString m_currentFile;
+    std::thread m_worker;
+    bool m_removeFolderOnExit = false;
+    // the program's files the uninstaller could not remove yet (this program, the Qt it runs on): removed
+    // once it quits
+    QStringList m_leftovers;
+};

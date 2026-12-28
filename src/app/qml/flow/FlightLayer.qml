@@ -1,0 +1,60 @@
+import QtQuick
+import FluxFtp
+
+// Плитки, которые перелетают между строками и каналом. Слой поверх окна, мышь сквозь него проходит.
+Item {
+    id: layer
+
+    // from, to: точки сцены; category: вид файла
+    function fly(from, to, category, delay, landing) {
+        if (Theme.reducedMotion)
+            return
+        flight.createObject(layer, { from, to, category, delay, landing: landing === true })
+    }
+
+    Component {
+        id: flight
+        Item {
+            id: f
+            property point from
+            property point to
+            property string category
+            property int delay
+            property bool landing
+            property real t: 0
+            // дуга: сначала вбок, затем вниз (или наоборот при посадке)
+            readonly property point bend: landing ? Qt.point(to.x, from.y - 34) : Qt.point(from.x + (to.x - from.x) * 0.25, Math.min(from.y, to.y) - 26)
+            readonly property real u: 1 - t
+
+            x: u * u * from.x + 2 * u * t * bend.x + t * t * to.x
+            y: u * u * from.y + 2 * u * t * bend.y + t * t * to.y
+            opacity: 0
+            scale: landing ? 0.7 + 0.3 * t : 1 - 0.3 * t
+
+            FileTile {
+                anchors.centerIn: parent
+                category: f.category
+                side: 26
+                Rectangle {
+                    z: -1
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: Theme.background
+                }
+            }
+            SequentialAnimation {
+                running: true
+                PauseAnimation { duration: f.delay }
+                ParallelAnimation {
+                    NumberAnimation { target: f; property: "t"; to: 1; duration: 520; easing.type: Theme.glide.type; easing.bezierCurve: Theme.glide.bezierCurve }
+                    SequentialAnimation {
+                        NumberAnimation { target: f; property: "opacity"; to: 1; duration: 90 }
+                        PauseAnimation { duration: 320 }
+                        NumberAnimation { target: f; property: "opacity"; to: 0; duration: 110 }
+                    }
+                }
+                ScriptAction { script: f.destroy() }
+            }
+        }
+    }
+}

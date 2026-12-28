@@ -1,0 +1,27 @@
+#include <windows.h>
+IDI_ICON1 ICON "icons/fluxftp.ico"
+
+1 VERSIONINFO
+FILEVERSION     FLUX_VERSION_COMMAS
+PRODUCTVERSION  FLUX_VERSION_COMMAS
+FILEOS          VOS__WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Flux"
+            VALUE "FileDescription",  "Flux FTP"
+            VALUE "FileVersion",      FLUX_VERSION_TEXT
+            VALUE "InternalName",     "FluxFTP"
+            VALUE "OriginalFilename", "FluxFTP.exe"
+            VALUE "ProductName",      "Flux FTP"
+            VALUE "ProductVersion",   FLUX_VERSION_TEXT
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

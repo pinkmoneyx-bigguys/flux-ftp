@@ -2,6 +2,113 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Version %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>An FTP and SFTP client that shows you every file crossing over.</source>
+        <translation>一款能让你看到每个文件传输过程的 FTP 和 SFTP 客户端。</translation>
+    </message>
+    <message>
+        <source>Looking for a newer version…</source>
+        <translation>正在查找新版本…</translation>
+    </message>
+    <message>
+        <source>This is the latest version</source>
+        <translation>当前已是最新版本</translation>
+    </message>
+    <message>
+        <source>Version %1 is available</source>
+        <translation>版本 %1 可用</translation>
+    </message>
+    <message>
+        <source>Downloading version %1</source>
+        <translation>正在下载版本 %1</translation>
+    </message>
+    <message>
+        <source>Version %1 is ready to be installed</source>
+        <translation>版本 %1 已可安装</translation>
+    </message>
+    <message>
+        <source>The check did not work out</source>
+        <translation>检查未成功</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Flux FTP closes, is updated and opens again. The queue is kept.</source>
+        <translation>Flux FTP 将关闭、更新并重新打开。队列会保留。</translation>
+    </message>
+    <message>
+        <source>Last checked: %1</source>
+        <translation>上次检查：%1</translation>
+    </message>
+    <message>
+        <source>What is new</source>
+        <translation>新增内容</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>立即检查</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>更新</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>下载</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Restart and update</source>
+        <translation>重启并更新</translation>
+    </message>
+    <message>
+        <source>Check for updates at every start</source>
+        <translation>每次启动时检查更新</translation>
+    </message>
+    <message>
+        <source>Flux FTP asks GitHub for the number of the latest version. Nothing about you or your servers is sent.</source>
+        <translation>Flux FTP 向 GitHub 查询最新版本号。不会发送任何关于你或你的服务器的信息。</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>开发者</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>许可证</translation>
+    </message>
+    <message>
+        <source>GNU GPL 3 or later: free to use, study, change and share</source>
+        <translation>GNU GPL 3 或更高版本：可自由使用、研究、修改和分享</translation>
+    </message>
+    <message>
+        <source>Built with</source>
+        <translation>构建于</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>报告问题</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>已复制</translation>
+    </message>
+    <message>
+        <source>Copy version details</source>
+        <translation>复制版本信息</translation>
+    </message>
+</context>
+<context>
     <name>AfterDialog</name>
     <message>
         <source>Flux FTP will quit</source>
@@ -222,6 +329,10 @@
     <message>
         <source>No free port for active mode</source>
         <translation>没有可用于主动模式的空闲端口</translation>
+    </message>
+    <message>
+        <source>No temporary file could be made next to the old one. If this server only allows writing over it, turn off “Replace files under a temporary name” in the settings. %1</source>
+        <translation>无法在旧文件旁创建临时文件。如果此服务器只允许直接覆盖，请在设置中关闭“通过临时名称替换文件”。%1</translation>
     </message>
     <message>
         <source>Not connected to a server</source>
@@ -890,6 +1001,14 @@
     <message>
         <source>Not transferred: %1</source>
         <translation>未传输：%1</translation>
+    </message>
+    <message>
+        <source>Flux FTP %1 is available</source>
+        <translation>Flux FTP %1 可用</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>显示</translation>
     </message>
 </context>
 <context>
@@ -1566,6 +1685,10 @@
         <translation>连接</translation>
     </message>
     <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>语言</translation>
     </message>
@@ -1646,8 +1769,8 @@
         <translation>下载限速（KB/秒）</translation>
     </message>
     <message>
-        <source>Upload under a temporary name</source>
-        <translation>使用临时名称上传</translation>
+        <source>Replace files under a temporary name</source>
+        <translation>通过临时名称替换文件</translation>
     </message>
     <message>
         <source>The old file on the server stays in place until the new one has arrived whole.</source>
@@ -2179,6 +2302,33 @@
     <message>
         <source>Clear</source>
         <translation>清空</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <source>GitHub answered with error %1. Try again later.</source>
+        <translation>GitHub 返回错误 %1。请稍后再试。</translation>
+    </message>
+    <message>
+        <source>GitHub cannot be reached. Check the internet connection.</source>
+        <translation>无法连接 GitHub。请检查网络连接。</translation>
+    </message>
+    <message>
+        <source>Something other than GitHub answered. Check the internet connection.</source>
+        <translation>响应的并不是 GitHub。请检查网络连接。</translation>
+    </message>
+    <message>
+        <source>The update could not be saved to the temporary folder.</source>
+        <translation>无法将更新保存到临时文件夹。</translation>
+    </message>
+    <message>
+        <source>The download broke off. Check the internet connection and try again.</source>
+        <translation>下载中断。请检查网络连接后重试。</translation>
+    </message>
+    <message>
+        <source>The downloaded file is not the one from the release, so it was deleted. Try again later.</source>
+        <translation>下载的文件与发布的文件不一致，已将其删除。请稍后再试。</translation>
     </message>
 </context>
 <context>

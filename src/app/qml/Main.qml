@@ -9,6 +9,8 @@ FramelessWindow {
     id: window
 
     property string startArgument
+    // the test bench: nothing goes out to the internet on its own
+    property bool quiet: false
     property bool sidebarCollapsed: UiSettings.layoutValue("sidebarCollapsed", false)
     // the pane that gets the shortcuts
     property string focusSide: remoteView.table.list.activeFocus ? "remote" : localView.table.list.activeFocus ? "local" : _lastSide
@@ -37,6 +39,8 @@ FramelessWindow {
         const downloads = sidebar.places.find(p => p.key === "downloads")
         Session.local.open(UiSettings.layoutValue("localPath", downloads ? downloads.path : ""))
         Session.loadSites(() => openArgument(startArgument))
+        if (!quiet)
+            Updater.checkAtStart()
     }
     property bool _leaving: false
     onClosing: close => {
@@ -48,7 +52,7 @@ FramelessWindow {
             text: qsTr("The queue is kept. Next time you can go on from the same place."),
             cancel: qsTr("Stay"),
             actions: [{ key: "leave", text: qsTr("Quit") }]
-        }, key => { if (key === "leave") window.quit() })
+        }, key => { if (key === "leave") window.quit(); else Updater.installOnQuit(false) })
     }
     function quit() {
         _leaving = true
@@ -521,7 +525,11 @@ FramelessWindow {
                 Session.current.send(from, items, { dest: target.path })
         }
     }
-    UiToast { id: toast; parent: card; anchors.margins: Theme.sp(4) }
+    UiToast { id: toast; parent: card; anchors.margins: Theme.sp(4); onActionTriggered: settingsDialog.show("about") }
+    Connections {
+        target: Updater
+        function onFound(version) { toast.show(qsTr("Flux FTP %1 is available").arg(version), false, qsTr("Show")) }
+    }
     AskDialog { id: ask }
     ServerDialog { id: serverDialog; onDeleteRequested: site => window.deleteServer(site) }
     MergeDialog { id: merge; blocked: ask.visible || serverDialog.visible || settingsDialog.visible || rights.visible || search.visible || after.visible }
@@ -536,5 +544,5 @@ FramelessWindow {
         }
     }
     AfterDialog { id: after; onQuitRequested: window.quit() }
-    SettingsDialog { id: settingsDialog }
+    SettingsDialog { id: settingsDialog; onRestartRequested: { Updater.installOnQuit(true); window.close() } }
 }

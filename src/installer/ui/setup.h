@@ -25,7 +25,7 @@ class Setup : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // "install", "uninstall"
+    // "install", "update", "uninstall"
     Q_PROPERTY(QString mode READ mode CONSTANT FINAL)
     Q_PROPERTY(QString version READ version CONSTANT FINAL)
     // the version already installed for this user, "" if none
@@ -56,6 +56,7 @@ public:
         QString source;     // the unpacked files
         QString targetDir;  // --dir
         QString language;   // --lang
+        quint32 appPid = 0; // --pid: the Flux FTP that asked for the update, to wait for
     };
 
     static void configure(const Options &options);
@@ -114,6 +115,7 @@ private:
     QString m_language;
     QString m_installedVersion;
     qint64 m_required = 0;
+    quint32 m_appPid = 0;
     bool m_desktopShortcut = true;
     bool m_openLinks = true;
     bool m_removeUserData = false;

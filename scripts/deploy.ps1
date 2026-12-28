@@ -29,6 +29,10 @@ Invoke-Native (Join-Path $QtPrefix 'bin\windeployqt.exe') @(
     '--skip-plugin-types', 'tls,networkinformation,sqldrivers,generic,qmltooling',
     (Join-Path $deploy 'FluxFTP.exe'))
 
+# Updates come over https: Windows' own TLS is enough
+New-Item -ItemType Directory -Force -Path (Join-Path $deploy 'tls') | Out-Null
+Copy-Item (Join-Path $QtPrefix 'plugins\tls\qschannelbackend.dll') (Join-Path $deploy 'tls')
+
 # Only the Basic Controls style is used: drop the others windeployqt brings along
 foreach ($style in 'Material', 'Imagine', 'Universal', 'Fusion', 'FluentWinUI3', 'Windows') {
     Remove-Item -Recurse -Force (Join-Path $deploy "qml\QtQuick\Controls\$style") -ErrorAction SilentlyContinue

@@ -19,6 +19,7 @@ qt_add_qml_module(FluxFTP
         backend/transfermodel.h backend/transfermodel.cpp
         backend/systemprefs.h backend/systemprefs.cpp
         backend/uisettings.h backend/uisettings.cpp
+        backend/updater.h backend/updater.cpp
 )
 if (FLUX_DEVTOOLS)
     target_sources(FluxFTP PRIVATE devscript.h devscript.cpp)
@@ -46,7 +47,7 @@ set_source_files_properties(app.rc PROPERTIES
     OBJECT_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/icons/fluxftp.ico)
 
 target_include_directories(FluxFTP PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/backend)
-target_compile_definitions(FluxFTP PRIVATE FLUXFTP_VERSION="${PROJECT_VERSION}" UNICODE _UNICODE NOMINMAX)
+target_compile_definitions(FluxFTP PRIVATE FLUXFTP_VERSION="${PROJECT_VERSION}" FLUX_REPOSITORY="${FLUX_REPOSITORY}" UNICODE _UNICODE NOMINMAX)
 target_compile_options(FluxFTP PRIVATE /utf-8 /W3)
-target_link_libraries(FluxFTP PRIVATE Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::GuiPrivate
+target_link_libraries(FluxFTP PRIVATE Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::GuiPrivate
     QWindowKit::Quick flux_ftp_core Shell32 Ole32 User32 Advapi32 PowrProf bcrypt)

@@ -16,6 +16,8 @@ UiDialog {
         open()
     }
     onClosed: masks.commit()
+    // the update is downloaded and goes in once the program has quit
+    signal restartRequested()
 
     component NumberField: UiInput {
         property string option
@@ -60,7 +62,7 @@ UiDialog {
             spacing: 2
             Repeater {
                 model: [{ key: "look", label: qsTr("Appearance"), icon: Icons.monitor }, { key: "transfers", label: qsTr("Transfers"), icon: Icons.swap }, { key: "files", label: qsTr("Files"), icon: Icons.docText },
-                        { key: "filters", label: qsTr("Leave out"), icon: Icons.filter }, { key: "network", label: qsTr("Connection"), icon: Icons.server }]
+                        { key: "filters", label: qsTr("Leave out"), icon: Icons.filter }, { key: "network", label: qsTr("Connection"), icon: Icons.server }, { key: "about", label: qsTr("About"), icon: Icons.info }]
                 AbstractButton {
                     id: nav
                     required property var modelData
@@ -102,7 +104,7 @@ UiDialog {
             StackLayout {
                 id: pages
                 width: scroll.width - 12
-                currentIndex: ["look", "transfers", "files", "filters", "network"].indexOf(root.page)
+                currentIndex: ["look", "transfers", "files", "filters", "network", "about"].indexOf(root.page)
                 onCurrentIndexChanged: scroll.contentY = 0
 
                 Page {
@@ -147,7 +149,7 @@ UiDialog {
                     SettingLine { label: qsTr("Upload limit, KB/s"); hint: qsTr("0: no limit"); NumberField { option: "upLimit"; to: 10000000 } }
                     SettingLine { label: qsTr("Download limit, KB/s"); hint: qsTr("0: no limit"); NumberField { option: "downLimit"; to: 10000000 } }
                     SettingLine {
-                        label: qsTr("Upload under a temporary name")
+                        label: qsTr("Replace files under a temporary name")
                         hint: qsTr("The old file on the server stays in place until the new one has arrived whole.")
                         Toggle { option: "safeUpload" }
                     }
@@ -241,10 +243,15 @@ UiDialog {
                     }
                     Item { Layout.fillHeight: true }
                 }
+                AboutPage {
+                    Layout.fillWidth: true
+                    shown: root.opened && root.page === "about"
+                    onRestartRequested: { root.close(); root.restartRequested() }
+                }
             }
         }
     }
 
-    footerLeftItems: Label { text: "Flux FTP " + Qt.application.version; color: Theme.textFaint; font.pixelSize: Theme.textXs }
+    footerLeftItems: Label { visible: root.page !== "about"; text: "Flux FTP " + Qt.application.version; color: Theme.textFaint; font.pixelSize: Theme.textXs }
     footerItems: UiButton { objectName: "settingsDone"; text: qsTr("Done"); onClicked: root.close() }
 }

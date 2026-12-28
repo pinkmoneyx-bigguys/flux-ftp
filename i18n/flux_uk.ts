@@ -2,6 +2,113 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="uk" sourcelanguage="en">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Version %1</source>
+        <translation>Версія %1</translation>
+    </message>
+    <message>
+        <source>An FTP and SFTP client that shows you every file crossing over.</source>
+        <translation>Клієнт FTP і SFTP, у якому видно, як переходить кожен файл.</translation>
+    </message>
+    <message>
+        <source>Looking for a newer version…</source>
+        <translation>Шукаємо нову версію…</translation>
+    </message>
+    <message>
+        <source>This is the latest version</source>
+        <translation>У вас остання версія</translation>
+    </message>
+    <message>
+        <source>Version %1 is available</source>
+        <translation>Доступна версія %1</translation>
+    </message>
+    <message>
+        <source>Downloading version %1</source>
+        <translation>Завантажується версія %1</translation>
+    </message>
+    <message>
+        <source>Version %1 is ready to be installed</source>
+        <translation>Версія %1 готова до встановлення</translation>
+    </message>
+    <message>
+        <source>The check did not work out</source>
+        <translation>Перевірити не вдалося</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Оновлення</translation>
+    </message>
+    <message>
+        <source>Flux FTP closes, is updated and opens again. The queue is kept.</source>
+        <translation>Flux FTP закриється, оновиться й відкриється знову. Черга збережеться.</translation>
+    </message>
+    <message>
+        <source>Last checked: %1</source>
+        <translation>Остання перевірка: %1</translation>
+    </message>
+    <message>
+        <source>What is new</source>
+        <translation>Що нового</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Перевірити</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>Оновити</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Завантажити</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Restart and update</source>
+        <translation>Перезапустити й оновити</translation>
+    </message>
+    <message>
+        <source>Check for updates at every start</source>
+        <translation>Перевіряти оновлення під час кожного запуску</translation>
+    </message>
+    <message>
+        <source>Flux FTP asks GitHub for the number of the latest version. Nothing about you or your servers is sent.</source>
+        <translation>Flux FTP дізнається на GitHub номер останньої версії. Про вас і ваші сервери нічого не надсилається.</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>Розробник</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Ліцензія</translation>
+    </message>
+    <message>
+        <source>GNU GPL 3 or later: free to use, study, change and share</source>
+        <translation>GNU GPL 3 або новіша: можна вільно користуватися, вивчати, змінювати й ділитися</translation>
+    </message>
+    <message>
+        <source>Built with</source>
+        <translation>Побудовано на</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>Повідомити про проблему</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Скопійовано</translation>
+    </message>
+    <message>
+        <source>Copy version details</source>
+        <translation>Скопіювати відомості про версію</translation>
+    </message>
+</context>
+<context>
     <name>AfterDialog</name>
     <message>
         <source>Flux FTP will quit</source>
@@ -222,6 +329,10 @@
     <message>
         <source>No free port for active mode</source>
         <translation>Немає вільного порту для активного режиму</translation>
+    </message>
+    <message>
+        <source>No temporary file could be made next to the old one. If this server only allows writing over it, turn off “Replace files under a temporary name” in the settings. %1</source>
+        <translation>Не вдалося створити тимчасовий файл поруч зі старим. Якщо сервер дозволяє лише запис поверх, вимкніть у налаштуваннях «Замінювати файли через тимчасову назву». %1</translation>
     </message>
     <message>
         <source>Not connected to a server</source>
@@ -896,6 +1007,14 @@
     <message>
         <source>Not transferred: %1</source>
         <translation>Не передано: %1</translation>
+    </message>
+    <message>
+        <source>Flux FTP %1 is available</source>
+        <translation>Доступна версія Flux FTP %1</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Показати</translation>
     </message>
 </context>
 <context>
@@ -1572,6 +1691,10 @@
         <translation>З’єднання</translation>
     </message>
     <message>
+        <source>About</source>
+        <translation>Про застосунок</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>Мова</translation>
     </message>
@@ -1652,8 +1775,8 @@
         <translation>Межа завантаження, КБ/с</translation>
     </message>
     <message>
-        <source>Upload under a temporary name</source>
-        <translation>Надсилати під тимчасовим ім’ям</translation>
+        <source>Replace files under a temporary name</source>
+        <translation>Замінювати файли через тимчасову назву</translation>
     </message>
     <message>
         <source>The old file on the server stays in place until the new one has arrived whole.</source>
@@ -2187,6 +2310,33 @@
     <message>
         <source>Clear</source>
         <translation>Очистити</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <source>GitHub answered with error %1. Try again later.</source>
+        <translation>GitHub відповів помилкою %1. Спробуйте пізніше.</translation>
+    </message>
+    <message>
+        <source>GitHub cannot be reached. Check the internet connection.</source>
+        <translation>Не вдалося зв’язатися з GitHub. Перевірте підключення до інтернету.</translation>
+    </message>
+    <message>
+        <source>Something other than GitHub answered. Check the internet connection.</source>
+        <translation>Відповів не GitHub, а хтось інший. Перевірте підключення до інтернету.</translation>
+    </message>
+    <message>
+        <source>The update could not be saved to the temporary folder.</source>
+        <translation>Не вдалося зберегти оновлення в тимчасову теку.</translation>
+    </message>
+    <message>
+        <source>The download broke off. Check the internet connection and try again.</source>
+        <translation>Завантаження перервалося. Перевірте підключення до інтернету й спробуйте ще раз.</translation>
+    </message>
+    <message>
+        <source>The downloaded file is not the one from the release, so it was deleted. Try again later.</source>
+        <translation>Завантажений файл не збігається з файлом із випуску, тому його видалено. Спробуйте пізніше.</translation>
     </message>
 </context>
 <context>

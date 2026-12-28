@@ -39,7 +39,7 @@ void DevScript::run(QQmlApplicationEngine *engine, QQuickWindow *window, const Q
             return QCoreApplication::exit(2);
         auto *context = new QQmlContext(QQmlEngine::contextForObject(window), dev);
         context->setContextProperty(u"dev"_s, dev);
-        for (const char *name : {"Session", "Theme", "Transfers", "UiSettings", "Core", "Options", "Languages", "Desktop"})
+        for (const char *name : {"Session", "Theme", "Transfers", "Updater", "UiSettings", "Core", "Options", "Languages", "Desktop"})
             context->setContextProperty(QString::fromLatin1(name), engine->singletonInstance<QObject *>("FluxFtp", name));
         QQmlExpression script(context, window, QString::fromUtf8(source.readAll()));
         script.evaluate();

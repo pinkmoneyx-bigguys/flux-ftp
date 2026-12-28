@@ -1,12 +1,15 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(FluxFTP
-    VERSION 0.2.0
+    VERSION 1.0.0
     DESCRIPTION "FTP and SFTP client of the Flux family"
     LANGUAGES C CXX)
 
 # The scripted test bench (src/app/devscript.*): off in the builds people get
 option(FLUX_DEVTOOLS "Run FLUXFTP_SCRIPT scenarios" OFF)
+
+# Where the releases are: the program looks for newer versions there and links to it
+set(FLUX_REPOSITORY "pinkmoneyx-bigguys/flux-ftp" CACHE STRING "GitHub repository (owner/name)")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,7 +19,7 @@ if (NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
 
-find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 ShaderTools LinguistTools)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui Network Qml Quick QuickControls2 ShaderTools LinguistTools)
 # QWindowKit (static) links to private modules of Qt
 set(QT_NO_PRIVATE_MODULE_WARNING ON)
 find_package(Qt6 6.10 REQUIRED COMPONENTS CorePrivate GuiPrivate QuickPrivate)

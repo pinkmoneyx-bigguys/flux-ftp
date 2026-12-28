@@ -240,6 +240,7 @@ Setup::Setup(QObject *parent)
     , m_mode {g_options.mode}
     , m_source {g_options.source.isEmpty() ? QCoreApplication::applicationDirPath() : g_options.source}
     , m_language {g_options.language.isEmpty() ? systemLanguage() : g_options.language}
+    , m_appPid {g_options.appPid}
 {
     const QString uninstallKey = u"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\FluxFTP"_s;
     m_installedVersion = readValue(uninstallKey, u"DisplayVersion"_s);
@@ -428,6 +429,13 @@ QList<quint32> Setup::runningApp() const
 
 bool Setup::waitForApp()
 {
+    // the Flux FTP that asked for this update is quitting; it saves its queue first
+    if (HANDLE process = m_appPid ? ::OpenProcess(SYNCHRONIZE, FALSE, m_appPid) : nullptr)
+    {
+        ::WaitForSingleObject(process, 60000);
+        ::CloseHandle(process);
+    }
+    m_appPid = 0;
     for (int i = 0; i < 20; ++i)
     {
         if (runningApp().isEmpty())
@@ -568,7 +576,7 @@ void Setup::install()
     uninstall.setValue(u"DisplayName"_s, APP_NAME);
     uninstall.setValue(u"DisplayVersion"_s, version());
     uninstall.setValue(u"DisplayIcon"_s, nativePath(exe) + u",0"_s);
-    uninstall.setValue(u"Publisher"_s, u"Flux contributors"_s);
+    uninstall.setValue(u"Publisher"_s, u"pinkmoneyx"_s);
     uninstall.setValue(u"InstallLocation"_s, nativePath(m_targetDir));
     uninstall.setValue(u"UninstallString"_s, u"\"%1\" --uninstall"_s.arg(nativePath(target.filePath(SETUP_EXE))));
     uninstall.setValue(u"QuietUninstallString"_s, u"\"%1\" --uninstall --silent"_s.arg(nativePath(target.filePath(SETUP_EXE))));

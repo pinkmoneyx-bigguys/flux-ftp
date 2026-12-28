@@ -1,5 +1,6 @@
 // FluxFTPSetup: the setup's interface. The stub runs it from the unpacked files with --source;
-// "Installed apps" with --uninstall (it stays in the installed folder for that). --silent does the same
+// "Installed apps" with --uninstall (it stays in the installed folder for that), and Flux FTP's own updater
+// with --update --dir <folder> --pid <its process>. --silent does the same
 // without a window, with the usual choices (for scripts and deployment).
 
 #include <windows.h>
@@ -31,6 +32,10 @@ int main(int argc, char *argv[])
         const QString next = (i + 1 < args.size()) ? args[i + 1] : QString();
         if (arg == u"--uninstall")
             options.mode = u"uninstall"_s;
+        else if (arg == u"--update")
+            options.mode = u"update"_s;
+        else if ((arg == u"--pid") && !next.isEmpty())
+            options.appPid = args[++i].toUInt();
         else if ((arg == u"--source") && !next.isEmpty())
             options.source = args[++i];
         else if ((arg == u"--dir") && !next.isEmpty())

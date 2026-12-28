@@ -2,6 +2,113 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="es" sourcelanguage="en">
 <context>
+    <name>AboutPage</name>
+    <message>
+        <source>Version %1</source>
+        <translation>Versión %1</translation>
+    </message>
+    <message>
+        <source>An FTP and SFTP client that shows you every file crossing over.</source>
+        <translation>Un cliente de FTP y SFTP que te muestra cómo cruza cada archivo.</translation>
+    </message>
+    <message>
+        <source>Looking for a newer version…</source>
+        <translation>Buscando una versión más nueva…</translation>
+    </message>
+    <message>
+        <source>This is the latest version</source>
+        <translation>Tienes la última versión</translation>
+    </message>
+    <message>
+        <source>Version %1 is available</source>
+        <translation>La versión %1 está disponible</translation>
+    </message>
+    <message>
+        <source>Downloading version %1</source>
+        <translation>Descargando la versión %1</translation>
+    </message>
+    <message>
+        <source>Version %1 is ready to be installed</source>
+        <translation>La versión %1 está lista para instalarse</translation>
+    </message>
+    <message>
+        <source>The check did not work out</source>
+        <translation>No se pudo comprobar</translation>
+    </message>
+    <message>
+        <source>Updates</source>
+        <translation>Actualizaciones</translation>
+    </message>
+    <message>
+        <source>Flux FTP closes, is updated and opens again. The queue is kept.</source>
+        <translation>Flux FTP se cierra, se actualiza y se abre de nuevo. La cola se conserva.</translation>
+    </message>
+    <message>
+        <source>Last checked: %1</source>
+        <translation>Última comprobación: %1</translation>
+    </message>
+    <message>
+        <source>What is new</source>
+        <translation>Novedades</translation>
+    </message>
+    <message>
+        <source>Check now</source>
+        <translation>Comprobar ahora</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>Actualizar</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <translation>Descargar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Restart and update</source>
+        <translation>Reiniciar y actualizar</translation>
+    </message>
+    <message>
+        <source>Check for updates at every start</source>
+        <translation>Buscar actualizaciones en cada inicio</translation>
+    </message>
+    <message>
+        <source>Flux FTP asks GitHub for the number of the latest version. Nothing about you or your servers is sent.</source>
+        <translation>Flux FTP pregunta a GitHub el número de la última versión. No se envía nada sobre ti ni sobre tus servidores.</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <translation>Desarrollador</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licencia</translation>
+    </message>
+    <message>
+        <source>GNU GPL 3 or later: free to use, study, change and share</source>
+        <translation>GNU GPL 3 o posterior: libre para usar, estudiar, cambiar y compartir</translation>
+    </message>
+    <message>
+        <source>Built with</source>
+        <translation>Hecho con</translation>
+    </message>
+    <message>
+        <source>Report a problem</source>
+        <translation>Informar de un problema</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copiado</translation>
+    </message>
+    <message>
+        <source>Copy version details</source>
+        <translation>Copiar los datos de la versión</translation>
+    </message>
+</context>
+<context>
     <name>AfterDialog</name>
     <message>
         <source>Flux FTP will quit</source>
@@ -222,6 +329,10 @@
     <message>
         <source>No free port for active mode</source>
         <translation>No hay ningún puerto libre para el modo activo</translation>
+    </message>
+    <message>
+        <source>No temporary file could be made next to the old one. If this server only allows writing over it, turn off “Replace files under a temporary name” in the settings. %1</source>
+        <translation>No se pudo crear un archivo temporal junto al antiguo. Si este servidor solo permite sobrescribirlo, desactiva «Reemplazar archivos con un nombre temporal» en los ajustes. %1</translation>
     </message>
     <message>
         <source>Not connected to a server</source>
@@ -893,6 +1004,14 @@
     <message>
         <source>Not transferred: %1</source>
         <translation>Sin transferir: %1</translation>
+    </message>
+    <message>
+        <source>Flux FTP %1 is available</source>
+        <translation>Flux FTP %1 está disponible</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
     </message>
 </context>
 <context>
@@ -1569,6 +1688,10 @@
         <translation>Conexión</translation>
     </message>
     <message>
+        <source>About</source>
+        <translation>Acerca de</translation>
+    </message>
+    <message>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
@@ -1649,8 +1772,8 @@
         <translation>Límite de descarga, KB/s</translation>
     </message>
     <message>
-        <source>Upload under a temporary name</source>
-        <translation>Subir con un nombre temporal</translation>
+        <source>Replace files under a temporary name</source>
+        <translation>Reemplazar archivos con un nombre temporal</translation>
     </message>
     <message>
         <source>The old file on the server stays in place until the new one has arrived whole.</source>
@@ -2183,6 +2306,33 @@
     <message>
         <source>Clear</source>
         <translation>Borrar</translation>
+    </message>
+</context>
+<context>
+    <name>Updater</name>
+    <message>
+        <source>GitHub answered with error %1. Try again later.</source>
+        <translation>GitHub respondió con el error %1. Inténtalo más tarde.</translation>
+    </message>
+    <message>
+        <source>GitHub cannot be reached. Check the internet connection.</source>
+        <translation>No se puede conectar con GitHub. Comprueba la conexión a internet.</translation>
+    </message>
+    <message>
+        <source>Something other than GitHub answered. Check the internet connection.</source>
+        <translation>Respondió algo que no es GitHub. Comprueba la conexión a internet.</translation>
+    </message>
+    <message>
+        <source>The update could not be saved to the temporary folder.</source>
+        <translation>No se pudo guardar la actualización en la carpeta temporal.</translation>
+    </message>
+    <message>
+        <source>The download broke off. Check the internet connection and try again.</source>
+        <translation>La descarga se interrumpió. Comprueba la conexión a internet e inténtalo de nuevo.</translation>
+    </message>
+    <message>
+        <source>The downloaded file is not the one from the release, so it was deleted. Try again later.</source>
+        <translation>El archivo descargado no es el de la publicación, así que se eliminó. Inténtalo más tarde.</translation>
     </message>
 </context>
 <context>

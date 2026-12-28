@@ -11,10 +11,11 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName",      "Flux"
+            VALUE "CompanyName",      "pinkmoneyx"
             VALUE "FileDescription",  "Flux FTP"
             VALUE "FileVersion",      FLUX_VERSION_TEXT
             VALUE "InternalName",     "FluxFTP"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 pinkmoneyx. GNU GPL v3 or later."
             VALUE "OriginalFilename", "FluxFTP.exe"
             VALUE "ProductName",      "Flux FTP"
             VALUE "ProductVersion",   FLUX_VERSION_TEXT

@@ -9,7 +9,7 @@ import "Strings.js" as S
 
 // The setup's window, in Flux's own look (as Flux Torrent's): a brand pane on the left (the logo drawing
 // its wave, the version, the steps), the page on the right. Install: welcome, options, progress, done.
-// Uninstall: confirm, progress, done.
+// Update (from Flux FTP's updater): progress, then Flux FTP opens again. Uninstall: confirm, progress, done.
 Window {
     id: win
 
@@ -20,8 +20,9 @@ Window {
     // open Flux FTP when the setup closes (the done page's switch)
     property bool launchAfter: true
     // pages: "welcome", "options", "progress", "done", "confirm"
-    property string page: mode === "uninstall" ? "confirm" : "welcome"
+    property string page: mode === "update" ? "progress" : mode === "uninstall" ? "confirm" : "welcome"
     readonly property var steps: mode === "uninstall" ? [["confirm", "step.confirm"], ["progress", "step.remove"], ["done", "step.done"]]
+                               : mode === "update" ? [["progress", "step.update"], ["done", "step.done"]]
                                : [["welcome", "step.welcome"], ["options", "step.options"], ["progress", "step.install"], ["done", "step.done"]]
 
     width: 820
@@ -78,14 +79,26 @@ Window {
         agent.setHitTestVisible(languageBox, true)
         agent.setWindowAttribute("dark-mode", true)
         visible = true
+        if (mode === "update")
+            Setup.start()
     }
 
     Connections {
         target: Setup
         function onStateChanged() {
-            if (Setup.state === "done")
-                win.page = "done"
+            if (Setup.state !== "done")
+                return
+            win.page = "done"
+            if (win.mode === "update") {
+                Setup.launchApp()
+                closeTimer.start()
+            }
         }
+    }
+    Timer {
+        id: closeTimer
+        interval: 1600
+        onTriggered: Setup.finish()
     }
 
     onClosing: close => {
@@ -429,7 +442,7 @@ Window {
                 }
                 Btn {
                     objectName: "finishButton"
-                    visible: win.page === "done"
+                    visible: win.page === "done" && win.mode !== "update"
                     text: win.mode === "uninstall" ? win.t("button.close") : win.t("button.finish")
                     onClicked: {
                         if (win.mode === "install" && win.launchAfter)
@@ -598,6 +611,7 @@ Window {
             text: Setup.state === "appRunning" ? win.t("running.title")
                 : Setup.state === "failed" ? win.t("failed.title")
                 : win.mode === "uninstall" ? win.t("remove.working")
+                : win.mode === "update" ? win.t("update.title", Setup.version)
                 : win.t("install.title")
         }
         Body {
@@ -662,11 +676,11 @@ Window {
         }
         Title {
             Layout.topMargin: 24
-            text: win.mode === "uninstall" ? win.t("removed.title") : win.t("done.title")
+            text: win.mode === "uninstall" ? win.t("removed.title") : win.mode === "update" ? win.t("updated.title", Setup.version) : win.t("done.title")
         }
         Body {
             Layout.topMargin: 10
-            text: win.mode === "uninstall" ? win.t("removed.text") : win.t("done.text")
+            text: win.mode === "uninstall" ? win.t("removed.text") : win.mode === "update" ? win.t("updated.text") : win.t("done.text")
         }
         Toggle {
             Layout.topMargin: 22

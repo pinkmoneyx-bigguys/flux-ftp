@@ -274,6 +274,62 @@ fn sftp() {
     assert!(n() <= before + 1, "{} new connections", n() - before);
 }
 
+/// A connection that is already there must not outlive the trust it was made with.
+#[test]
+fn a_changed_server_is_met_anew() {
+    let (_s, Some(c)) = (usual(), Client::new("sftp-anew")) else { return };
+    let id = c.trusted(2222, json!({ "protocol": "sftp" }));
+    c.open(&id);
+    c.ok("site_trust", json!({ "id": id, "fingerprint": "00" }));
+    assert_eq!(c.err("connect", json!({ "tab": 2, "id": id })).kind, "hostkey-changed");
+}
+
+/// A SOCKS5 proxy that is the only one to know where "files.example" is, and lets nothing else through.
+fn socks() -> u16 {
+    use std::io::{Read, Write, copy};
+    use std::net::{TcpListener, TcpStream};
+    let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = l.local_addr().unwrap().port();
+    let serve = |mut a: TcpStream| -> std::io::Result<()> {
+        let mut b = [0u8; 256];
+        a.read_exact(&mut b[..3])?;
+        a.write_all(&[5, 0])?;
+        a.read_exact(&mut b[..5])?;
+        if b[3] != 3 {
+            return a.write_all(&[5, 2, 0, 1, 0, 0, 0, 0, 0, 0]);
+        }
+        let n = b[4] as usize;
+        a.read_exact(&mut b[..n + 2])?;
+        if &b[..n] != b"files.example" {
+            return a.write_all(&[5, 2, 0, 1, 0, 0, 0, 0, 0, 0]);
+        }
+        let mut s = TcpStream::connect(("127.0.0.1", u16::from_be_bytes([b[n], b[n + 1]])))?;
+        a.write_all(&[5, 0, 0, 1, 0, 0, 0, 0, 0, 0])?;
+        let (mut a2, mut s2) = (a.try_clone()?, s.try_clone()?);
+        std::thread::spawn(move || {
+            let _ = copy(&mut a2, &mut s2);
+            let _ = s2.shutdown(std::net::Shutdown::Write);
+        });
+        copy(&mut s, &mut a)?;
+        a.shutdown(std::net::Shutdown::Write)
+    };
+    std::thread::spawn(move || l.incoming().flatten().for_each(|a| drop(std::thread::spawn(move || serve(a)))));
+    port
+}
+#[test]
+fn through_a_proxy() {
+    if base().is_none() {
+        return;
+    }
+    // Active mode is asked for and must be left aside: nobody can connect back through a proxy.
+    let proxy = json!({ "kind": "socks5", "host": "127.0.0.1", "port": socks(), "user": "" });
+    let _s = own(json!({ "activeMode": true, "proxy": proxy }));
+    let c = Client::new("proxy").unwrap();
+    round_trip(&c, &c.site(2121, json!({ "host": "files.example" })), false, true);
+    let c = Client::new("proxy-sftp").unwrap();
+    round_trip(&c, &c.trusted(2222, json!({ "host": "files.example", "protocol": "sftp" })), true, true);
+}
+
 #[test]
 fn sftp_sign_in() {
     let (_s, Some(c)) = (usual(), Client::new("sftp-auth")) else { return };

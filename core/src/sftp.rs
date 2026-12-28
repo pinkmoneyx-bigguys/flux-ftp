@@ -34,6 +34,16 @@ pub type Slot = Arc<Mutex<Weak<Ssh>>>;
 
 pub struct Ssh {
     handle: client::Handle<Checker>,
+    identity: Identity,
+}
+
+/// Whom a connection was made to and as whom. After a change of these the old connection is not for reuse.
+#[derive(PartialEq)]
+struct Identity(String, u16, String, crate::remote::Auth, String, Option<String>);
+impl Identity {
+    fn of(t: &Target) -> Self {
+        Identity(t.host.clone(), t.port, t.user.clone(), t.auth, t.key.clone(), t.pin.clone())
+    }
 }
 
 struct Checker {
@@ -134,7 +144,7 @@ impl Ssh {
             };
             phase(Phase::Auth);
             login(&mut handle, target).await?;
-            Ok(Ssh { handle })
+            Ok(Ssh { handle, identity: Identity::of(target) })
         })
     }
 }
@@ -262,7 +272,7 @@ impl Sftp {
         let ssh = {
             // Whoever comes second waits here and shares the connection of the first.
             let mut slot = target.ssh.lock().unwrap();
-            match slot.upgrade().filter(|s| !s.handle.is_closed()) {
+            match slot.upgrade().filter(|s| !s.handle.is_closed() && s.identity == Identity::of(target)) {
                 Some(s) => s,
                 None => {
                     log(LogLine::info(msg!("Connecting to %1", format!("{}:{}", target.host, target.port))));

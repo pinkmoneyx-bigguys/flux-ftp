@@ -293,7 +293,11 @@ impl App {
                 a.site.host = remote::clean_host(&a.site.host);
                 return Ok(json!(self.sites.save(a.site, a.password)?));
             }
-            "site_delete" => self.sites.delete(&get::<Id<String>>(args)?.id)?,
+            "site_delete" => {
+                let id = get::<Id<String>>(args)?.id;
+                self.sites.delete(&id)?;
+                self.links.ssh.lock().unwrap().remove(&id);
+            }
             "sites_arrange" => {
                 #[derive(Deserialize)]
                 struct A {

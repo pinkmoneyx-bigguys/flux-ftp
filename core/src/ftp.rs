@@ -257,7 +257,11 @@ impl Reply {
 
 pub struct Ftp {
     ctrl: Option<BufReader<Stream>>,
+    /// The server as it was asked for. Through a proxy this is the only name of it that is known here.
+    host: String,
+    /// The other end of the control connection: the server, or the proxy.
     peer: SocketAddr,
+    proxied: bool,
     tls: Option<Tls>,
     log: Logger,
     utf8: bool,
@@ -310,6 +314,7 @@ impl Ftp {
         log(LogLine::info(msg!("Connecting to %1", format!("{}:{}", target.host, target.port))));
         let tcp = Sock::new(net::dial(&target.host, target.port)?)?;
         let peer = tcp.tcp.peer_addr()?;
+        let proxied = !config().proxy.kind.is_empty();
         let mut tls = None;
         let stream = if target.security == Security::Implicit {
             phase(Phase::Tls);
@@ -322,18 +327,22 @@ impl Ftp {
         };
         let mut ftp = Ftp {
             ctrl: Some(BufReader::new(stream)),
+            host: target.host.clone(),
             peer,
+            proxied,
             tls,
             log,
             utf8: false,
             enc: encoding(&target.encoding)?,
             mlsd: false,
             mfmt: false,
-            epsv: peer.is_ipv6() || !config().proxy.kind.is_empty(),
-            active: match target.mode {
-                Mode::Auto => config().active_mode,
-                m => m == Mode::Active,
-            },
+            epsv: peer.is_ipv6() || proxied,
+            // Nobody can connect back through a proxy.
+            active: !proxied
+                && match target.mode {
+                    Mode::Auto => config().active_mode,
+                    m => m == Mode::Active,
+                },
             shift: None,
             offset: target.offset * 60_000,
             cancel: None,
@@ -462,17 +471,19 @@ impl Ftp {
         self.ask(line)?.ok().map(|_| ())
     }
 
-    fn passive_address(&mut self) -> Result<SocketAddr> {
+    /// The port the server waits on. Its address is not taken from the reply: behind NAT it is wrong, and
+    /// it is not to be trusted.
+    fn passive_port(&mut self) -> Result<u16> {
         for _ in 0..2 {
             if self.epsv {
                 let r = self.ask("EPSV")?;
                 if r.code == 229 {
                     let port = r.text().split('|').nth(3).and_then(|p| p.parse().ok());
                     if let Some(port) = port {
-                        return Ok(SocketAddr::new(self.peer.ip(), port));
+                        return Ok(port);
                     }
                 }
-                if self.peer.is_ipv6() {
+                if self.peer.is_ipv6() && !self.proxied {
                     return Err(Error::Reply(r.code, r.text()));
                 }
                 self.epsv = false;
@@ -481,11 +492,10 @@ impl Ftp {
                 if r.code == 227
                     && let Some(port) = parse_pasv(&r.text())
                 {
-                    // The address in the reply is not used: behind NAT it is wrong, and it is not to be trusted.
-                    return Ok(SocketAddr::new(self.peer.ip(), port));
+                    return Ok(port);
                 }
                 if r.code == 421 || r.code == 530 {
-                    return r.ok().map(|_| self.peer);
+                    return r.ok().map(|_| 0);
                 }
                 self.epsv = true;
             }
@@ -507,11 +517,11 @@ impl Ftp {
             start(self)?;
             self.accept(&listener)?
         } else {
-            let addr = self.passive_address()?;
-            let tcp = if config().proxy.kind.is_empty() {
-                TcpStream::connect_timeout(&addr, timeout())?
+            let port = self.passive_port()?;
+            let tcp = if self.proxied {
+                net::dial(&self.host, port)?
             } else {
-                net::dial(&addr.ip().to_string(), addr.port())?
+                TcpStream::connect_timeout(&SocketAddr::new(self.peer.ip(), port), timeout())?
             };
             start(self)?;
             tcp

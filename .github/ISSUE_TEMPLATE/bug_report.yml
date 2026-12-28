@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Flux FTP does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this! A few details make a bug much quicker to fix.
+        Before you start, please check that it still happens in the [latest release](https://github.com/pinkmoneyx-bigguys/flux-ftp/releases/latest) and that it is not [reported already](https://github.com/pinkmoneyx-bigguys/flux-ftp/issues?q=is%3Aissue).
+        You can write in English or Russian.
+
+  - type: input
+    id: version
+    attributes:
+      label: Flux FTP version
+      description: It is shown at the bottom of Settings.
+      placeholder: "0.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Protocol
+      options:
+        - FTP
+        - FTPS (FTP with encryption)
+        - SFTP
+        - It is not about a server
+    validations:
+      required: true
+
+  - type: input
+    id: server
+    attributes:
+      label: Server software
+      description: If you know it. The first lines of the Log tab often name it.
+      placeholder: "vsftpd 3.0.5"
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what Flux FTP did instead. Screenshots help a lot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        The Log tab, *Copy all*. Passwords are never in it, but names of files, users and servers are: remove what you would rather keep to yourself.
+      render: text

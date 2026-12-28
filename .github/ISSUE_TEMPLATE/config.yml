@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: FAQ
+    url: "https://github.com/pinkmoneyx-bigguys/flux-ftp#faq"
+    about: "Common questions are answered in the README."
+  - name: Translations
+    url: "https://github.com/pinkmoneyx-bigguys/flux-ftp/blob/main/CONTRIBUTING.md#translations"
+    about: "An awkward phrase or a missing language? See how to help with translations."

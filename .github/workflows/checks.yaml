@@ -1,0 +1,32 @@
+name: Checks
+
+# Quick checks on every push and pull request. (Building the program needs Qt; releases are built with
+# scripts/release.ps1, and the tests against real servers run with tools/ftp-test/run.sh.)
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  texts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Translations
+        run: python scripts/check-translations.py
+      - name: Messages of the core
+        run: python scripts/core-messages.py --check
+      - name: README in every language
+        run: python scripts/check-readme.py
+  core:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the core
+        working-directory: core
+        run: cargo test --locked

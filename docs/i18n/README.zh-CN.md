@@ -98,7 +98,7 @@
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | 安装程序。只为你自己安装，不需要管理员权限；新版本可直接覆盖安装。 |
+| **`FluxFTP-<version>-setup.exe`** | 安装程序。只为你自己安装，不需要管理员权限；新版本可在<i>设置 → 关于</i>中直接安装。 |
 | **`FluxFTP-<version>-portable-win64.zip`** | 便携版。解压到任意位置，运行 `FluxFTP.exe`：服务器和设置保存在它的 `Data` 文件夹中，密码保存在这台电脑的 Windows 中。 |
 
 从 FileZilla 过来？首次启动时，Flux FTP 会找到它的服务器列表，并询问是否连同密码一起导入。FileZilla 本身保持不变。
@@ -139,7 +139,7 @@ SmartScreen 会对没有付费签名证书的新程序发出警告，而 Flux FT
 <details>
 <summary><b>与 FileZilla 相比还缺什么？</b></summary>
 <br>
-没有 ASCII 模式：文件总是逐字节原样传输。暂时不能把服务器上的文件直接拖到资源管理器；请拖到左侧，或按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd>。目前还没有自动更新，并且只能在 Windows 上运行。
+没有 ASCII 模式：文件总是逐字节原样传输。暂时不能把服务器上的文件直接拖到资源管理器；请拖到左侧，或按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd>。只能在 Windows 上运行。
 </details>
 
 <details>

@@ -13,8 +13,8 @@ body:
     id: version
     attributes:
       label: Flux FTP version
-      description: It is shown at the bottom of Settings.
-      placeholder: "0.2.0"
+      description: Settings → About; *Copy version details* there copies the version of Windows too.
+      placeholder: "1.0.0"
     validations:
       required: true
 

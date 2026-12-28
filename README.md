@@ -98,7 +98,7 @@ Also here: folder trees, permissions for whole folders, SOCKS5 and HTTP proxies,
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | The installer. It installs for you alone and needs no administrator rights; a newer version installs over the old one. |
+| **`FluxFTP-<version>-setup.exe`** | The installer. It installs for you alone and needs no administrator rights; newer versions install themselves from <i>Settings → About</i>. |
 | **`FluxFTP-<version>-portable-win64.zip`** | The portable build. Unpack it anywhere and run `FluxFTP.exe`: servers and settings stay in its `Data` folder, passwords in Windows on that computer. |
 
 Coming from FileZilla? On the first start Flux FTP finds its server list and offers to take it over, passwords included. FileZilla itself stays as it was.
@@ -139,7 +139,7 @@ SmartScreen warns about new programs without a paid code-signing certificate, an
 <details>
 <summary><b>What is missing compared to FileZilla?</b></summary>
 <br>
-There is no ASCII mode: files always arrive byte for byte. Files cannot be dragged from a server straight into Explorer yet; drag them to the left side or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. There is no automatic update yet, and it runs on Windows only.
+There is no ASCII mode: files always arrive byte for byte. Files cannot be dragged from a server straight into Explorer yet; drag them to the left side or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. It runs on Windows only.
 </details>
 
 <details>

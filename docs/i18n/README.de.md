@@ -98,7 +98,7 @@ Außerdem: Ordnerbäume, Rechte für ganze Ordner, SOCKS5- und HTTP-Proxys, akti
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | Das Installationsprogramm. Es installiert nur für Sie und braucht keine Administratorrechte; eine neuere Version wird über die alte installiert. |
+| **`FluxFTP-<version>-setup.exe`** | Das Installationsprogramm. Es installiert nur für Sie und braucht keine Administratorrechte; neuere Versionen installieren Sie unter <i>Einstellungen → Über Flux FTP</i>. |
 | **`FluxFTP-<version>-portable-win64.zip`** | Die portable Version. Entpacken Sie sie an einen beliebigen Ort und starten Sie `FluxFTP.exe`: Server und Einstellungen bleiben im Ordner `Data`, Passwörter in Windows auf diesem Computer. |
 
 Sie kommen von FileZilla? Beim ersten Start findet Flux FTP dessen Serverliste und bietet an, sie samt Passwörtern zu übernehmen. FileZilla selbst bleibt, wie es war.
@@ -139,7 +139,7 @@ SmartScreen warnt vor neuen Programmen ohne kostenpflichtige Signatur, und Flux 
 <details>
 <summary><b>Was fehlt gegenüber FileZilla?</b></summary>
 <br>
-Es gibt keinen ASCII-Modus: Dateien kommen immer Byte für Byte an. Noch lassen sich Dateien nicht vom Server direkt in den Explorer ziehen; ziehen Sie sie auf die linke Seite oder drücken Sie <kbd>Strg</kbd> + <kbd>Enter</kbd>. Automatische Updates gibt es noch nicht, und das Programm läuft nur unter Windows.
+Es gibt keinen ASCII-Modus: Dateien kommen immer Byte für Byte an. Noch lassen sich Dateien nicht vom Server direkt in den Explorer ziehen; ziehen Sie sie auf die linke Seite oder drücken Sie <kbd>Strg</kbd> + <kbd>Enter</kbd>. Das Programm läuft nur unter Windows.
 </details>
 
 <details>

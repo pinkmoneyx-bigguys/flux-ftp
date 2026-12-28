@@ -98,7 +98,7 @@ Et aussi : arborescences de dossiers, droits sur des dossiers entiers, proxys SO
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | Le programme d’installation. Il installe Flux FTP pour vous seul, sans droits d’administrateur ; une version plus récente s’installe par-dessus l’ancienne. |
+| **`FluxFTP-<version>-setup.exe`** | Le programme d’installation. Il installe Flux FTP pour vous seul, sans droits d’administrateur ; les nouvelles versions s’installent depuis <i>Réglages → À propos</i>. |
 | **`FluxFTP-<version>-portable-win64.zip`** | La version portable. Décompressez-la où vous voulez et lancez `FluxFTP.exe` : les serveurs et les réglages restent dans son dossier `Data`, les mots de passe dans Windows sur cet ordinateur. |
 
 Vous venez de FileZilla ? Au premier lancement, Flux FTP trouve sa liste de serveurs et propose de la reprendre, mots de passe compris. FileZilla reste tel quel.
@@ -139,7 +139,7 @@ SmartScreen met en garde contre les nouveaux programmes sans certificat de signa
 <details>
 <summary><b>Que manque-t-il par rapport à FileZilla ?</b></summary>
 <br>
-Il n’y a pas de mode ASCII : les fichiers arrivent toujours octet pour octet. On ne peut pas encore glisser des fichiers du serveur directement dans l’Explorateur ; glissez-les du côté gauche ou appuyez sur <kbd>Ctrl</kbd> + <kbd>Entrée</kbd>. Il n’y a pas encore de mise à jour automatique, et le programme ne fonctionne que sous Windows.
+Il n’y a pas de mode ASCII : les fichiers arrivent toujours octet pour octet. On ne peut pas encore glisser des fichiers du serveur directement dans l’Explorateur ; glissez-les du côté gauche ou appuyez sur <kbd>Ctrl</kbd> + <kbd>Entrée</kbd>. Le programme ne fonctionne que sous Windows.
 </details>
 
 <details>

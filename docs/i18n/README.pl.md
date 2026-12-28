@@ -98,7 +98,7 @@ Są też drzewa folderów, uprawnienia dla całych folderów, serwery proxy SOCK
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | Instalator. Instaluje program tylko dla Ciebie i nie wymaga uprawnień administratora; nowsza wersja instaluje się na starej. |
+| **`FluxFTP-<version>-setup.exe`** | Instalator. Instaluje program tylko dla Ciebie i nie wymaga uprawnień administratora; nowsze wersje zainstalujesz w <i>Ustawienia → O programie</i>. |
 | **`FluxFTP-<version>-portable-win64.zip`** | Wersja przenośna. Rozpakuj ją w dowolnym miejscu i uruchom `FluxFTP.exe`: serwery i ustawienia zostają w folderze `Data`, a hasła w systemie Windows na tym komputerze. |
 
 Przechodzisz z FileZilli? Przy pierwszym uruchomieniu Flux FTP znajdzie jej listę serwerów i zaproponuje przejęcie jej razem z hasłami. Sama FileZilla pozostanie bez zmian.
@@ -139,7 +139,7 @@ SmartScreen ostrzega przed nowymi programami bez płatnego certyfikatu, a Flux F
 <details>
 <summary><b>Czego brakuje w porównaniu z FileZillą?</b></summary>
 <br>
-Nie ma trybu ASCII: pliki zawsze docierają bajt po bajcie. Na razie nie można przeciągnąć pliku z serwera prosto do Eksploratora; przeciągnij go na lewą stronę albo naciśnij <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Nie ma jeszcze automatycznych aktualizacji, a program działa tylko w systemie Windows.
+Nie ma trybu ASCII: pliki zawsze docierają bajt po bajcie. Na razie nie można przeciągnąć pliku z serwera prosto do Eksploratora; przeciągnij go na lewą stronę albo naciśnij <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Program działa tylko w systemie Windows.
 </details>
 
 <details>

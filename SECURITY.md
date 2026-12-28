@@ -23,6 +23,8 @@ Only the latest release gets security fixes.
 - Passwords are kept in the Windows Credential Manager, never in the server list, the queue or the log.
 - An unknown certificate or host key is shown before anything is sent, and a changed one is never accepted silently.
 - A password goes over an unencrypted connection only after you have agreed to it for that server.
+- An update comes from this repository's releases over HTTPS and is installed only if its SHA-256 matches the one GitHub
+  lists. The check for updates sends nothing about you or your servers.
 - Names sent by a server cannot place a file outside the folder you download to.
 
 Anything that breaks one of these is a vulnerability.

@@ -98,7 +98,7 @@ También hay árboles de carpetas, permisos para carpetas enteras, proxies SOCKS
 
 | | |
 |---|---|
-| **`FluxFTP-<version>-setup.exe`** | El instalador. Instala solo para ti y no necesita permisos de administrador; una versión nueva se instala sobre la anterior. |
+| **`FluxFTP-<version>-setup.exe`** | El instalador. Instala solo para ti y no necesita permisos de administrador; las versiones nuevas se instalan desde <i>Ajustes → Acerca de</i>. |
 | **`FluxFTP-<version>-portable-win64.zip`** | La versión portátil. Descomprímela donde quieras y abre `FluxFTP.exe`: los servidores y ajustes se quedan en su carpeta `Data`, y las contraseñas, en Windows en ese equipo. |
 
 ¿Vienes de FileZilla? En el primer inicio, Flux FTP encuentra su lista de servidores y ofrece importarla, contraseñas incluidas. FileZilla queda tal como estaba.
@@ -139,7 +139,7 @@ SmartScreen avisa de los programas nuevos sin un certificado de firma de pago, y
 <details>
 <summary><b>¿Qué le falta frente a FileZilla?</b></summary>
 <br>
-No hay modo ASCII: los archivos llegan siempre byte por byte. Todavía no se pueden arrastrar archivos del servidor directamente al Explorador; arrástralos al lado izquierdo o pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Aún no hay actualización automática y solo funciona en Windows.
+No hay modo ASCII: los archivos llegan siempre byte por byte. Todavía no se pueden arrastrar archivos del servidor directamente al Explorador; arrástralos al lado izquierdo o pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Solo funciona en Windows.
 </details>
 
 <details>

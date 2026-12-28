@@ -62,6 +62,9 @@ int main(int argc, char *argv[])
     for (const QString &font : {u"Geist-Variable.ttf"_s, u"GeistMono-Variable.ttf"_s})
         QFontDatabase::addApplicationFont(u":/fluxsetup/fonts/"_s + font);
 
+    // simplified Chinese in its own glyphs, not in those of the system's fallback (a Japanese face on many)
+    QFontDatabase::addApplicationFallbackFontFamily(QChar::Script_Han, u"Microsoft YaHei UI"_s);
+
     QQmlApplicationEngine engine;
     QWK::registerTypes(&engine);
     engine.loadFromModule(u"FluxFTPSetup"_s, u"Main"_s);

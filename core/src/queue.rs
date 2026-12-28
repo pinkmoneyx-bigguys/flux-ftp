@@ -242,7 +242,9 @@ impl Batch {
     }
 
     fn question(&self) -> Option<Value> {
-        let first = &self.jobs[*self.asking.first()?];
+        // files that really differ come up first
+        let first = self.asking.iter().find(|i| self.jobs[**i].changed()).or(self.asking.first());
+        let first = &self.jobs[*first?];
         if self.scanning && self.asked_at.is_some_and(|t| t.elapsed() < GATHER) {
             return None;
         }

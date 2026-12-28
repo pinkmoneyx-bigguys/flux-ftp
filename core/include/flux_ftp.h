@@ -1,18 +1,19 @@
 #pragma once
 #include <stdint.h>
 
-// Ядро Flux FTP. Все строки — UTF-8, данные — JSON.
+// The core of Flux FTP. Strings are UTF-8, data is JSON.
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// События приходят из рабочих потоков: "reply" (ответ на вызов), "transfers", "log", "connect-phase".
+// Events come from worker threads: "reply" (the answer to a call), "transfers", "log", "phase", "question",
+// "task", "found", "edited".
 typedef void (*flux_event)(void *context, const char *name, const char *json);
 
 void flux_init(const char *config_dir, flux_event callback, void *context);
-// Выполняет команду в фоне; ответ приходит событием "reply": {"id", "ok"} или {"id", "error"}.
+// Runs a command in the background; the answer comes as a "reply" event: {"id", "ok"} or {"id", "error"}.
 void flux_call(uint64_t id, const char *command, const char *args);
-// Закрывает соединения и больше не вызывает callback.
+// Closes the connections; the callback is not called any more.
 void flux_shutdown(void);
 
 #ifdef __cplusplus

@@ -20,7 +20,7 @@ pub struct Entry {
     pub size: Option<u64>,
     /// Milliseconds since 1970.
     pub modified: Option<i64>,
-    /// How rough the time is: 0 — to the second, 1 — to the minute, 2 — to the day.
+    /// How rough the time is: 0: to the second, 1: to the minute, 2: to the day.
     #[serde(default)]
     pub rough: u8,
     pub hidden: bool,

@@ -434,9 +434,9 @@ impl Remote for Sftp {
             let mut e = Entry::new(name, kind_of(a), a.size, a.mtime.map(|t| t as i64 * 1000 + self.offset));
             e.perms = a.permissions.map(|p| p & 0o7777);
             // "-rw-r--r-- 1 user group 12 …" has names where the attributes only have numbers
-            let mut words = f.longname.split_whitespace();
-            e.owner = match (words.next(), words.next(), words.next(), words.next()) {
-                (Some(m), Some(_), Some(u), Some(g)) if m.len() >= 10 => Some(format!("{u} {g}")),
+            let words: Vec<&str> = f.longname.split_whitespace().collect();
+            e.owner = match words[..] {
+                [m, links, u, g, size, ..] if m.len() >= 10 && links.parse::<u32>().is_ok() && size.parse() == Ok(a.size.unwrap_or(0)) => Some(format!("{u} {g}")),
                 _ => a.uid.zip(a.gid).map(|(u, g)| format!("{u} {g}")),
             };
             out.push(e);

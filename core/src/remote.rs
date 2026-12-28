@@ -123,6 +123,11 @@ pub trait Remote: Send {
     /// Renames over a file that may exist.
     fn replace(&mut self, from: &str, to: &str) -> Result<()>;
     fn chmod(&mut self, path: &str, mode: u32) -> Result<()>;
+    /// Makes an empty file with these rights. Not every protocol can do both at once.
+    fn create(&mut self, path: &str, mode: u32) -> Result<()> {
+        self.upload(path, 0, &mut std::io::empty(), &Arc::default(), &|_| ())?;
+        self.chmod(path, mode)
+    }
     fn set_modified(&mut self, path: &str, ms: i64) -> Result<()>;
     fn command(&mut self, line: &str) -> Result<()>;
     fn noop(&mut self) -> Result<()>;

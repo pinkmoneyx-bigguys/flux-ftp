@@ -1030,10 +1030,9 @@ impl Queue {
 }
 
 /// Makes `path` an empty file that is as closed to others as the one it is for, before anything is in it.
-fn keep_private(conn: &mut dyn Remote, path: &str, perms: u32, cancel: &Arc<AtomicBool>) -> Result<()> {
-    conn.upload(path, 0, &mut std::io::empty(), cancel, &|_| ())?;
+fn keep_private(conn: &mut dyn Remote, path: &str, perms: u32) -> Result<()> {
     // we still have to write into it
-    let refused = match conn.chmod(path, perms | 0o200) {
+    let refused = match conn.create(path, perms | 0o200) {
         Err(e) if e.keeps_connection() => e,
         r => return r,
     };
@@ -1058,7 +1057,7 @@ fn upload(conn: &mut dyn Remote, job: &Job, cancel: &Arc<AtomicBool>, start: &dy
     if job.temp
         && offset == 0
         && let Some(perms) = job.there.as_ref().and_then(|t| t.perms).filter(|p| p & 0o004 == 0)
-        && let Err(e) = keep_private(conn, &to, perms, cancel)
+        && let Err(e) = keep_private(conn, &to, perms)
     {
         let _ = conn.delete(&to);
         return Err(e);

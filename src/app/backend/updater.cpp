@@ -44,16 +44,6 @@ namespace
         return QUrl(u"https://api.github.com/repos/%1/releases/latest"_s.arg(QStringLiteral(FLUX_REPOSITORY)));
     }
 
-    // The releases of this repository, and nothing else
-    bool trusted(const QUrl &url)
-    {
-#ifdef FLUX_DEVTOOLS
-        if (url.host() == u"127.0.0.1")
-            return true;
-#endif
-        return url.toString().startsWith(u"https://github.com/" FLUX_REPOSITORY "/releases/download/"_s, Qt::CaseInsensitive);
-    }
-
     // Put there by the setup, which can put a newer version in its place
     bool installed()
     {
@@ -97,7 +87,7 @@ Updater::Updater(QObject *parent)
 bool Updater::canInstall() const
 {
     // without a checksum to compare there is no telling what was downloaded
-    return installed() && trusted(QUrl(m_release.setupUrl)) && (m_release.sha256.size() == 64);
+    return installed() && !m_release.setupUrl.isEmpty() && (m_release.sha256.size() == 64);
 }
 
 bool Updater::automatic() const
@@ -155,7 +145,11 @@ Updater::Release Updater::parse(const QByteArray &json)
     Release r;
     if (o.value(u"draft"_s).toBool() || o.value(u"prerelease"_s).toBool())
         return r;
-    r.version = o.value(u"tag_name"_s).toString();
+    const QString tag = o.value(u"tag_name"_s).toString();
+    static const QRegularExpression number {u"^v?[0-9]+(\\.[0-9]+)*(-[0-9A-Za-z.]+)?$"_s, QRegularExpression::CaseInsensitiveOption};
+    if (!number.match(tag).hasMatch())
+        return r;
+    r.version = tag;
     if (r.version.startsWith(u'v', Qt::CaseInsensitive))
         r.version.remove(0, 1);
     // the name becomes a file name and part of a command
@@ -167,7 +161,12 @@ Updater::Release Updater::parse(const QByteArray &json)
         if (!setup.match(name).hasMatch())
             continue;
         r.setupName = name;
-        r.setupUrl = asset.value(u"browser_download_url"_s).toString();
+        // put together here, so it leads to the releases of this repository whatever the answer says
+        r.setupUrl = u"https://github.com/" FLUX_REPOSITORY "/releases/download/%1/%2"_s.arg(tag, name);
+#ifdef FLUX_DEVTOOLS
+        if (const QUrl url {asset.value(u"browser_download_url"_s).toString()}; url.host() == u"127.0.0.1")
+            r.setupUrl = url.toString();
+#endif
         r.setupSize = asset.value(u"size"_s).toInteger();
         const QString digest = asset.value(u"digest"_s).toString();
         if (digest.startsWith(u"sha256:"))

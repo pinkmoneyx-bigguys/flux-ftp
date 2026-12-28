@@ -488,6 +488,15 @@ impl Remote for Sftp {
         let a = FileAttributes { permissions: Some(mode), ..FileAttributes::empty() };
         self.run(self.raw.setstat(self.name(path), a)).map(|_| ())
     }
+    fn create(&mut self, path: &str, mode: u32) -> Result<()> {
+        self.say(format!("create {mode:03o} {path}"));
+        let a = FileAttributes { permissions: Some(mode), ..FileAttributes::empty() };
+        // never one that is there already, nor through a link
+        let h = self.run(self.raw.open(self.name(path), OpenFlags::WRITE | OpenFlags::CREATE | OpenFlags::EXCLUDE, a))?.handle;
+        self.run(self.raw.close(h))?;
+        // the server may have taken some rights away, or not looked at them
+        self.chmod(path, mode)
+    }
     fn set_modified(&mut self, path: &str, ms: i64) -> Result<()> {
         let t = u32::try_from((ms - self.offset) / 1000).ok();
         let a = FileAttributes { mtime: t, atime: t, ..FileAttributes::empty() };

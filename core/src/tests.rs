@@ -688,8 +688,17 @@ fn a_replaced_file_keeps_its_rights() {
     fs::write(c.dir.join("run.sh"), "new one").unwrap();
     fs::write(c.dir.join("fresh.sh"), "fresh").unwrap();
     c.done("upload", vec![item(c.dir.join("run.sh"), "file"), item(c.dir.join("fresh.sh"), "file")], "/keep", "replace");
-    let log: Vec<String> = c.events.lock().unwrap().iter().filter(|(n, _)| n == "log")
-        .flat_map(|(_, v)| v.as_array().unwrap().clone()).filter_map(|l| l["text"].as_str().map(String::from)).collect();
+    // The log comes in batches, a moment after the files are done.
+    let from = Instant::now();
+    let log = loop {
+        let log: Vec<String> = c.events.lock().unwrap().iter().filter(|(n, _)| n == "log")
+            .flat_map(|(_, v)| v.as_array().unwrap().clone()).filter_map(|l| l["text"].as_str().map(String::from)).collect();
+        if log.iter().any(|l| l.ends_with(" /keep/run.sh")) && log.iter().any(|l| l == "put /keep/fresh.sh") {
+            break log;
+        }
+        assert!(from.elapsed() < Duration::from_secs(5), "{log:#?}");
+        ms(20);
+    };
     let at = |what: String| log.iter().position(|l| *l == what).unwrap_or_else(|| panic!("no {what:?} in {log:#?}"));
     let part = log.iter().find_map(|l| l.strip_prefix("put /keep/run.sh.")).unwrap();
     assert_eq!(part.len(), 8 + local::PART.len(), "{part}");
@@ -698,6 +707,13 @@ fn a_replaced_file_keeps_its_rights() {
     assert!(at(format!("chmod {had:03o} {part}")) < at(format!("mv {part} /keep/run.sh")));
     // Nothing is there to protect for a new file.
     at("put /keep/fresh.sh".into());
+
+    // What others may not read is created that way, and never over something that is there.
+    let mut r = remote::connect(&c.app.links.get(&id).unwrap(), Arc::new(|_| ()), &|_| ()).unwrap();
+    r.create("/keep/secret", 0o600).unwrap();
+    assert!(r.create("/keep/secret", 0o600).is_err(), "it was there already");
+    r.delete("/keep/secret").unwrap();
+    r.quit();
 }
 
 #[test]

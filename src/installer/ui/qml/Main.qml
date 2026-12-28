@@ -147,6 +147,7 @@ Window {
                     Layout.topMargin: 20
                     spacing: 7
                     Text {
+                        textFormat: Text.PlainText
                         text: "Flux"
                         color: c.text
                         font.family: c.font
@@ -154,6 +155,7 @@ Window {
                         font.weight: Font.DemiBold
                     }
                     Text {
+                        textFormat: Text.PlainText
                         text: "FTP"
                         color: c.text
                         font.family: c.font
@@ -171,6 +173,7 @@ Window {
                     border.color: c.border
                     Text {
                         id: versionText
+                        textFormat: Text.PlainText
                         anchors.centerIn: parent
                         text: "v" + Setup.version
                         color: c.dim
@@ -202,6 +205,7 @@ Window {
                                 border.color: c.input
                                 Behavior on color { ColorAnimation { duration: 220 } }
                                 Text {
+                                    textFormat: Text.PlainText
                                     anchors.centerIn: parent
                                     visible: !stepRow.passed
                                     text: stepRow.index + 1
@@ -220,6 +224,7 @@ Window {
                                 }
                             }
                             Text {
+                                textFormat: Text.PlainText
                                 text: win.t(stepRow.modelData[1])
                                 color: stepRow.active ? c.text : stepRow.passed ? c.dim : c.faint
                                 font.family: c.font
@@ -255,6 +260,7 @@ Window {
                             stroke: c.dim
                         }
                         Text {
+                            textFormat: Text.PlainText
                             anchors.verticalCenter: parent.verticalCenter
                             text: languageBox.displayText
                             color: c.dim
@@ -283,6 +289,7 @@ Window {
                         x: 4
                         height: 30
                         contentItem: Text {
+                            textFormat: Text.PlainText
                             text: langItem.modelData.name
                             color: c.text
                             font.family: c.font
@@ -524,6 +531,7 @@ Window {
         Body { Layout.topMargin: 10; text: win.t("options.text") }
 
         Text {
+            textFormat: Text.PlainText
             Layout.topMargin: 26
             text: win.t("options.folder")
             color: c.text
@@ -562,6 +570,7 @@ Window {
             }
         }
         Text {
+            textFormat: Text.PlainText
             Layout.topMargin: 8
             Layout.fillWidth: true
             text: Setup.targetProblem !== "" ? win.t("problem." + Setup.targetProblem)
@@ -597,6 +606,7 @@ Window {
             text: Setup.state === "appRunning" ? win.t("running.text") : win.t("failed.text")
         }
         Text {
+            textFormat: Text.PlainText
             Layout.topMargin: 6
             Layout.fillWidth: true
             visible: Setup.state === "failed"
@@ -610,6 +620,7 @@ Window {
         Item { Layout.fillHeight: true }
 
         Text {
+            textFormat: Text.PlainText
             visible: Setup.state === "working"
             text: Math.round(Setup.progress * 100) + "%"
             color: c.text
@@ -627,6 +638,7 @@ Window {
             tint: Setup.state === "failed" ? c.error : Setup.state === "appRunning" ? c.warn : c.blue
         }
         Text {
+            textFormat: Text.PlainText
             Layout.topMargin: 10
             Layout.fillWidth: true
             text: Setup.state !== "working" ? ""
@@ -821,6 +833,7 @@ Window {
                 }
                 Text {
                     id: label
+                    textFormat: Text.PlainText
                     anchors.verticalCenter: parent.verticalCenter
                     text: btn.text
                     color: btn.variant === "primary" ? c.primaryText : btn.variant === "danger" ? "#FFFFFF" : c.text
@@ -860,6 +873,7 @@ Window {
                 }
             }
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: tg.text
                 color: c.text

@@ -186,7 +186,7 @@ FramelessWindow {
             window._askedEdits[copy.id] = true
             ask.ask({
                 title: qsTr("Upload “%1”?").arg(copy.name), text: qsTr("You have saved the file. The new version goes back to the server, to %1").arg(copy.remote),
-                cancel: qsTr("Not now"), actions: [{ key: "send", text: qsTr("Upload") }]
+                cancel: qsTr("Not now"), actions: [{ key: "send", text: qsTr("Upload"), safe: true }]
             }, key => { delete window._askedEdits[copy.id]; if (key === "send") window.sendBack(copy, false) })
         }
         function onQuestion(q) {

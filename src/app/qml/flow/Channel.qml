@@ -231,6 +231,7 @@ Item {
             }
         }
         Text {
+            textFormat: Text.PlainText
             // ahead of the head, clear of the wave; close to the shore it moves above
             readonly property bool turned: head.lane.head > 0.88
             anchors.verticalCenter: parent.verticalCenter

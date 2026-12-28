@@ -21,6 +21,7 @@ UiDialog {
     readonly property var file: q.file ?? ({})
 
     preferredWidth: 520
+    onOpened: go.forceActiveFocus(Qt.TabFocusReason)
     onBatchChanged: {
         const asks = batch.question !== undefined && batch.question !== null
         if (asks) {
@@ -165,7 +166,7 @@ UiDialog {
     ]
     footerItems: [
         UiButton { objectName: "mergeStop"; visible: !root.files; variant: "outline"; text: qsTr("Cancel the transfer"); onClicked: Core.call("batch_remove", { id: root.shown.id }) },
-        UiButton { objectName: "mergeGo"; visible: !root.files; text: qsTr("Continue"); onClicked: root.answer(root.action) },
+        UiButton { id: go; objectName: "mergeGo"; visible: !root.files; text: qsTr("Continue"); onClicked: root.answer(root.action) },
         UiButton { visible: root.files; variant: "outline"; text: qsTr("Skip"); onClicked: root.answer("skip") },
         UiButton { visible: root.files; variant: "outline"; text: qsTr("Keep both"); onClicked: root.answer("rename") },
         UiButton { objectName: "mergeReplace"; visible: root.files; text: qsTr("Replace"); onClicked: root.answer("replace") }

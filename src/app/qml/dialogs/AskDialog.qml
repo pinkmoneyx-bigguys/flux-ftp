@@ -35,8 +35,8 @@ UiDialog {
         open()
         if (fields.length > 0)
             inputs.itemAt(0).input.field.forceActiveFocus()
-        else
-            cancel.forceActiveFocus(Qt.TabFocusReason)
+        else // Enter does nothing by itself, unless the question says that it is safe
+            (answers.itemAt(actions.findIndex(a => a.safe)) ?? cancel).forceActiveFocus(Qt.TabFocusReason)
     }
     function reply(key) {
         const f = _answer, values = fields.map((x, i) => inputs.itemAt(i).input.text)
@@ -112,6 +112,7 @@ UiDialog {
     footerItems: [
         UiButton { id: cancel; objectName: "answer_cancel"; variant: "outline"; text: root.cancelText; onClicked: root.reply("") },
         Repeater {
+            id: answers
             model: root.actions
             UiButton {
                 required property var modelData

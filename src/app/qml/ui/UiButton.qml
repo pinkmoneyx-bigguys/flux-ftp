@@ -19,6 +19,9 @@ AbstractButton {
     rightPadding: _iconOnly ? 0 : 12
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
+    // Enter presses the button in focus, as Space does
+    Keys.onReturnPressed: event => { if (!event.isAutoRepeat) click() }
+    Keys.onEnterPressed: event => { if (!event.isAutoRepeat) click() }
     opacity: enabled ? 1 : 0.5
 
     Accessible.role: Accessible.Button

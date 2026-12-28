@@ -47,6 +47,10 @@ impl Edits {
     pub fn new(emit: Emit) -> Arc<Edits> {
         let base = std::env::temp_dir().join("Flux FTP");
         let dir = base.join(std::process::id().to_string());
+        // empty folders of earlier runs; one with a copy that was never sent back stays
+        for old in fs::read_dir(&base).into_iter().flatten().flatten() {
+            let _ = fs::remove_dir(old.path());
+        }
         let me = Arc::new(Edits { list: Mutex::default(), dir, emit });
         let weak = Arc::downgrade(&me);
         thread::spawn(move || {

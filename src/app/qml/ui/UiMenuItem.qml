@@ -49,6 +49,7 @@ MenuItem {
             elide: Text.ElideRight
         }
         Text {
+            textFormat: Text.PlainText
             visible: root.shortcut !== ""
             text: root.shortcut
             color: Theme.textFaint

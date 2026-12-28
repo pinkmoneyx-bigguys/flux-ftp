@@ -120,6 +120,7 @@ Item {
             color: Theme.primary
             Text {
                 id: countText
+                textFormat: Text.PlainText
                 anchors.centerIn: parent
                 text: layer.items.length
                 color: Theme.primaryText

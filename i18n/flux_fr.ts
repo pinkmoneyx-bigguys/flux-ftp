@@ -21,7 +21,7 @@
     </message>
     <message>
         <source>All transfers are done. Time left: %1</source>
-        <translation>Tous les transferts sont terminés. Temps restant : %1</translation>
+        <translation>Tous les transferts sont terminés. Temps restant&#xa0;: %1</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -47,7 +47,7 @@
     </message>
     <message>
         <source>Not encrypted: others on the network can read the password and the files</source>
-        <translation>Non chiffrée : d’autres personnes sur le réseau peuvent lire le mot de passe et les fichiers</translation>
+        <translation>Non chiffrée&#xa0;: d’autres personnes sur le réseau peuvent lire le mot de passe et les fichiers</translation>
     </message>
     <message>
         <source>counting files</source>
@@ -58,7 +58,7 @@
     <name>ConnectView</name>
     <message>
         <source>Password for “%1”</source>
-        <translation>Mot de passe pour « %1 »</translation>
+        <translation>Mot de passe pour «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Connect to a server</source>
@@ -66,7 +66,7 @@
     </message>
     <message>
         <source>Try “%1” again</source>
-        <translation>Réessayer « %1 »</translation>
+        <translation>Réessayer «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Address, or a link such as sftp://…</source>
@@ -74,7 +74,7 @@
     </message>
     <message>
         <source>User name (empty: anonymous)</source>
-        <translation>Nom d’utilisateur (vide : anonyme)</translation>
+        <translation>Nom d’utilisateur (vide&#xa0;: anonyme)</translation>
     </message>
     <message>
         <source>Passphrase of the key</source>
@@ -157,7 +157,7 @@
     </message>
     <message>
         <source>Could not move to the Recycle Bin: %1</source>
-        <translation>Impossible de mettre à la Corbeille : %1</translation>
+        <translation>Impossible de mettre à la Corbeille&#xa0;: %1</translation>
     </message>
     <message>
         <source>Could not open the folder. %1</source>
@@ -165,7 +165,7 @@
     </message>
     <message>
         <source>Could not reach the Windows credential store: %1</source>
-        <translation>Impossible d’accéder aux identifiants Windows : %1</translation>
+        <translation>Impossible d’accéder aux identifiants Windows&#xa0;: %1</translation>
     </message>
     <message>
         <source>Could not read the file. %1</source>
@@ -177,7 +177,7 @@
     </message>
     <message>
         <source>Could not save the password: %1</source>
-        <translation>Impossible d’enregistrer le mot de passe : %1</translation>
+        <translation>Impossible d’enregistrer le mot de passe&#xa0;: %1</translation>
     </message>
     <message>
         <source>Could not save the server list. %1</source>
@@ -233,15 +233,15 @@
     </message>
     <message>
         <source>SSH error: %1</source>
-        <translation>Erreur SSH : %1</translation>
+        <translation>Erreur SSH&#xa0;: %1</translation>
     </message>
     <message>
         <source>TLS error: %1</source>
-        <translation>Erreur TLS : %1</translation>
+        <translation>Erreur TLS&#xa0;: %1</translation>
     </message>
     <message>
         <source>The address “%1” was not found</source>
-        <translation>L’adresse « %1 » est introuvable</translation>
+        <translation>L’adresse «&#xa0;%1&#xa0;» est introuvable</translation>
     </message>
     <message>
         <source>The connection was lost</source>
@@ -273,7 +273,7 @@
     </message>
     <message>
         <source>The proxy server refused: %1</source>
-        <translation>Le serveur proxy a refusé : %1</translation>
+        <translation>Le serveur proxy a refusé&#xa0;: %1</translation>
     </message>
     <message>
         <source>The server address is not valid</source>
@@ -289,15 +289,15 @@
     </message>
     <message>
         <source>The server answered %1: %2</source>
-        <translation>Le serveur a répondu %1 : %2</translation>
+        <translation>Le serveur a répondu %1&#xa0;: %2</translation>
     </message>
     <message>
         <source>The server cannot be reached: no network</source>
-        <translation>Le serveur est injoignable : pas de réseau</translation>
+        <translation>Le serveur est injoignable&#xa0;: pas de réseau</translation>
     </message>
     <message>
         <source>The server could not reach this computer. Active mode often does not work behind a router: try passive mode</source>
-        <translation>Le serveur n’a pas pu joindre cet ordinateur. Le mode actif fonctionne rarement derrière un routeur : essayez le mode passif</translation>
+        <translation>Le serveur n’a pas pu joindre cet ordinateur. Le mode actif fonctionne rarement derrière un routeur&#xa0;: essayez le mode passif</translation>
     </message>
     <message>
         <source>The server denies access</source>
@@ -305,7 +305,7 @@
     </message>
     <message>
         <source>The server did not accept the user name or password. Its answer: %1</source>
-        <translation>Le serveur n’a pas accepté le nom d’utilisateur ou le mot de passe. Sa réponse : %1</translation>
+        <translation>Le serveur n’a pas accepté le nom d’utilisateur ou le mot de passe. Sa réponse&#xa0;: %1</translation>
     </message>
     <message>
         <source>The server did not answer in time</source>
@@ -325,7 +325,7 @@
     </message>
     <message>
         <source>The server does not support encryption. Its answer: %1</source>
-        <translation>Le serveur ne prend pas en charge le chiffrement. Sa réponse : %1</translation>
+        <translation>Le serveur ne prend pas en charge le chiffrement. Sa réponse&#xa0;: %1</translation>
     </message>
     <message>
         <source>The server does not support passive mode</source>
@@ -337,11 +337,11 @@
     </message>
     <message>
         <source>The server is out of space: %1</source>
-        <translation>Le serveur n’a plus de place : %1</translation>
+        <translation>Le serveur n’a plus de place&#xa0;: %1</translation>
     </message>
     <message>
         <source>The server refused: %1</source>
-        <translation>Le serveur a refusé : %1</translation>
+        <translation>Le serveur a refusé&#xa0;: %1</translation>
     </message>
     <message>
         <source>The server sent unexpected data before TLS</source>
@@ -385,7 +385,7 @@
     </message>
     <message>
         <source>This key file cannot be used: %1</source>
-        <translation>Ce fichier de clé est inutilisable : %1</translation>
+        <translation>Ce fichier de clé est inutilisable&#xa0;: %1</translation>
     </message>
     <message>
         <source>This name is already taken</source>
@@ -401,7 +401,7 @@
     </message>
     <message>
         <source>Unknown text encoding: %1</source>
-        <translation>Encodage de texte inconnu : %1</translation>
+        <translation>Encodage de texte inconnu&#xa0;: %1</translation>
     </message>
     <message>
         <source>Windows denies access</source>
@@ -425,7 +425,7 @@
     </message>
     <message>
         <source>“%1” is already there</source>
-        <translation>« %1 » existe déjà</translation>
+        <translation>«&#xa0;%1&#xa0;» existe déjà</translation>
     </message>
 </context>
 <context>
@@ -470,7 +470,7 @@
     </message>
     <message>
         <source>A name cannot contain “/”</source>
-        <translation>Un nom ne peut pas contenir « / »</translation>
+        <translation>Un nom ne peut pas contenir «&#xa0;/&#xa0;»</translation>
     </message>
 </context>
 <context>
@@ -521,7 +521,7 @@
     </message>
     <message>
         <source>No names match “%1”</source>
-        <translation>Aucun nom ne correspond à « %1 »</translation>
+        <translation>Aucun nom ne correspond à «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Nothing differs</source>
@@ -677,7 +677,7 @@
     <name>Main</name>
     <message>
         <source>Quit while files are being transferred?</source>
-        <translation>Quitter pendant le transfert des fichiers ?</translation>
+        <translation>Quitter pendant le transfert des fichiers&#xa0;?</translation>
     </message>
     <message>
         <source>The queue is kept. Next time you can go on from the same place.</source>
@@ -693,11 +693,11 @@
     </message>
     <message>
         <source>Delete “%1” from the server?</source>
-        <translation>Supprimer « %1 » du serveur ?</translation>
+        <translation>Supprimer «&#xa0;%1&#xa0;» du serveur&#xa0;?</translation>
     </message>
     <message>
         <source>Delete %1 from the server?</source>
-        <translation>Supprimer %1 du serveur ?</translation>
+        <translation>Supprimer %1 du serveur&#xa0;?</translation>
     </message>
     <message>
         <source>Folders are deleted with everything in them.</source>
@@ -713,7 +713,7 @@
     </message>
     <message>
         <source>Remove “%1” from the list?</source>
-        <translation>Retirer « %1 » de la liste ?</translation>
+        <translation>Retirer «&#xa0;%1&#xa0;» de la liste&#xa0;?</translation>
     </message>
     <message>
         <source>The saved password is removed too. The files on the server stay.</source>
@@ -745,7 +745,7 @@
     </message>
     <message>
         <source>Servers added: %1</source>
-        <translation>Serveurs ajoutés : %1</translation>
+        <translation>Serveurs ajoutés&#xa0;: %1</translation>
     </message>
     <message numerus="yes">
         <source>%n password(s) are locked with a master password and have to be typed in</source>
@@ -756,11 +756,11 @@
     </message>
     <message>
         <source>Import servers from FileZilla?</source>
-        <translation>Importer les serveurs de FileZilla ?</translation>
+        <translation>Importer les serveurs de FileZilla&#xa0;?</translation>
     </message>
     <message>
         <source>FileZilla is set up on this computer. Its servers will be added to the list, those already there are left alone.</source>
-        <translation>FileZilla est configuré sur cet ordinateur. Ses serveurs seront ajoutés à la liste ; ceux qui y sont déjà ne changent pas.</translation>
+        <translation>FileZilla est configuré sur cet ordinateur. Ses serveurs seront ajoutés à la liste&#xa0;; ceux qui y sont déjà ne changent pas.</translation>
     </message>
     <message>
         <source>Another file…</source>
@@ -796,7 +796,7 @@
     </message>
     <message>
         <source>“%1” has changed on the server</source>
-        <translation>« %1 » a changé sur le serveur</translation>
+        <translation>«&#xa0;%1&#xa0;» a changé sur le serveur</translation>
     </message>
     <message>
         <source>Someone has changed the file since you opened it. Uploading replaces their version with yours.</source>
@@ -808,7 +808,7 @@
     </message>
     <message>
         <source>Upload “%1”?</source>
-        <translation>Envoyer « %1 » ?</translation>
+        <translation>Envoyer «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
         <source>You have saved the file. The new version goes back to the server, to %1</source>
@@ -832,11 +832,11 @@
     </message>
     <message>
         <source>Trust this server?</source>
-        <translation>Faire confiance à ce serveur ?</translation>
+        <translation>Faire confiance à ce serveur&#xa0;?</translation>
     </message>
     <message>
         <source>“%1” encrypts the connection with a certificate that no authority has signed. That is common for FTP. If you can, compare the fingerprint with the owner of the server.</source>
-        <translation>« %1 » chiffre la connexion avec un certificat qu’aucune autorité n’a signé. C’est courant en FTP. Si possible, comparez l’empreinte avec le propriétaire du serveur.</translation>
+        <translation>«&#xa0;%1&#xa0;» chiffre la connexion avec un certificat qu’aucune autorité n’a signé. C’est courant en FTP. Si possible, comparez l’empreinte avec le propriétaire du serveur.</translation>
     </message>
     <message>
         <source>The certificate of the server has changed</source>
@@ -844,11 +844,11 @@
     </message>
     <message>
         <source>“%1” used to show another certificate. It may have been renewed, but an intercepted connection looks the same. Compare the fingerprint with the owner of the server.</source>
-        <translation>« %1 » présentait auparavant un autre certificat. Il a peut-être été renouvelé, mais une connexion interceptée a le même aspect. Comparez l’empreinte avec le propriétaire du serveur.</translation>
+        <translation>«&#xa0;%1&#xa0;» présentait auparavant un autre certificat. Il a peut-être été renouvelé, mais une connexion interceptée a le même aspect. Comparez l’empreinte avec le propriétaire du serveur.</translation>
     </message>
     <message>
         <source>This is the first connection to “%1”. If you can, compare the fingerprint of its key with the owner of the server.</source>
-        <translation>C’est la première connexion à « %1 ». Si possible, comparez l’empreinte de sa clé avec le propriétaire du serveur.</translation>
+        <translation>C’est la première connexion à «&#xa0;%1&#xa0;». Si possible, comparez l’empreinte de sa clé avec le propriétaire du serveur.</translation>
     </message>
     <message>
         <source>The key of the server has changed</source>
@@ -856,15 +856,15 @@
     </message>
     <message>
         <source>“%1” used to have another key. The server may have been set up anew, but an intercepted connection looks the same. Compare the fingerprint with the owner of the server.</source>
-        <translation>« %1 » avait auparavant une autre clé. Le serveur a peut-être été réinstallé, mais une connexion interceptée a le même aspect. Comparez l’empreinte avec le propriétaire du serveur.</translation>
+        <translation>«&#xa0;%1&#xa0;» avait auparavant une autre clé. Le serveur a peut-être été réinstallé, mais une connexion interceptée a le même aspect. Comparez l’empreinte avec le propriétaire du serveur.</translation>
     </message>
     <message>
         <source>Send the password without encryption?</source>
-        <translation>Envoyer le mot de passe sans chiffrement ?</translation>
+        <translation>Envoyer le mot de passe sans chiffrement&#xa0;?</translation>
     </message>
     <message>
         <source>“%1” does not encrypt the connection. Anyone on the way can read the password and the files. In your own network that may be fine.</source>
-        <translation>« %1 » ne chiffre pas la connexion. N’importe qui sur le trajet peut lire le mot de passe et les fichiers. Sur votre propre réseau, cela peut convenir.</translation>
+        <translation>«&#xa0;%1&#xa0;» ne chiffre pas la connexion. N’importe qui sur le trajet peut lire le mot de passe et les fichiers. Sur votre propre réseau, cela peut convenir.</translation>
     </message>
     <message>
         <source>The connection is no longer encrypted</source>
@@ -872,11 +872,11 @@
     </message>
     <message>
         <source>“%1” used to encrypt the connection and now does not. Its settings may have changed, but an attack looks the same. Sending the password would let others read it.</source>
-        <translation>« %1 » chiffrait la connexion et ne le fait plus. Ses réglages ont peut-être changé, mais une attaque a le même aspect. Si vous envoyez le mot de passe, d’autres pourront le lire.</translation>
+        <translation>«&#xa0;%1&#xa0;» chiffrait la connexion et ne le fait plus. Ses réglages ont peut-être changé, mais une attaque a le même aspect. Si vous envoyez le mot de passe, d’autres pourront le lire.</translation>
     </message>
     <message>
         <source>Fingerprint SHA-256:</source>
-        <translation>Empreinte SHA-256 :</translation>
+        <translation>Empreinte SHA-256&#xa0;:</translation>
     </message>
     <message>
         <source>Connect anyway</source>
@@ -892,30 +892,30 @@
     </message>
     <message>
         <source>Not transferred: %1</source>
-        <translation>Non transférés : %1</translation>
+        <translation>Non transférés&#xa0;: %1</translation>
     </message>
 </context>
 <context>
     <name>MergeDialog</name>
     <message>
         <source>“%1” is already there</source>
-        <translation>« %1 » existe déjà</translation>
+        <translation>«&#xa0;%1&#xa0;» existe déjà</translation>
     </message>
     <message>
         <source>“%1” already has files with these names: %2</source>
-        <translation>« %1 » a déjà des fichiers portant ces noms : %2</translation>
+        <translation>«&#xa0;%1&#xa0;» a déjà des fichiers portant ces noms&#xa0;: %2</translation>
     </message>
     <message>
         <source>This computer already has files with these names: %1</source>
-        <translation>Cet ordinateur a déjà des fichiers portant ces noms : %1</translation>
+        <translation>Cet ordinateur a déjà des fichiers portant ces noms&#xa0;: %1</translation>
     </message>
     <message>
         <source>Folders are merged: everything else on the server stays where it is.</source>
-        <translation>Les dossiers sont fusionnés : tout le reste du serveur ne bouge pas.</translation>
+        <translation>Les dossiers sont fusionnés&#xa0;: tout le reste du serveur ne bouge pas.</translation>
     </message>
     <message>
         <source>Folders are merged: everything else on this computer stays where it is.</source>
-        <translation>Les dossiers sont fusionnés : tout le reste de cet ordinateur ne bouge pas.</translation>
+        <translation>Les dossiers sont fusionnés&#xa0;: tout le reste de cet ordinateur ne bouge pas.</translation>
     </message>
     <message>
         <source>New, will be added</source>
@@ -1072,11 +1072,11 @@
     </message>
     <message>
         <source>Changing permissions: %1</source>
-        <translation>Modification des droits : %1</translation>
+        <translation>Modification des droits&#xa0;: %1</translation>
     </message>
     <message>
         <source>Deleting: %1</source>
-        <translation>Suppression : %1</translation>
+        <translation>Suppression&#xa0;: %1</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -1159,11 +1159,11 @@
     <name>RightsDialog</name>
     <message>
         <source>Permissions of “%1”</source>
-        <translation>Droits de « %1 »</translation>
+        <translation>Droits de «&#xa0;%1&#xa0;»</translation>
     </message>
     <message>
         <source>Permissions: %1</source>
-        <translation>Droits : %1</translation>
+        <translation>Droits&#xa0;: %1</translation>
     </message>
     <message>
         <source>Read</source>
@@ -1306,7 +1306,7 @@
     </message>
     <message>
         <source>Found: %1</source>
-        <translation>Trouvés : %1</translation>
+        <translation>Trouvés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Show in its folder</source>
@@ -1531,7 +1531,7 @@
     <name>SessionTab</name>
     <message>
         <source>Folders are no longer opened together: you left the ones you started from</source>
-        <translation>Les dossiers ne s’ouvrent plus ensemble : vous avez quitté ceux du départ</translation>
+        <translation>Les dossiers ne s’ouvrent plus ensemble&#xa0;: vous avez quitté ceux du départ</translation>
     </message>
     <message>
         <source>Open a drive or a folder to download to first</source>
@@ -1539,7 +1539,7 @@
     </message>
     <message>
         <source>A whole drive cannot be sent: open it and choose folders</source>
-        <translation>Impossible d’envoyer un lecteur entier : ouvrez-le et choisissez des dossiers</translation>
+        <translation>Impossible d’envoyer un lecteur entier&#xa0;: ouvrez-le et choisissez des dossiers</translation>
     </message>
 </context>
 <context>
@@ -1618,7 +1618,7 @@
     </message>
     <message>
         <source>Folders are always merged; files that are only at the destination are never touched.</source>
-        <translation>Les dossiers sont toujours fusionnés ; les fichiers présents seulement à destination ne sont jamais touchés.</translation>
+        <translation>Les dossiers sont toujours fusionnés&#xa0;; les fichiers présents seulement à destination ne sont jamais touchés.</translation>
     </message>
     <message>
         <source>When downloading, files with the same name</source>
@@ -1634,7 +1634,7 @@
     </message>
     <message>
         <source>0: no limit of its own</source>
-        <translation>0 : pas de limite propre</translation>
+        <translation>0&#xa0;: pas de limite propre</translation>
     </message>
     <message>
         <source>Upload limit, KB/s</source>
@@ -1642,7 +1642,7 @@
     </message>
     <message>
         <source>0: no limit</source>
-        <translation>0 : pas de limite</translation>
+        <translation>0&#xa0;: pas de limite</translation>
     </message>
     <message>
         <source>Download limit, KB/s</source>
@@ -1682,7 +1682,7 @@
     </message>
     <message>
         <source>Empty: the program Windows opens such files with</source>
-        <translation>Vide : le programme avec lequel Windows ouvre ces fichiers</translation>
+        <translation>Vide&#xa0;: le programme avec lequel Windows ouvre ces fichiers</translation>
     </message>
     <message>
         <source>Browse…</source>
@@ -1734,7 +1734,7 @@
     </message>
     <message>
         <source>One per line. * is any text, ? any character; a slash at the end is for folders only: cache/</source>
-        <translation>Un par ligne. * remplace n’importe quel texte, ? n’importe quel caractère ; une barre oblique à la fin ne vise que les dossiers : cache/</translation>
+        <translation>Un par ligne. * remplace n’importe quel texte,&#xa0;? n’importe quel caractère&#xa0;; une barre oblique à la fin ne vise que les dossiers&#xa0;: cache/</translation>
     </message>
     <message>
         <source>Wait for an answer, seconds</source>
@@ -1758,7 +1758,7 @@
     </message>
     <message>
         <source>Empty: the one of this computer</source>
-        <translation>Vide : celle de cet ordinateur</translation>
+        <translation>Vide&#xa0;: celle de cet ordinateur</translation>
     </message>
     <message>
         <source>Ports from and to</source>
@@ -1766,7 +1766,7 @@
     </message>
     <message>
         <source>0: any</source>
-        <translation>0 : n’importe lequel</translation>
+        <translation>0&#xa0;: n’importe lequel</translation>
     </message>
     <message>
         <source>Proxy server</source>
@@ -1975,7 +1975,7 @@
     </message>
     <message>
         <source>Counting files: %1</source>
-        <translation>Comptage des fichiers : %1</translation>
+        <translation>Comptage des fichiers&#xa0;: %1</translation>
     </message>
     <message>
         <source>Uploading</source>
@@ -1987,7 +1987,7 @@
     </message>
     <message>
         <source>Paused: %1</source>
-        <translation>En pause : %1</translation>
+        <translation>En pause&#xa0;: %1</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -1995,7 +1995,7 @@
     </message>
     <message>
         <source>Waiting for your decision: %1</source>
-        <translation>En attente de votre décision : %1</translation>
+        <translation>En attente de votre décision&#xa0;: %1</translation>
     </message>
     <message>
         <source>In the queue</source>
@@ -2003,19 +2003,19 @@
     </message>
     <message>
         <source>Uploaded: %1</source>
-        <translation>Envoyés : %1</translation>
+        <translation>Envoyés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Downloaded: %1</source>
-        <translation>Téléchargés : %1</translation>
+        <translation>Téléchargés&#xa0;: %1</translation>
     </message>
     <message>
         <source>skipped: %1</source>
-        <translation>ignorés : %1</translation>
+        <translation>ignorés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Not transferred: %1</source>
-        <translation>Non transférés : %1</translation>
+        <translation>Non transférés&#xa0;: %1</translation>
     </message>
     <message>
         <source>Hide the files</source>

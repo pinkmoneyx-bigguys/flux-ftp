@@ -34,6 +34,7 @@ Rectangle {
             color: root.dotColor
         }
         Text {
+            textFormat: Text.PlainText
             text: root.text
             color: root.variant === "default" ? Theme.primaryText : root.variant === "outline" ? Theme.textDim : Theme.text
             font.family: Theme.fontText

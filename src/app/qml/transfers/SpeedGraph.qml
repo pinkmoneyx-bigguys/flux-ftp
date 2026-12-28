@@ -163,6 +163,7 @@ Item {
             color: li.tint
         }
         Text {
+            textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter
             text: li.label
             color: Theme.textDim
@@ -319,18 +320,21 @@ Item {
                 y: 7
                 spacing: 3
                 Text {
+                    textFormat: Text.PlainText
                     text: plot.hoverIndex >= 0 ? qsTr("%1 s ago", "seconds").arg(graph.down.length - 1 - plot.hoverIndex) : ""
                     color: Theme.textDim
                     font.family: Theme.fontText
                     font.pixelSize: 11
                 }
                 Text {
+                    textFormat: Text.PlainText
                     text: "↓ " + Format.speed(plot.hoverIndex >= 0 ? graph.down[plot.hoverIndex] : 0)
                     color: Theme.download
                     font.family: Theme.fontMono
                     font.pixelSize: 12
                 }
                 Text {
+                    textFormat: Text.PlainText
                     text: "↑ " + Format.speed(plot.hoverIndex >= 0 ? graph.up[plot.hoverIndex] : 0)
                     color: Theme.upload
                     font.family: Theme.fontMono
@@ -344,6 +348,7 @@ Item {
     Repeater {
         model: graph.scaleLabels
         Text {
+            textFormat: Text.PlainText
             required property int index
             x: plot.x + plot.width + 10
             y: plot.y + Math.round(plot.height * index / 3) - height / 2
@@ -356,6 +361,7 @@ Item {
     }
     // time under the plot
     Text {
+        textFormat: Text.PlainText
         visible: graph.showTime
         x: plot.x
         y: plot.y + plot.height + 4
@@ -365,6 +371,7 @@ Item {
         font.pixelSize: 11
     }
     Text {
+        textFormat: Text.PlainText
         visible: graph.showTime
         x: plot.x + plot.width - width
         y: plot.y + plot.height + 4

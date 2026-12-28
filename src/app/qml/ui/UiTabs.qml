@@ -119,6 +119,7 @@ Item {
                         anchors.centerIn: parent
                         spacing: 6
                         Text {
+                            textFormat: Text.PlainText
                             text: tab.text
                             color: tab.current || tab.hovered ? Theme.text : Theme.textDim
                             Behavior on color {
@@ -137,6 +138,7 @@ Item {
                             color: tab.current ? Theme.alpha(Theme.text, 0.12) : Theme.alpha(Theme.textDim, 0.18)
                             Text {
                                 id: countText
+                                textFormat: Text.PlainText
                                 anchors.centerIn: parent
                                 text: tab.modelData.count ?? ""
                                 color: tab.current ? Theme.text : Theme.textDim

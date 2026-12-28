@@ -23,6 +23,7 @@ Item {
         spacing: Theme.sp(2)
 
         Text {
+            textFormat: Text.PlainText
             text: root.title
             color: Theme.text
             font.family: Theme.fontText
@@ -40,6 +41,7 @@ Item {
             color: Theme.border
         }
         Text {
+            textFormat: Text.PlainText
             visible: root.subtitle !== ""
             text: root.subtitle
             color: Theme.textDim

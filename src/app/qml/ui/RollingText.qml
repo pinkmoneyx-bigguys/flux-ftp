@@ -135,6 +135,7 @@ Item {
                 // a carousel: the old character rolls out of the slot as the new one rolls in behind it
                 Text {
                     id: outgoing
+                    textFormat: Text.PlainText
                     visible: slot.t < 1
                     y: -slot.t * slot.dir * slot.height
                     text: slot.leaving
@@ -143,6 +144,7 @@ Item {
                 }
                 Text {
                     id: incoming
+                    textFormat: Text.PlainText
                     y: (1 - slot.t) * slot.dir * slot.height
                     text: slot.shown
                     color: root.color
